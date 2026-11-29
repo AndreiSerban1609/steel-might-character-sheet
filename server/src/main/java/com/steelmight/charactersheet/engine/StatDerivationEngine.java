@@ -187,6 +187,19 @@ public class StatDerivationEngine {
         return null;
     }
 
+    /** Upgrade tier of the equipped body armor (min 1), the level PA/MA scale with. */
+    private int equippedBodyArmorTier(GameCharacter character) {
+        for (var item : character.getInventory()) {
+            if (!item.isEquipped()) continue;
+            var resolved = resolveItem(character, item.getItemId());
+            if (resolved != null && resolved.kind() == ItemKind.ARMOR
+                    && !"shield".equals(resolved.node().path("type").asText())) {
+                return Math.max(1, item.getUpgradeTier());
+            }
+        }
+        return 1;
+    }
+
     private JsonNode findEquippedBodyArmor(GameCharacter character) {
         return findEquippedArmorNode(character, false);
     }
@@ -323,7 +336,8 @@ public class StatDerivationEngine {
         if (bodyArmor == null) return 0;
         int pa = bodyArmor.path("pa").asInt(0);
         int scaling = bodyArmor.path("paScaling").asInt(0);
-        return pa + scaling * (character.getLevel() - 1);
+        // scales with the ARMOR's upgrade tier, like weapon damage — not character level (F11)
+        return pa + scaling * (equippedBodyArmorTier(character) - 1);
     }
 
     public int computeMA(Combatant combatant) {
@@ -336,7 +350,7 @@ public class StatDerivationEngine {
         if (bodyArmor == null) return 0;
         int ma = bodyArmor.path("ma").asInt(0);
         int scaling = bodyArmor.path("maScaling").asInt(0);
-        return ma + scaling * (character.getLevel() - 1);
+        return ma + scaling * (equippedBodyArmorTier(character) - 1);
     }
 
     // ---- HP / Mana ----

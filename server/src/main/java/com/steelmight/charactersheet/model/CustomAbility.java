@@ -21,15 +21,35 @@ public class CustomAbility {
     @Column(name = "ability_ap_cost")
     private Integer apCost;
 
+    /** Standard free-text fields (feedback F19) — writers used to cram these into the name. */
+    @Column(name = "ability_cost", length = 100)
+    private String cost;
+
+    @Column(name = "ability_range", length = 100)
+    private String range;
+
+    @Column(name = "ability_duration", length = 100)
+    private String duration;
+
     protected CustomAbility() {}
 
     public CustomAbility(String name, String text, Integer apCost) {
+        this(name, text, apCost, null, null, null);
+    }
+
+    public CustomAbility(String name, String text, Integer apCost, String cost, String range, String duration) {
         this.name = name;
         this.text = text;
         this.apCost = apCost;
+        this.cost = cost;
+        this.range = range;
+        this.duration = duration;
     }
 
     public String getName() { return name; }
     public String getText() { return text; }
     public Integer getApCost() { return apCost; }
+    public String getCost() { return cost; }
+    public String getRange() { return range; }
+    public String getDuration() { return duration; }
 }

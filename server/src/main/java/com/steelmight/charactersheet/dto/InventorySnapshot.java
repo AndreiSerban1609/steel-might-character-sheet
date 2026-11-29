@@ -12,5 +12,7 @@ public record InventorySnapshot(
     public record ItemView(String itemId, int quantity, int upgradeTier, boolean equipped,
                            boolean silvered, double space, Integer chargesRemaining,
                            /** scrolls: the spell written on this scroll */
-                           String spellId) {}
+                           String spellId,
+                           /** dual wielding: this equipped weapon is the off hand */
+                           boolean offHand) {}
 }

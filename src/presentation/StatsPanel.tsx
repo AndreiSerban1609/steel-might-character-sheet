@@ -245,6 +245,11 @@ export function StatsPanel() {
         <Vital label="PA" view={`${snapshot.pa}`} pinned={pinned('pa')} />
         <Vital label="MA" view={`${snapshot.ma}`} pinned={pinned('ma')} />
         <Vital label="Speed" view={`${snapshot.speed} ft`} pinned={pinned('speed')} />
+        <Vital
+          label="Proficiency"
+          view={`+${snapshot.proficiencyBonus}`}
+          title="Added to proficient attack rolls, saves and spell DCs"
+        />
         {snapshot.deathStacks > 0 && <Vital label="Death Stacks" view={`☠ ${snapshot.deathStacks}`} />}
         <Vital
           label="XP"

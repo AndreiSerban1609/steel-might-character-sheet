@@ -132,6 +132,24 @@ class AbilityUseTest {
                 .hasMessageContaining("duplicate custom ability name");
     }
 
+    /** F19: cost / range / duration are their own fields, kept and printed on use. */
+    @Test
+    void customAbilityStandardFieldsRoundTripAndPrint() {
+        service.updateCustomAbilities("conq", new UpdateCustomAbilitiesRequest(List.of(
+                new AbilitiesSnapshot.CustomAbilityView("Frost Nova", "Freezes nearby foes.", 3,
+                        "10 mana", "15 ft", " "))));
+        var saved = service.getAbilitiesSnapshot("conq").custom().get(0);
+        assertThat(saved.cost()).isEqualTo("10 mana");
+        assertThat(saved.range()).isEqualTo("15 ft");
+        assertThat(saved.duration()).isNull(); // blank → none
+
+        var used = service.useCustomAbility("conq", new UseCustomAbilityRequest("Frost Nova"));
+        assertThat(used.resolution().getSteps())
+                .anyMatch(s -> s.rule().equals("use-custom-ability")
+                        && s.note().contains("Cost: 10 mana · Range: 15 ft"));
+        assertThat(used.snapshot().proficiencyBonus()).isPositive();
+    }
+
     @Test
     void customAbilityWithApCostSpendsValidatedAp() {
         service.updateCustomAbilities("conq", new UpdateCustomAbilitiesRequest(List.of(

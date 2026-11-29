@@ -1,3 +1,4 @@
+import { subscribeRoomEvents, type RoomEvent, type StreamStatus } from '../platform/roomEvents';
 import { create } from 'zustand';
 import type {
   AbilitiesSnapshot,
@@ -37,6 +38,8 @@ import {
   combatantHeal,
   combatantRemoveEffect,
   combatantTurnEnd,
+  combatantSpendResource,
+  combatantGainResource,
   createMonsterTemplate,
   deleteMonster,
   deleteMonsterTemplate,
@@ -54,6 +57,7 @@ import {
   useCustomAbility,
   createCharacter as apiCreateCharacter,
   encounterNextTurn,
+  joinEncounter as apiJoinEncounter,
   endEncounter as apiEndEncounter,
   equipItem,
   fetchBio,
@@ -87,6 +91,7 @@ import {
   turnEnd,
   turnStart,
   unequipItem,
+  setMainHand,
   updateBio,
   updateIdentity,
   updateInventory,
@@ -129,6 +134,8 @@ export interface CharacterState {
   role: Role | null;
   /** True when running inside Owlbear Rodeo — identity comes from the SDK, not the entry form. */
   obrMode: boolean;
+  /** ADR-002 live sync: state of the room's server event stream ('off' until a room is entered). */
+  liveStream: StreamStatus | 'off';
   /** Which snapshot slice is mirrored to OBR metadata (follows the active tab). */
   activeViewport: Viewport;
   /** Every sheet slice mirrored to the room, keyed by player id (Story 3.1). */
@@ -184,8 +191,15 @@ export interface CharacterState {
   /** GM: end the current monster's turn (players only ever end their own). */
   endMonsterTurn: (combatantId: string) => Promise<void>;
   doMonsterRemoveEffect: (combatantId: string, effectId: string) => Promise<void>;
+  /** GM ledger on a monster (2026-09-24): validated spend / capped gain of AP, mana or its named resource. */
+  doMonsterSpendResource: (combatantId: string, resource: string, amount: number, note?: string) => Promise<void>;
+  doMonsterGainResource: (combatantId: string, resource: string, amount: number) => Promise<void>;
 
   setRoom: (room: string) => void;
+  /** Open the room's server event stream (ADR-002); returns the function that closes it. */
+  startRoomStream: () => () => void;
+  /** A "something changed" hint from the stream: coalesced, then the shown views are re-fetched. */
+  onRoomEvent: (event: RoomEvent) => void;
   setEmail: (email: string) => void;
   setActiveViewport: (viewport: Viewport) => void;
   enterAsPlayer: () => Promise<void>;
@@ -223,11 +237,12 @@ export interface CharacterState {
   doUpgrade: (body: { itemId: string; tier?: number; mode: 'kit' | 'blacksmith' }) => Promise<void>;
   doEquip: (body: { itemId: string; tier?: number }) => Promise<void>;
   doUnequip: (body: { itemId: string; tier?: number }) => Promise<void>;
+  doSetMainHand: (body: { itemId: string; tier?: number }) => Promise<void>;
   doUseConsumable: (body: { itemId: string; tier?: number }) => Promise<void>;
   doCastScroll: (body: { itemId: string; tier?: number; spellId?: string; applyEffectsToSelf?: boolean; targetPlayerId?: string; targetCombatantId?: string }) => Promise<void>;
   doLevelUp: (choices: LevelUpChoices) => Promise<void>;
   /** targetId (Story 2.3): the roll meets the target's AC and a hit lands on them. */
-  doWeaponAttack: (itemId?: string, targetId?: string) => Promise<void>;
+  doWeaponAttack: (itemId?: string, targetId?: string, mode?: 'main' | 'both') => Promise<void>;
   doDamage: (value: number, damageType: DamageTypeId, tags?: string[], attackerMight?: number, attackerCombatantId?: string) => Promise<void>;
   doHeal: (value: number) => Promise<void>;
   /** Quiet room-roster refresh — feeds the target pickers without touching loading flags. */
@@ -259,6 +274,8 @@ export interface CharacterState {
   loadEncounter: () => Promise<void>;
   startEncounter: (surprisedPlayerIds?: string[]) => Promise<void>;
   endEncounter: () => Promise<void>;
+  /** Late arrivals (2026-09-24): appended after everyone already in the order. */
+  joinEncounter: (playerIds: string[]) => Promise<void>;
   skipTurn: () => Promise<void>;
   overrideInitiative: (playerId: string, initiative: number) => Promise<void>;
   doApplyEffect: (body: ApplyEffectBody) => Promise<void>;
@@ -269,10 +286,18 @@ export interface CharacterState {
   clearResolution: () => void;
 }
 
+// ADR-002 live sync: module-level stream handle + coalescing buffer (not React state).
+let stopRoomStream: (() => void) | null = null;
+let lastRoomEventSeq = 0;
+let pendingRoomEvents: RoomEvent[] = [];
+let roomEventTimer: ReturnType<typeof setTimeout> | null = null;
+const ROOM_EVENT_COALESCE_MS = 120;
+
 export const useCharacterStore = create<CharacterState>((set, get) => ({
   view: 'entry',
   role: null,
   obrMode: false,
+  liveStream: 'off',
   activeViewport: 'combat',
   partyViewports: {},
   serverOffline: false,
@@ -436,7 +461,80 @@ export const useCharacterStore = create<CharacterState>((set, get) => ({
     }
   },
 
+  doMonsterSpendResource: async (combatantId, resource, amount, note) => {
+    const room = get().roomName;
+    set({ acting: true, error: null });
+    try {
+      adoptMonsterResponse(
+        set,
+        get,
+        combatantId,
+        await combatantSpendResource(room, combatantId, resource, amount, note),
+      );
+      set({ acting: false });
+    } catch (e) {
+      set({ error: msg(e), acting: false });
+    }
+  },
+
+  doMonsterGainResource: async (combatantId, resource, amount) => {
+    const room = get().roomName;
+    set({ acting: true, error: null });
+    try {
+      adoptMonsterResponse(set, get, combatantId, await combatantGainResource(room, combatantId, resource, amount));
+      set({ acting: false });
+    } catch (e) {
+      set({ error: msg(e), acting: false });
+    }
+  },
+
   setRoom: (room) => set({ roomName: room }),
+
+  startRoomStream: () => {
+    const room = get().roomName;
+    if (!room.trim()) return () => undefined;
+    if (stopRoomStream) stopRoomStream();
+    const stop = subscribeRoomEvents(
+      room,
+      (event) => get().onRoomEvent(event),
+      (status) => set({ liveStream: status }),
+    );
+    stopRoomStream = () => {
+      stop();
+      stopRoomStream = null;
+      set({ liveStream: 'off' });
+    };
+    return stopRoomStream;
+  },
+
+  onRoomEvent: (event) => {
+    if (event.room !== get().roomName) return;
+    if (event.seq <= lastRoomEventSeq) return; // duplicate after a reconnect
+    lastRoomEventSeq = event.seq;
+    pendingRoomEvents.push(event);
+    if (roomEventTimer != null) return;
+    // Coalesce a burst (one action fans out to several routes) into one refresh pass.
+    roomEventTimer = setTimeout(() => {
+      roomEventTimer = null;
+      const batch = pendingRoomEvents.splice(0);
+      const s = get();
+      const me = s.selectedPlayerId;
+      // Turn order + monsters + party list: cheap, idempotent, and what every view shows.
+      void s.loadEncounter();
+      void s.refreshParty();
+      // My own sheet only when someone ELSE acted — my own action's response already carried
+      // the fresh snapshot, and a stale re-fetch must never clobber it.
+      if (me && !s.acting && batch.some((e) => e.actor !== me)) {
+        void fetchCombatSnapshot(me).then(
+          (snap) => {
+            const now = get();
+            if (!now.acting && now.selectedPlayerId === me) set({ snapshot: snap });
+          },
+          () => undefined /* best-effort refresh */,
+        );
+      }
+    }, ROOM_EVENT_COALESCE_MS);
+  },
   setEmail: (email) => set({ email }),
   setActiveViewport: (viewport) => set({ activeViewport: viewport }),
 
@@ -765,6 +863,10 @@ export const useCharacterStore = create<CharacterState>((set, get) => ({
     await runCombatAction(set, get, (id) => unequipItem(id, body));
     if (!get().error) await get().loadInventory();
   },
+  doSetMainHand: async (body) => {
+    await runCombatAction(set, get, (id) => setMainHand(id, body));
+    if (!get().error) await get().loadInventory();
+  },
   doUseConsumable: async (body) => {
     await runCombatAction(set, get, (id) => useConsumable(id, body));
     if (!get().error) await get().loadInventory();
@@ -781,8 +883,8 @@ export const useCharacterStore = create<CharacterState>((set, get) => ({
     if (!get().error && get().spellbook) await get().loadSpellbook();
   },
 
-  doWeaponAttack: async (itemId, targetId) => {
-    await runCombatAction(set, get, (id) => weaponAttack(id, itemId, targetId));
+  doWeaponAttack: async (itemId, targetId, mode) => {
+    await runCombatAction(set, get, (id) => weaponAttack(id, itemId, targetId, mode));
     // The hit landed on the target server-side — refresh their board row / mirrored sheet.
     afterTargetedCast(set, get, targetId);
   },
@@ -965,6 +1067,28 @@ export const useCharacterStore = create<CharacterState>((set, get) => ({
           set({ snapshot: await fetchCombatSnapshot(get().selectedPlayerId!) });
         } catch {
           /* keep the current snapshot */
+        }
+      }
+    } catch (e) {
+      set({ error: msg(e), acting: false });
+    }
+  },
+
+  joinEncounter: async (playerIds) => {
+    const room = get().roomName;
+    if (!room.trim() || playerIds.length === 0) return;
+    set({ acting: true, error: null });
+    try {
+      const view = await apiJoinEncounter(room, playerIds);
+      set({ acting: false });
+      get().adoptEncounter(view);
+      // A joining character got the combat-start reset (AP → starting): refresh the viewed sheet.
+      const id = get().selectedPlayerId;
+      if (id && playerIds.includes(id)) {
+        try {
+          set({ snapshot: await fetchCombatSnapshot(id) });
+        } catch {
+          /* best-effort refresh */
         }
       }
     } catch (e) {

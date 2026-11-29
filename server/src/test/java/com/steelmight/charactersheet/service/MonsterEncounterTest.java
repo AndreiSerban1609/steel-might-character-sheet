@@ -1,5 +1,9 @@
 package com.steelmight.charactersheet.service;
 
+import com.steelmight.charactersheet.controller.RoomController;
+import com.steelmight.charactersheet.dto.JoinEncounterRequest;
+import com.steelmight.charactersheet.dto.SetInitiativeRequest;
+import com.steelmight.charactersheet.dto.SpendResourceRequest;
 import com.steelmight.charactersheet.dto.ApplyEffectRequest;
 import com.steelmight.charactersheet.dto.CastRequest;
 import com.steelmight.charactersheet.dto.DamageRequest;
@@ -51,6 +55,7 @@ class MonsterEncounterTest {
     @Autowired private MonsterTemplateRepository templateRepo;
     @Autowired private MonsterInstanceRepository instanceRepo;
     @Autowired private RoomEncounterRepository encounterRepo;
+    @Autowired private RoomController roomController;
 
     @BeforeEach
     void setUp() {
@@ -178,10 +183,17 @@ class MonsterEncounterTest {
         var before = encounters.get(ROOM);
         assertThat(before.entries()).hasSize(3);
 
+        assertThat(before.entries()).allSatisfy(e -> assertThat(e.wave()).isZero());
+
         var second = monsters.spawn(ROOM, new SpawnMonstersRequest(templateRepo.findAll().get(0).getId(), 1)).get(0);
         var joined = encounters.get(ROOM);
         assertThat(joined.entries()).hasSize(4);
-        assertThat(entry(joined, second.combatantId()).name()).isEqualTo("Goblin 2");
+        // Ruling 2026-09-24: a late arrival goes to the END of the order — DEX 50 (+20) notwithstanding.
+        var last = joined.entries().get(3);
+        assertThat(last.playerId()).isEqualTo(second.combatantId());
+        assertThat(last.name()).isEqualTo("Goblin 2");
+        assertThat(last.wave()).isEqualTo(1);
+        assertThat(last.initiative()).isGreaterThan(joined.entries().get(2).initiative()); // would have led; sits last
         // The current turn is untouched by a reinforcement arriving.
         assertThat(joined.currentPlayerId()).isEqualTo(before.currentPlayerId());
         assertThat(joined.turnStarted()).isTrue();
@@ -272,5 +284,86 @@ class MonsterEncounterTest {
         var clone = monsters.spawn(ROOM, new SpawnMonstersRequest(t.id(), 1)).get(0);
         assertThat(clone.hp().max()).isEqualTo(snap.hp().max());
         assertThat(clone.name()).isEqualTo("Alpha (death fight)");
+    }
+
+    // ---- Late arrivals + the monster resource economy (ruling 2026-09-24) ----
+
+    @Test
+    void lateArrivalsQueueByWaveAndOverridesStayInsideTheirWave() {
+        encounters.start(ROOM, null); // Alpha, Bravo — wave 0
+        var templateId = monsters.createTemplate(ROOM, new MonsterTemplateRequest("Goblin", 4, 40, 13, 0, 0, 30, 3, 0,
+                Map.of(AbilityScore.DEX, 50), List.of(), Map.of(), "Bites.", null)).id();
+
+        var wave1 = monsters.spawn(ROOM, new SpawnMonstersRequest(templateId, 3));
+        var view = encounters.get(ROOM);
+        assertThat(view.entries()).hasSize(5);
+        assertThat(view.entries().subList(0, 2)).allSatisfy(e -> assertThat(e.wave()).isZero());
+        var arrivals = view.entries().subList(2, 5);
+        assertThat(arrivals).allSatisfy(e -> assertThat(e.wave()).isEqualTo(1));
+        assertThat(arrivals.stream().map(EncounterView.Entry::playerId).toList())
+                .containsExactlyInAnyOrderElementsOf(wave1.stream().map(MonsterView::combatantId).toList());
+        // Sorted by initiative WITHIN the wave.
+        for (int i = 1; i < arrivals.size(); i++) {
+            assertThat(arrivals.get(i - 1).initiative()).isGreaterThanOrEqualTo(arrivals.get(i).initiative());
+        }
+
+        var straggler = monsters.spawn(ROOM, new SpawnMonstersRequest(templateId, 1)).get(0);
+        view = encounters.get(ROOM);
+        assertThat(view.entries().get(5).playerId()).isEqualTo(straggler.combatantId());
+        assertThat(view.entries().get(5).wave()).isEqualTo(2);
+
+        // An override never lets a latecomer leapfrog an earlier wave…
+        encounters.setInitiative(ROOM, new SetInitiativeRequest(straggler.combatantId(), 99));
+        view = encounters.get(ROOM);
+        assertThat(view.entries().get(5).playerId()).isEqualTo(straggler.combatantId());
+        // …but still re-sorts inside the original order.
+        String secondOriginal = view.entries().get(1).playerId();
+        encounters.setInitiative(ROOM, new SetInitiativeRequest(secondOriginal, 99));
+        view = encounters.get(ROOM);
+        assertThat(view.entries().get(0).playerId()).isEqualTo(secondOriginal);
+        assertThat(view.entries().subList(2, 6))
+                .allSatisfy(e -> assertThat(e.combatantType()).isEqualTo(CombatantType.MONSTER));
+    }
+
+    @Test
+    void aPlayerJoiningLateIsAppendedWithCombatStartAndMonstersOpenOnStartingAp() {
+        var g = goblin(); // DEX 50 — leads the order
+        // Spent before the fight: combat start must put the goblin back on its starting AP.
+        monsters.spendResource(ROOM, g.id(), new SpendResourceRequest("ap", 5));
+        assertThat(monsters.get(ROOM, g.id()).ap().current()).isEqualTo(1);
+
+        var late = player("p3", "Charlie", "warrior", "barbarian", 18);
+        late.getAp().setCurrent(2);
+        characterRepo.save(late);
+
+        var view = roomController.startEncounter(ROOM, new StartEncounterRequest(List.of("p1", "p2")));
+        assertThat(view.entries()).hasSize(3);
+        assertThat(view.currentPlayerId()).isEqualTo(g.combatantId());
+        var gob = entry(view, g.combatantId());
+        assertThat(gob.ap()).isEqualTo(6);     // combat start → 6, then its FIRST turn: no recovery
+        assertThat(gob.maxAp()).isEqualTo(10);
+        assertThat(entry(view, "p1").ap()).isNull(); // players' vitals live in their own slice
+
+        var joined = roomController.joinEncounter(ROOM, new JoinEncounterRequest(List.of("p3")));
+        assertThat(joined.entries()).hasSize(4);
+        var charlie = joined.entries().get(3);
+        assertThat(charlie.playerId()).isEqualTo("p3");
+        assertThat(charlie.wave()).isEqualTo(1);
+        assertThat(joined.currentPlayerId()).isEqualTo(g.combatantId());
+        assertThat(characterRepo.findById("p3").orElseThrow().getAp().getCurrent()).isEqualTo(6); // combat-start reset
+
+        // Idempotent; unknown ids are rejected.
+        assertThat(roomController.joinEncounter(ROOM, new JoinEncounterRequest(List.of("p3"))).entries()).hasSize(4);
+        assertThatThrownBy(() -> roomController.joinEncounter(ROOM, new JoinEncounterRequest(List.of("nobody"))))
+                .isInstanceOf(ResponseStatusException.class).hasMessageContaining("unknown character");
+
+        // Monster AP recovers from its second turn on, exactly like a player's.
+        monsters.turnEnd(ROOM, g.id());
+        characterService.turnEnd(encounters.get(ROOM).currentPlayerId()); // first original player (d20 order)
+        characterService.turnEnd(encounters.get(ROOM).currentPlayerId()); // second original player
+        assertThat(encounters.get(ROOM).currentPlayerId()).isEqualTo("p3"); // the latecomer closes the round
+        characterService.turnEnd("p3");                                     // → goblin, round 2
+        assertThat(encounters.get(ROOM).round()).isEqualTo(2);
+        assertThat(monsters.get(ROOM, g.id()).ap().current()).isEqualTo(10);
     }
 }

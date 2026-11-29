@@ -65,7 +65,8 @@ describe('ResolutionLog with a named target', () => {
       monsters: [
         {
           id: 1, combatantId: 'monster:1', templateId: 1, name: 'Goblin', level: 4,
-          hp: { current: 23, max: 40, temp: 0 }, ac: 13, pa: 2, ma: 0, speed: 30, might: 3,
+          hp: { current: 23, max: 40, temp: 0 }, ap: { current: 6, recovery: 6, max: 10 }, mana: null, resource: null,
+          ac: 13, pa: 2, ma: 0, speed: 30, might: 3,
           stats: { STR: 10, DEX: 30, CON: 10, INT: 10, WIS: 10, WILL: 8, CHA: 10 },
           modifiers: { STR: 0, DEX: 10, CON: 0, INT: 0, WIS: 0, WILL: -1, CHA: 0 },
           status: 'ALIVE', stackThreshold: 2, savingThrowProficiencies: [], damageTaken: {},

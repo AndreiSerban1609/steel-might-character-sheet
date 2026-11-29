@@ -29,8 +29,14 @@ export function AbilitiesPanel() {
 
   const [draft, setDraft] = useState<Set<string> | null>(null);
   const [customDraft, setCustomDraft] = useState<CustomAbilityView[] | null>(null);
-  // Rows collapse to name + cost + Use; one open at a time (demo feedback #20).
-  const [expandedId, setExpandedId] = useState<string | null>(null);
+  // Rows collapse to name + cost + Use (demo feedback #20); several may be open (F18).
+  const [expandedIds, setExpandedIds] = useState<Set<string>>(new Set());
+  const toggleExpanded = (id: string) =>
+    setExpandedIds((s) => {
+      const next = new Set(s);
+      if (!next.delete(id)) next.add(id);
+      return next;
+    });
   // Story 2.3: abilities with a structured target effect can land it on a named combatant.
   const roster = useCharacterStore((s) => s.roster);
   const monsters = useCharacterStore((s) => s.monsters);
@@ -63,6 +69,15 @@ export function AbilitiesPanel() {
   if (customDraft !== null) {
     function setEntry(i: number, patch: Partial<CustomAbilityView>) {
       setCustomDraft((d) => (d ? d.map((a, idx) => (idx === i ? { ...a, ...patch } : a)) : d));
+    }
+
+    function move(i: number, by: number) {
+      setCustomDraft((d) => {
+        if (!d) return d;
+        const next = [...d];
+        [next[i], next[i + by]] = [next[i + by], next[i]];
+        return next;
+      });
     }
 
     async function saveCustom() {
@@ -116,10 +131,40 @@ export function AbilitiesPanel() {
               </label>
               <button
                 className="btn btn--ghost deck-remove"
+                title="Move up"
+                disabled={i === 0}
+                onClick={() => move(i, -1)}
+              >
+                ↑
+              </button>
+              <button
+                className="btn btn--ghost deck-remove"
+                title="Move down"
+                disabled={i === customDraft.length - 1}
+                onClick={() => move(i, 1)}
+              >
+                ↓
+              </button>
+              <button
+                className="btn btn--ghost deck-remove"
                 onClick={() => setCustomDraft((d) => (d ? d.filter((_, idx) => idx !== i) : d))}
               >
                 ×
               </button>
+            </div>
+            <div className="custom-edit-fields">
+              {(['cost', 'range', 'duration'] as const).map((f) => (
+                <label className="shop-field" key={f}>
+                  {f}
+                  <input
+                    className="combat-text"
+                    maxLength={100}
+                    placeholder={f === 'cost' ? 'e.g. 10 mana' : f === 'range' ? 'e.g. 30 ft' : 'e.g. 2 rounds'}
+                    value={a[f] ?? ''}
+                    onChange={(e) => setEntry(i, { [f]: e.target.value })}
+                  />
+                </label>
+              ))}
             </div>
             <textarea
               className="custom-edit-text"
@@ -199,7 +244,7 @@ export function AbilitiesPanel() {
                     onChange={() => toggle(entry.id)}
                   />
                   <span className="ability-pick-name">
-                    {entry.name} <span className="ability-lvl">L{entry.minLevel}</span>
+                    {entry.name} <span className="ability-lvl">lvl {entry.minLevel}</span>
                   </span>
                   <span className="ability-pick-desc">{entry.description}</span>
                 </label>
@@ -295,14 +340,14 @@ export function AbilitiesPanel() {
                   : entry.resolution === 'auto'
                     ? 'The server rolls and applies this'
                     : 'Spends the costs; the rules text lands in the log for the table';
-              const expanded = expandedId === entry.id;
+              const expanded = expandedIds.has(entry.id);
               return (
                 <div className={expanded ? 'ability-row ability-row--open' : 'ability-row'} key={entry.id}>
                   <div className="ability-row-head">
                     <button
                       className="ability-name ability-name--toggle"
                       title={expanded ? 'Collapse' : entry.description}
-                      onClick={() => setExpandedId(expanded ? null : entry.id)}
+                      onClick={() => toggleExpanded(entry.id)}
                     >
                       <span className="ability-caret" aria-hidden="true">
                         {expanded ? '▾' : '▸'}
@@ -371,14 +416,14 @@ export function AbilitiesPanel() {
             const apCost = entry.apCost ?? 0;
             const short = apCost > 0 && apCost > snapshot.ap.current;
             const customKey = `custom:${entry.name}`;
-            const expanded = expandedId === customKey;
+            const expanded = expandedIds.has(customKey);
             return (
               <div className={expanded ? 'ability-row ability-row--open' : 'ability-row'} key={entry.name}>
                 <div className="ability-row-head">
                   <button
                     className="ability-name ability-name--toggle"
                     title={expanded ? 'Collapse' : entry.text}
-                    onClick={() => setExpandedId(expanded ? null : customKey)}
+                    onClick={() => toggleExpanded(customKey)}
                   >
                     <span className="ability-caret" aria-hidden="true">
                       {expanded ? '▾' : '▸'}
@@ -410,6 +455,13 @@ export function AbilitiesPanel() {
                     Use
                   </button>
                 </div>
+                {(entry.cost || entry.range || entry.duration) && (
+                  <div className="ability-fields">
+                    {entry.cost && <span>Cost: {entry.cost}</span>}
+                    {entry.range && <span>Range: {entry.range}</span>}
+                    {entry.duration && <span>Duration: {entry.duration}</span>}
+                  </div>
+                )}
                 {expanded && <div className="ability-desc">{entry.text}</div>}
                 {short && (
                   <div className="ability-short-note">Not enough AP right now — the server will reject the spend.</div>

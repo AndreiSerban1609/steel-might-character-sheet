@@ -1209,13 +1209,14 @@ body {
 }
 
 .ability-desc {
+  white-space: pre-wrap; /* F14: keep the line breaks typed into descriptions */
   font-size: 13px;
   color: var(--text-dim, #9a8f7a);
   margin-top: 4px;
 }
 
 .ability-lvl {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--text-dim, #9a8f7a);
 }
 
@@ -1244,6 +1245,7 @@ body {
 }
 
 .ability-pick-desc {
+  white-space: pre-wrap;
   font-size: 12px;
   color: var(--text-dim, #9a8f7a);
 }
@@ -1853,6 +1855,18 @@ body {
   transition: width 0.25s ease;
 }
 
+.carry-fill--mana {
+  background: linear-gradient(90deg, #2f4f86, #5b8fd8);
+}
+
+.carry-fill--resource {
+  background: linear-gradient(90deg, #5a3f7a, #9a72c8);
+}
+
+.combat-subbar {
+  margin-top: 10px;
+}
+
 .carry-fill--over {
   background: linear-gradient(90deg, #7a3b32, var(--negative));
 }
@@ -1910,7 +1924,7 @@ body {
 }
 
 .inv-kind {
-  font-size: 0.64rem;
+  font-size: 0.72rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--text-dim);
@@ -2839,6 +2853,84 @@ body {
   padding-left: 2px;
 }
 
+/* ADR-002 live sync indicator: green = server stream open, amber = reconnecting, grey = polling / mirror */
+.live-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--text-dim);
+  opacity: 0.6;
+  flex: none;
+}
+
+.live-dot--open {
+  background: #5cb85c;
+  opacity: 1;
+  box-shadow: 0 0 4px rgba(92, 184, 92, 0.7);
+}
+
+.live-dot--connecting {
+  background: var(--gold, #c9a227);
+  opacity: 1;
+}
+
+/* Monster AP inline in the tracker (2026-09-24) */
+.encounter-ap {
+  font-size: 11px;
+  color: var(--text-dim);
+  font-variant-numeric: tabular-nums;
+  padding-left: 4px;
+}
+
+/* Marks where a late-arrival wave begins in the order */
+.encounter-wave-break {
+  color: var(--text-dim);
+  font-size: 12px;
+  padding: 0 2px;
+  align-self: center;
+}
+
+/* GM: characters in the room but not in the fight */
+.encounter-join {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  margin-top: 6px;
+  font-size: 12px;
+}
+
+/* Monster card: the GM's hand ledger over AP / mana / named resource */
+.monster-resources {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 12px;
+}
+
+.monster-resource {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.monster-resource-label {
+  min-width: 44px;
+  color: var(--text-dim);
+  text-transform: capitalize;
+}
+
+.monster-resource-val {
+  font-variant-numeric: tabular-nums;
+  min-width: 52px;
+}
+
+.monster-resource input[type='number'] {
+  width: 52px;
+}
+
 .encounter-entry--monster {
   border-style: dashed;
 }
@@ -3177,4 +3269,69 @@ body {
 
 .xp-add {
   margin-top: 8px;
+}
+
+/* F20: End turn as a separate floating button */
+.end-turn-fab {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 20;
+  padding: 10px 18px;
+  box-shadow: 0 4px 14px #00000080;
+}
+
+/* F15: visible labels on the shop's number fields */
+.shop-field {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* F16: party strip */
+.party-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 12px;
+}
+
+.party-chip {
+  font-size: 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 2px 10px;
+}
+
+.party-chip-status {
+  color: var(--text-dim);
+  margin-left: 4px;
+}
+
+.party-chip--bloodied .party-chip-status,
+.party-chip--critical .party-chip-status,
+.party-chip--down .party-chip-status {
+  color: var(--negative);
+}
+
+/* F19: standard custom-ability fields */
+.custom-edit-fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 6px 0;
+}
+
+.ability-fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 12px;
+  color: var(--text-dim);
+  margin-top: 2px;
 }

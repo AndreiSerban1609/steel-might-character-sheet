@@ -163,18 +163,64 @@ class WeaponAttackTest {
         assertThat(damage.get("total")).isEqualTo(13); // 1d8(5) + 5 + 3
     }
 
-    /** Dual-wielding needs an explicit weapon choice. */
+    /** Dual wielding (ruled 2026-11-28): main hand alone 2 AP; itemId picks the main hand. */
     @Test
-    void dualWieldRequiresPickingTheWeapon() {
+    void dualWieldMainHandCostsTwoAp() {
         barbarian(new Stats(16, 10, 14, 8, 10, 10, 10), "hand-axe", "dagger");
 
-        assertThatThrownBy(() -> service.weaponAttack("barb", null))
-                .hasMessageContaining("specify which weapon");
-
-        var response = service.weaponAttack("barb", new WeaponAttackRequest("dagger"));
+        var main = service.weaponAttack("barb", null);
         @SuppressWarnings("unchecked")
-        var weapon = (Map<String, Object>) response.resolution().getPayload().get("weapon");
-        assertThat(weapon.get("id")).isEqualTo("dagger");
+        var weapon = (Map<String, Object>) main.resolution().getPayload().get("weapon");
+        assertThat(weapon.get("id")).isEqualTo("hand-axe"); // first equipped = main hand
+        assertThat(main.snapshot().ap().current()).isEqualTo(4);
+        assertThat(main.resolution().getPayload()).containsEntry("dualWield", "main")
+                .doesNotContainKey("offHand");
+
+        var picked = service.weaponAttack("barb", new WeaponAttackRequest("dagger"));
+        @SuppressWarnings("unchecked")
+        var pickedWeapon = (Map<String, Object>) picked.resolution().getPayload().get("weapon");
+        assertThat(pickedWeapon.get("id")).isEqualTo("dagger");
+    }
+
+    /** Both hands: 3 AP, two attack rolls; the off-hand drops the stat mod from damage. */
+    @Test
+    void dualWieldBothHandsCostsThreeApAndOffHandSkipsTheModifier() {
+        barbarian(new Stats(16, 10, 14, 8, 10, 10, 10), "hand-axe", "hand-axe"); // STR +3
+
+        var both = service.weaponAttack("barb", new WeaponAttackRequest(null, null, "both"));
+        var payload = both.resolution().getPayload();
+        assertThat(both.snapshot().ap().current()).isEqualTo(3);
+        assertThat(payload).containsEntry("dualWield", "both").containsKey("offHand");
+        @SuppressWarnings("unchecked")
+        var mainDamage = (Map<String, Object>) payload.get("damage");
+        @SuppressWarnings("unchecked")
+        var off = (Map<String, Object>) payload.get("offHand");
+        @SuppressWarnings("unchecked")
+        var offDamage = (Map<String, Object>) off.get("damage");
+        assertThat(off).containsKey("attackRoll");
+        assertThat((Integer) mainDamage.get("total") - (Integer) offDamage.get("total")).isEqualTo(3);
+    }
+
+    /** Agile combat style: the off-hand keeps its full modifier. */
+    @Test
+    void agileOffHandKeepsTheModifier() {
+        var c = barbarian(new Stats(16, 10, 14, 8, 10, 10, 10), "hand-axe", "hand-axe");
+        c.getKnownAbilities().add("style-agile");
+        repo.save(c);
+
+        var payload = service.weaponAttack("barb", new WeaponAttackRequest(null, null, "both"))
+                .resolution().getPayload();
+        @SuppressWarnings("unchecked")
+        var off = (Map<String, Object>) payload.get("offHand");
+        assertThat(((Map<?, ?>) off.get("damage")).get("total"))
+                .isEqualTo(((Map<?, ?>) payload.get("damage")).get("total"));
+    }
+
+    @Test
+    void bothHandsNeedsTwoWeapons() {
+        barbarian(new Stats(16, 10, 14, 8, 10, 10, 10), "greataxe");
+        assertThatThrownBy(() -> service.weaponAttack("barb", new WeaponAttackRequest(null, null, "both")))
+                .hasMessageContaining("two equipped weapons");
     }
 
     /** Advantage rolls twice-take-higher; one advantage cancels one disadvantage,

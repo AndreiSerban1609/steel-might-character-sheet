@@ -28,6 +28,23 @@ public class MonsterBlock {
     /** Ruling E2: authored stack threshold (bosses soak more); null = ceil(level/2) like players. */
     private Integer stackThreshold;
 
+    // Resource economy (ruling 2026-09-24, supersedes E1's "no AP pool"): monsters run the same
+    // AP / mana / named-resource ledger as players; the GM spends and restores by hand since
+    // monster abilities stay free text. Nullable → defaults, so pre-ruling templates just work.
+    /** AP regained at the start of each turn after the first; null = the players' default (6). */
+    private Integer apRecovery;
+    /** AP ceiling; null = the players' default (10). */
+    private Integer apMax;
+    /** Mana pool size; null/0 = no mana. */
+    private Integer manaMax;
+    /** An optional named resource ("fury", "venom"); null = none. */
+    private String resourceName;
+    /** Its size; required when {@code resourceName} is set. */
+    private Integer resourceMax;
+
+    public static final int DEFAULT_AP_RECOVERY = 6;
+    public static final int DEFAULT_AP_MAX = 10;
+
     @Embedded
     private Stats stats;
 
@@ -47,6 +64,11 @@ public class MonsterBlock {
         this.might = other.might;
         this.initiativeBonus = other.initiativeBonus;
         this.stackThreshold = other.stackThreshold;
+        this.apRecovery = other.apRecovery;
+        this.apMax = other.apMax;
+        this.manaMax = other.manaMax;
+        this.resourceName = other.resourceName;
+        this.resourceMax = other.resourceMax;
         this.stats = other.stats == null ? null : new Stats(
                 other.stats.getStr(), other.stats.getDex(), other.stats.getCon(), other.stats.getIntel(),
                 other.stats.getWis(), other.stats.getWill(), other.stats.getCha());
@@ -81,4 +103,18 @@ public class MonsterBlock {
     public void setStats(Stats stats) { this.stats = stats; }
     public String getAbilitiesText() { return abilitiesText; }
     public void setAbilitiesText(String abilitiesText) { this.abilitiesText = abilitiesText; }
+
+    public int getApRecovery() { return apRecovery != null ? apRecovery : DEFAULT_AP_RECOVERY; }
+    public void setApRecovery(Integer apRecovery) { this.apRecovery = apRecovery; }
+    public int getApMax() { return apMax != null ? apMax : DEFAULT_AP_MAX; }
+    public void setApMax(Integer apMax) { this.apMax = apMax; }
+    /** 0 = no mana pool. */
+    public int getManaMax() { return manaMax != null ? manaMax : 0; }
+    public void setManaMax(Integer manaMax) { this.manaMax = manaMax; }
+    public boolean hasMana() { return getManaMax() > 0; }
+    public String getResourceName() { return resourceName != null && !resourceName.isBlank() ? resourceName : null; }
+    public void setResourceName(String resourceName) { this.resourceName = resourceName; }
+    public int getResourceMax() { return resourceMax != null ? resourceMax : 0; }
+    public void setResourceMax(Integer resourceMax) { this.resourceMax = resourceMax; }
+    public boolean hasResource() { return getResourceName() != null; }
 }

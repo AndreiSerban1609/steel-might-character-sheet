@@ -21,6 +21,11 @@ function blankTemplate(): MonsterTemplateRequest {
     damageTaken: {},
     abilitiesText: '',
     stackThreshold: null,
+    apRecovery: 6,
+    apMax: 10,
+    manaMax: null,
+    resourceName: null,
+    resourceMax: null,
   };
 }
 
@@ -299,6 +304,54 @@ function TemplateEditor({
             placeholder={`${Math.ceil(draft.level / 2)}`}
             value={draft.stackThreshold ?? ''}
             onChange={(e) => patch({ stackThreshold: e.target.value === '' ? null : num(e.target.value, 1) })}
+          />
+        </label>
+        <label title="Ruling 2026-09-24: monsters run the resource economy. AP regained at the start of each turn after the first (players: 6)">
+          AP recovery
+          <input
+            type="number"
+            min={0}
+            placeholder="6"
+            value={draft.apRecovery ?? ''}
+            onChange={(e) => patch({ apRecovery: e.target.value === '' ? null : num(e.target.value, 0) })}
+          />
+        </label>
+        <label title="AP ceiling (players: 10)">
+          Max AP
+          <input
+            type="number"
+            min={1}
+            placeholder="10"
+            value={draft.apMax ?? ''}
+            onChange={(e) => patch({ apMax: e.target.value === '' ? null : num(e.target.value, 1) })}
+          />
+        </label>
+        <label title="Mana pool — blank or 0 = none. The GM pays spell costs by hand.">
+          Max mana
+          <input
+            type="number"
+            min={0}
+            placeholder="0"
+            value={draft.manaMax ?? ''}
+            onChange={(e) => patch({ manaMax: e.target.value === '' ? null : num(e.target.value, 0) })}
+          />
+        </label>
+        <label title="An optional named resource the GM tracks by hand (fury, venom…) — not ap / mana / hp">
+          Resource
+          <input
+            placeholder="none"
+            value={draft.resourceName ?? ''}
+            onChange={(e) => patch({ resourceName: e.target.value === '' ? null : e.target.value })}
+          />
+        </label>
+        <label title="Its size — required when a resource is named">
+          Resource max
+          <input
+            type="number"
+            min={1}
+            disabled={!draft.resourceName}
+            value={draft.resourceMax ?? ''}
+            onChange={(e) => patch({ resourceMax: e.target.value === '' ? null : num(e.target.value, 1) })}
           />
         </label>
       </div>

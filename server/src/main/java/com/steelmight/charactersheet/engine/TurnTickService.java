@@ -66,7 +66,8 @@ public class TurnTickService {
         }
 
         // 2. AP recovery — carryover, capped at max; derivation handles dazed/stunned/haste.
-        //    Monsters have no AP economy (ruling E1): nothing to recover, no step.
+        //    Players AND monsters (ruling 2026-09-24); the null branch is for any combatant
+        //    kind without an AP economy.
         if (character.getAp() == null) {
             // no-op
         } else if (apRecovery) {

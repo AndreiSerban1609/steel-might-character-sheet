@@ -52,7 +52,7 @@ public class EffectApplicationEngine {
         }
         if (def.hasValue() && app.value() == null) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
-                    "effect '" + def.id() + "' requires a value");
+                    "effect '" + def.name() + "' requires a value");
         }
 
         var result = new ResolutionResult();
@@ -118,7 +118,7 @@ public class EffectApplicationEngine {
         Integer duration = app.durationRounds() != null ? app.durationRounds() : ladderDurationRounds(def);
         if (duration != null) existing.setRemainingRounds(duration);
         result.addStep("apply-effect",
-                def.id() + " tier " + existing.getStacks() + "/" + (def.maxApplications() != null ? def.maxApplications() : "∞")
+                def.name() + " tier " + existing.getStacks() + "/" + (def.maxApplications() != null ? def.maxApplications() : "∞")
                         + (existing.getStacks() == before ? " (already at max; duration refreshed)" : ""),
                 before, existing.getStacks());
     }
@@ -159,7 +159,7 @@ public class EffectApplicationEngine {
             if (mech.except() != null && mech.except().contains(def.id())) continue;
 
             result.addStep("immunity",
-                    hit.def().id() + " grants immunity to " + def.id() + " — nothing applied", 0, 0);
+                    hit.def().id() + " grants immunity to " + def.name() + " — nothing applied", 0, 0);
             return true;
         }
 
@@ -171,7 +171,7 @@ public class EffectApplicationEngine {
                 int before = warded.getStacks();
                 warded.setStacks(before - 1);
                 result.addStep("warded",
-                        "warded negates " + def.id() + " (consumed 1 stack)", before, warded.getStacks());
+                        "warded negates " + def.name() + " (consumed 1 stack)", before, warded.getStacks());
                 if (warded.getStacks() == 0) {
                     target.removeEffect(warded);
                     result.addStep("remove-effect", "warded depleted", 0, 0);
@@ -196,12 +196,12 @@ public class EffectApplicationEngine {
                 if (app.replaceExistingShield()) {
                     for (var shield : blocking) {
                         removeInstance(target, shield, result,
-                                "shield destroyed to accept " + def.id() + ": " + shield.getEffectId());
+                                "shield destroyed to accept " + def.name() + ": " + shield.getEffectId());
                     }
                 } else {
                     result.addStep("shieldExclusivity",
                             blocking.get(0).getEffectId() + " is active — new shield "
-                                    + def.id() + " rejected", 0, 0);
+                                    + def.name() + " rejected", 0, 0);
                     return true;
                 }
             }
@@ -225,7 +225,7 @@ public class EffectApplicationEngine {
                 app.durationRounds(), target.getActiveEffects().size());
         stampDuration(effect, app);
         target.addEffect(effect);
-        result.addStep("apply-effect", "Applied " + def.id() + " (new instance)", 0, stacks);
+        result.addStep("apply-effect", "Applied " + def.name() + " (new instance)", 0, stacks);
     }
 
     private void applyKeepHigher(Combatant target, EffectDefinition def, EffectApplication app,
@@ -249,10 +249,10 @@ public class EffectApplicationEngine {
             stampDuration(existing, app);
             if (app.durationRounds() != null) existing.setRemainingRounds(app.durationRounds());
             mirrorTempHp(target, def, incoming);
-            result.addStep("apply-effect", def.id() + " value raised", current, incoming);
+            result.addStep("apply-effect", def.name() + " value raised", current, incoming);
         } else {
             result.addStep("apply-effect",
-                    def.id() + " kept higher value (" + current + " >= " + incoming + ")", current, current);
+                    def.name() + " kept higher value (" + current + " >= " + incoming + ")", current, current);
         }
     }
 
@@ -268,7 +268,7 @@ public class EffectApplicationEngine {
         existing.setStacks(before + stacks);
         existing.setSource(app.source());
         if (app.durationRounds() != null) existing.setRemainingRounds(app.durationRounds());
-        result.addStep("apply-effect", def.id() + " re-applied (stand-up cost increases)",
+        result.addStep("apply-effect", def.name() + " re-applied (stand-up cost increases)",
                 before, existing.getStacks());
     }
 
@@ -293,7 +293,7 @@ public class EffectApplicationEngine {
             int after = Math.max(before, app.durationRounds());
             existing.setRemainingRounds(after);
             result.addStep("apply-effect",
-                    def.id() + " active window set directly (no accumulation)", before, after);
+                    def.name() + " active window set directly (no accumulation)", before, after);
             return;
         }
 
@@ -307,7 +307,7 @@ public class EffectApplicationEngine {
             existing.setRemainingRounds(Math.max(window, 2));
         }
         result.addStep("stack-accumulation",
-                def.id() + " " + existing.getStacks() + "/" + threshold + " stacks — "
+                def.name() + " " + existing.getStacks() + "/" + threshold + " stacks — "
                         + (active ? "ACTIVE" : "dormant"),
                 before, existing.getStacks());
     }
@@ -327,7 +327,7 @@ public class EffectApplicationEngine {
         existing.setSource(app.source());
         stampDuration(existing, app);
         if (app.durationRounds() != null) existing.setRemainingRounds(app.durationRounds());
-        result.addStep("apply-effect", def.id() + " stacks added", before, existing.getStacks());
+        result.addStep("apply-effect", def.name() + " stacks added", before, existing.getStacks());
     }
 
     private void applyRefresh(Combatant target, EffectDefinition def, EffectApplication app,
@@ -342,7 +342,7 @@ public class EffectApplicationEngine {
         existing.setValue(app.value() != null ? app.value() : existing.getValue());
         stampDuration(existing, app);
         existing.setRemainingRounds(app.durationRounds());
-        result.addStep("apply-effect", def.id() + " refreshed (source: " + app.source() + ")",
+        result.addStep("apply-effect", def.name() + " refreshed",
                 existing.getStacks(), existing.getStacks());
     }
 
@@ -423,7 +423,7 @@ public class EffectApplicationEngine {
                 int remaining = effect.getRemainingRounds() - 1;
                 effect.setRemainingRounds(remaining);
                 if (remaining <= 0) {
-                    removeInstance(target, effect, result, def.id() + " expired");
+                    removeInstance(target, effect, result, def.name() + " expired");
                 }
             }
         }
@@ -437,7 +437,7 @@ public class EffectApplicationEngine {
             int before = effect.getStacks();
             effect.setStacks(before - threshold);
             result.addStep("stack-consumption",
-                    def.id() + " consumed " + threshold + " stacks (end of turn)",
+                    def.name() + " consumed " + threshold + " stacks (end of turn)",
                     before, effect.getStacks());
         }
         if (EffectActivity.hasOpenWindow(effect)) {
@@ -448,10 +448,10 @@ public class EffectApplicationEngine {
         if (!stillActive) {
             effect.setRemainingRounds(null); // window closed; sub-threshold stacks linger until rest
             if (effect.getStacks() == 0) {
-                removeInstance(target, effect, result, def.id() + " expired");
+                removeInstance(target, effect, result, def.name() + " expired");
             } else {
                 result.addStep("effect-dormant",
-                        def.id() + " dormant (" + effect.getStacks() + "/" + threshold + " stacks linger)",
+                        def.name() + " dormant (" + effect.getStacks() + "/" + threshold + " stacks linger)",
                         effect.getStacks(), effect.getStacks());
             }
         }

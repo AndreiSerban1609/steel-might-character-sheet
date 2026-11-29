@@ -13,9 +13,14 @@ import java.util.Map;
  * block, HP, life status and effect stack, and flows through the SAME damage / healing /
  * effect / turn-tick pipelines as a player because it is a {@link Combatant}.
  *
- * What a monster does NOT have (ruling E1): AP, mana, decks, inventory, abilities beyond
- * free text — {@link #getAp()} is null and callers guard on it. Nor a downed window: at
- * 0 HP it is dead (ruling 2026-08-26, no exceptions for bosses).
+ * Resources (ruling 2026-09-24, superseding E1's "no AP pool"): a monster runs the same
+ * AP / mana / named-resource ledger as a player — AP recovers at turn start, resets to its
+ * starting value at combat start, and the GM spends / restores by hand through the combatant
+ * routes, because monster abilities stay free text (no automation). The live pools are
+ * materialized lazily from the block so rows stamped before the ruling keep working.
+ *
+ * What a monster still does NOT have: decks, inventory, spellbooks, talents. Nor a downed
+ * window: at 0 HP it is dead (ruling 2026-08-26, no exceptions for bosses).
  */
 @Entity
 @Table(name = "monster_instances")
@@ -44,6 +49,31 @@ public class MonsterInstance implements Combatant {
 
     @Enumerated(EnumType.STRING)
     private LifeStatus lifeStatus;
+
+    // Live resource pools (2026-09-24). Column names carry a live_ prefix so they never collide
+    // with the embedded block's authored ap_max / mana_max / resource_max.
+    @Embedded
+    @AttributeOverrides({
+            @AttributeOverride(name = "currentAp", column = @Column(name = "live_ap_current")),
+            @AttributeOverride(name = "recoveryAp", column = @Column(name = "live_ap_recovery")),
+            @AttributeOverride(name = "maxAp", column = @Column(name = "live_ap_max"))
+    })
+    private ActionPoints ap;
+
+    @Embedded
+    @AttributeOverrides({
+            @AttributeOverride(name = "currentMana", column = @Column(name = "live_mana_current")),
+            @AttributeOverride(name = "maxMana", column = @Column(name = "live_mana_max"))
+    })
+    private ManaPool mana;
+
+    @Embedded
+    @AttributeOverrides({
+            @AttributeOverride(name = "resourceType", column = @Column(name = "live_resource_type")),
+            @AttributeOverride(name = "currentResource", column = @Column(name = "live_resource_current")),
+            @AttributeOverride(name = "maxResource", column = @Column(name = "live_resource_max"))
+    })
+    private ClassResource resource;
 
     // Death-fight bookkeeping — always neutral for monsters (they never enter the downed state);
     // kept so DeathCheckRule stays one implementation.
@@ -82,6 +112,16 @@ public class MonsterInstance implements Combatant {
         this.lifeStatus = LifeStatus.ALIVE;
         this.savingThrowProficiencies.addAll(template.getSavingThrowProficiencies());
         this.damageTaken.putAll(template.getDamageTaken());
+        // Pools open full: AP at its starting value, mana / resource at max (like a rested player).
+        this.ap = new ActionPoints(startingAp(block), block.getApRecovery(), block.getApMax());
+        this.mana = block.hasMana() ? new ManaPool(block.getManaMax(), block.getManaMax()) : null;
+        this.resource = block.hasResource()
+                ? new ClassResource(block.getResourceName(), block.getResourceMax(), block.getResourceMax()) : null;
+    }
+
+    /** Starting AP = recovery capped at max — the players' combat-start rule (Q18). */
+    public static int startingAp(MonsterBlock block) {
+        return Math.min(block.getApMax(), block.getApRecovery());
     }
 
     public static boolean isMonsterId(String combatantId) {
@@ -118,9 +158,28 @@ public class MonsterInstance implements Combatant {
     @Override
     public HitPoints getHp() { return hp; }
 
-    /** No AP economy (ruling E1). */
+    /** The live AP pool — materialized from the block for rows stamped before 2026-09-24. */
     @Override
-    public ActionPoints getAp() { return null; }
+    public ActionPoints getAp() {
+        if (ap == null) ap = new ActionPoints(startingAp(block), block.getApRecovery(), block.getApMax());
+        return ap;
+    }
+
+    /** The live mana pool, or null when the block has no mana. */
+    public ManaPool getMana() {
+        if (!block.hasMana()) return null;
+        if (mana == null) mana = new ManaPool(block.getManaMax(), block.getManaMax());
+        return mana;
+    }
+
+    /** The live named resource, or null when the block has none. */
+    public ClassResource getResource() {
+        if (!block.hasResource()) return null;
+        if (resource == null) {
+            resource = new ClassResource(block.getResourceName(), block.getResourceMax(), block.getResourceMax());
+        }
+        return resource;
+    }
 
     @Override
     public int getSpeed() { return block.getSpeed(); }

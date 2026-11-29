@@ -58,7 +58,9 @@ public record CombatSnapshot(
         // (null at the cap), and whether the level-up flow may be run now.
         int xp,
         Integer xpToNext,
-        boolean levelAvailable
+        boolean levelAvailable,
+        /** feedback F04: the proficiency bonus, shown on the Stats tab */
+        int proficiencyBonus
 ) {
     public record PreparedReactionView(String note, int apCost) {}
     public record HpView(int current, int max, int temp) {}

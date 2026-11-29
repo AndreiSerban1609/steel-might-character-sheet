@@ -35,7 +35,7 @@ class DamageResolutionPipelineTest {
     @BeforeEach
     void setUp() {
         character = TestCharacterFactory.level5Bard();
-        character.addItem(new InventoryEntry("medium-armor", 1, 0, true));
+        character.addItem(new InventoryEntry("medium-armor", 1, 5, true));
     }
 
     private DamageEvent event(int value, DamageType type, String... tags) {
@@ -100,10 +100,10 @@ class DamageResolutionPipelineTest {
     class ArchitectureShowcase {
         @Test
         void fireResistanceThenArmorThenTempHpInExactlyThreeSteps() {
-            // Level-6 Nyxari (racial fire ×0.5), medium armor at L6 → MA 6, temp HP 15.
+            // Level-6 Nyxari (racial fire ×0.5), medium armor at tier 6 → MA 6, temp HP 15.
             character = TestCharacterFactory.character(6, "musician", "bard");
             character.setRaceId("nyxari");
-            character.addItem(new InventoryEntry("medium-armor", 1, 0, true));
+            character.addItem(new InventoryEntry("medium-armor", 1, 6, true));
             applyEffect("temporary-hp", 1, 15);
 
             var result = pipeline.resolve(event(35, DamageType.FIRE), character);
@@ -189,9 +189,9 @@ class DamageResolutionPipelineTest {
     class WoundedBeforeArmor {
         @Test
         void woundedRaisesDamageBeforeArmorReducesIt() {
-            // PA 5 via light armor at level 5.
+            // PA 5 via light armor at upgrade tier 5.
             character = TestCharacterFactory.level5Bard();
-            character.addItem(new InventoryEntry("light-armor", 1, 0, true));
+            character.addItem(new InventoryEntry("light-armor", 1, 5, true));
             applyEffect("wounded", 3, null);
             applyEffect("wounded", 3, null); // second independent instance
 

@@ -25,6 +25,7 @@ import org.springframework.web.server.ResponseStatusException;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import java.util.stream.Collectors;
 
 /**
  * Room-level initiative and turn order over COMBATANTS (players and monsters, ADR-001).
@@ -33,7 +34,12 @@ import java.util.List;
  * current entry may start a turn, a turn must be started before it can be ended, and
  * ending advances the order (DEAD participants are skipped). The DM can force-advance
  * (AFK player), override an initiative value mid-combat, and monsters that spawn or die
- * mid-fight join / leave the order in place.
+ * mid-fight join / leave the order.
+ *
+ * Late arrivals (ruling 2026-09-24, players and monsters alike): a batch joining a running
+ * order rolls initiative, is sorted among itself, and is appended AFTER everyone already in
+ * the order — each batch is a {@code wave}; an initiative override only re-sorts within the
+ * entry's own wave, so a latecomer never leapfrogs the original order.
  */
 @Service
 @Transactional
@@ -90,6 +96,7 @@ public class EncounterService {
         for (var r : rolled) {
             var entry = new EncounterEntry(r.c().getCombatantId(), r.c().getName(), r.initiative());
             entry.setSurprised(surprised.contains(r.c().getCombatantId()));
+            entry.setWave(0);
             enc.getEntries().add(entry);
         }
         // Surprise round = round 0: the full order stands, but surprised entries are
@@ -127,7 +134,11 @@ public class EncounterService {
         return toView(repo.save(enc));
     }
 
-    /** DM override: change a participant's initiative; the current combatant stays current. */
+    /**
+     * DM override: change a participant's initiative; the current combatant stays current.
+     * Re-sorts only within the entry's arrival wave — a late arrival stays behind the
+     * original order however high the new value (ruling 2026-09-24).
+     */
     public EncounterView setInitiative(String room, SetInitiativeRequest req) {
         var enc = repo.findById(room).orElseThrow(() ->
                 new ResponseStatusException(HttpStatus.BAD_REQUEST, "no encounter running in '" + room + "'"));
@@ -138,7 +149,8 @@ public class EncounterService {
                         req.playerId() + " is not in this encounter"));
         entry.setInitiative(req.initiative());
         String currentId = enc.current() != null ? enc.current().getCombatantId() : null;
-        enc.getEntries().sort(Comparator.comparingInt(EncounterEntry::getInitiative).reversed()
+        enc.getEntries().sort(Comparator.comparingInt(EncounterEntry::getWave)
+                .thenComparing(Comparator.comparingInt(EncounterEntry::getInitiative).reversed())
                 .thenComparing(EncounterEntry::getName));
         if (currentId != null) {
             for (int i = 0; i < enc.getEntries().size(); i++) {
@@ -151,26 +163,71 @@ public class EncounterService {
         return toView(repo.save(enc));
     }
 
-    // ---- Mid-fight membership (reinforcements, despawns) ----
+    // ---- Mid-fight membership (reinforcements, late players, despawns) ----
+
+    /** One late arrival — see {@link #joinAll}. */
+    public void join(String room, Combatant c) {
+        joinAll(room, List.of(c));
+    }
 
     /**
-     * A combatant arriving while the order is running rolls initiative and slots in
-     * where it belongs; the current turn is untouched. No-op without an encounter.
+     * A batch of combatants arriving while the order is running (ruling 2026-09-24): each
+     * rolls initiative, the batch is sorted by it (then DEX mod, then name) and appended
+     * AFTER the last entry already in the order as the next arrival wave. The current turn
+     * is untouched — appending never shifts the index. Anyone already in the order is
+     * ignored. No-op without a running encounter.
+     *
+     * @return the combatant ids actually added, in order
      */
-    public void join(String room, Combatant c) {
+    public List<String> joinAll(String room, List<? extends Combatant> arrivals) {
         var enc = repo.findById(room).orElse(null);
-        if (enc == null || enc.getEntries().isEmpty()) return;
-        if (enc.getEntries().stream().anyMatch(e -> e.getCombatantId().equals(c.getCombatantId()))) return;
+        if (enc == null || enc.getEntries().isEmpty()) return List.of();
+        var present = enc.getEntries().stream().map(EncounterEntry::getCombatantId).collect(Collectors.toSet());
+        var newcomers = arrivals.stream()
+                .filter(c -> present.add(c.getCombatantId()))
+                .toList();
+        if (newcomers.isEmpty()) return List.of();
 
-        int initiative = rollInitiative(c);
-        var entry = new EncounterEntry(c.getCombatantId(), c.getName(), initiative);
-        int at = enc.getEntries().size();
-        for (int i = 0; i < enc.getEntries().size(); i++) {
-            if (enc.getEntries().get(i).getInitiative() < initiative) { at = i; break; }
+        int wave = enc.getEntries().stream().mapToInt(EncounterEntry::getWave).max().orElse(0) + 1;
+        record Rolled(Combatant c, int initiative) {}
+        var rolled = new ArrayList<Rolled>();
+        for (var c : newcomers) rolled.add(new Rolled(c, rollInitiative(c)));
+        rolled.sort(Comparator
+                .comparingInt(Rolled::initiative).reversed()
+                .thenComparing((Rolled r) -> -r.c().getStats().modifier(AbilityScore.DEX))
+                .thenComparing(r -> r.c().getName()));
+        var added = new ArrayList<String>();
+        for (var r : rolled) {
+            var entry = new EncounterEntry(r.c().getCombatantId(), r.c().getName(), r.initiative());
+            entry.setWave(wave);
+            enc.getEntries().add(entry);
+            added.add(r.c().getCombatantId());
         }
-        enc.getEntries().add(at, entry);
-        if (at <= enc.getCurrentIndex()) enc.setCurrentIndex(enc.getCurrentIndex() + 1);
         repo.save(enc);
+        return added;
+    }
+
+    /**
+     * Characters joining a fight under way. Validates each id exists and belongs to the
+     * room, then appends the batch as one wave ({@link #joinAll}).
+     *
+     * @return the player ids actually added (already-present ones are skipped)
+     */
+    public List<String> joinPlayers(String room, List<String> playerIds) {
+        if (!repo.findById(room).map(e -> !e.getEntries().isEmpty()).orElse(false)) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "no encounter running in '" + room + "'");
+        }
+        var list = new ArrayList<GameCharacter>();
+        for (var id : playerIds) {
+            var c = characters.findById(id).orElseThrow(() -> new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST, "unknown character: " + id));
+            if (!room.equals(c.getRoomName())) {
+                throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                        c.getName() + " is not in room '" + room + "'");
+            }
+            list.add(c);
+        }
+        return joinAll(room, list);
     }
 
     /** Drop a combatant from the order (despawn). Removing the current one advances. */
@@ -339,17 +396,23 @@ public class EncounterService {
                 .map(e -> {
                     var combatant = lookup.find(null, e.getCombatantId()).orElse(null);
                     String status = combatant != null ? combatant.getLifeStatus().name() : null;
-                    Integer hp = null, maxHp = null;
+                    Integer hp = null, maxHp = null, ap = null, maxAp = null;
                     List<String> prepared = List.of();
                     if (combatant instanceof MonsterInstance m) {
                         hp = m.getHp().getCurrent();
                         maxHp = m.getHp().getMax();
+                        // Monster AP rides in the mirror too (2026-09-24) — the GM spends it from any client.
+                        ap = m.getAp().getCurrent();
+                        maxAp = m.getAp().getMax();
                     } else if (combatant instanceof GameCharacter gc) {
                         // Readied reactions ride in the mirror so the GM sees who is set up.
                         prepared = gc.getPreparedReactions().stream().map(r -> r.getNote()).toList();
                     }
-                    return new EncounterView.Entry(e.getCombatantId(), e.getName(), e.getInitiative(),
-                            status, e.isSurprised(), e.getCombatantType(), hp, maxHp, prepared);
+                    // live name: a rename mid-combat shows up in the tracker (feedback F03)
+                    String name = combatant != null ? combatant.getName() : e.getName();
+                    return new EncounterView.Entry(e.getCombatantId(), name, e.getInitiative(),
+                            status, e.isSurprised(), e.getCombatantType(), hp, maxHp, prepared,
+                            ap, maxAp, e.getWave());
                 })
                 .toList();
         var current = enc.current();

@@ -32,6 +32,7 @@ export function CombatPanel() {
   const doPrepareReaction = useCharacterStore((s) => s.doPrepareReaction);
   const doResolveReaction = useCharacterStore((s) => s.doResolveReaction);
   const encounter = useCharacterStore((s) => s.encounter);
+  const joinEncounter = useCharacterStore((s) => s.joinEncounter);
   const customItems = useCharacterStore((s) => s.customItems);
   const selectedPlayerId = useCharacterStore((s) => s.selectedPlayerId);
   const role = useCharacterStore((s) => s.role);
@@ -47,7 +48,6 @@ export function CombatPanel() {
   const [dmgMight, setDmgMight] = useState('');
   /** '' = unnamed attacker; a monster's combatant id fills its might/source in server-side (Story 2.4). */
   const [dmgAttacker, setDmgAttacker] = useState('');
-  const [attackWeapon, setAttackWeapon] = useState('');
   const [healValue, setHealValue] = useState('10');
   const [fxId, setFxId] = useState(EFFECT_OPTIONS[0]?.id ?? '');
   const [fxStacks, setFxStacks] = useState('1');
@@ -179,6 +179,17 @@ export function CombatPanel() {
             style={{ width: `${Math.max(0, Math.min(100, hpPct))}%` }}
           />
         </div>
+        {snapshot.mana.max > 0 && (
+          <ResourceBar label="Mana" current={snapshot.mana.current} max={snapshot.mana.max} kind="mana" />
+        )}
+        {snapshot.resource && snapshot.resource.max != null && snapshot.resource.max > 0 && (
+          <ResourceBar
+            label={camelToWords(snapshot.resource.type).replace(/-/g, ' ')}
+            current={snapshot.resource.current}
+            max={snapshot.resource.max}
+            kind="resource"
+          />
+        )}
         {(snapshot.conditions.length > 0 || snapshot.deathStacks > 0 || snapshot.proficiencyPenalties.length > 0) && (
           <div className="combat-conditions">
             {snapshot.conditions.map((c) => (
@@ -246,36 +257,49 @@ export function CombatPanel() {
           <div className="combat-form">
             <span className="combat-form-label">Attack</span>
             {snapshot.equippedWeapons.length > 1 && (
-              <select value={attackWeapon} onChange={(e) => setAttackWeapon(e.target.value)}>
-                <option value="">Choose a weapon…</option>
-                {snapshot.equippedWeapons.map((id) => (
-                  <option key={id} value={id}>
-                    {itemLabel(id, customItems)}
-                  </option>
-                ))}
-              </select>
+              <span
+                className="combat-form-label"
+                title="Swap hands in the Inventory tab (Make main hand)"
+              >
+                Main: {itemLabel(snapshot.equippedWeapons[0], customItems)} · Off:{' '}
+                {itemLabel(snapshot.equippedWeapons[1], customItems)}
+              </span>
             )}
             <button
               className="btn btn--gold"
               title={
-                targetingOther
+                (snapshot.equippedWeapons.length > 1 ? 'Main hand only (2 AP). ' : '') +
+                (targetingOther
                   ? 'd20 + proficiency + weapon stat vs the target’s AC; a hit lands the damage on them'
-                  : 'd20 + proficiency + weapon stat (when proficient); crits double the damage. Pick a Target above to resolve the hit on them.'
+                  : 'd20 + proficiency + weapon stat (when proficient); crits double the damage. Pick a Target above to resolve the hit on them.')
               }
               onClick={() =>
                 void doWeaponAttack(
-                  snapshot.equippedWeapons.length > 1 ? attackWeapon || undefined : undefined,
+                  undefined,
                   targetingOther ? effectiveTarget : undefined,
+                  snapshot.equippedWeapons.length > 1 ? 'main' : undefined,
                 )
               }
-              disabled={acting || (snapshot.equippedWeapons.length > 1 && !attackWeapon)}
+              disabled={acting}
             >
-              {targetingOther
-                ? `Attack ${targetLabel(effectiveTarget)}`
-                : snapshot.equippedWeapons.length === 1
-                  ? `Attack (${itemLabel(snapshot.equippedWeapons[0], customItems)})`
-                  : 'Attack'}
+              {snapshot.equippedWeapons.length > 1
+                ? 'Main hand · 2 AP'
+                : targetingOther
+                  ? `Attack ${targetLabel(effectiveTarget)}`
+                  : `Attack (${itemLabel(snapshot.equippedWeapons[0], customItems)})`}
             </button>
+            {snapshot.equippedWeapons.length > 1 && (
+              <button
+                className="btn btn--gold"
+                title="Both weapons (3 AP): each strike rolls its own attack; the off-hand adds no stat modifier to damage (Agile style: full modifier)"
+                onClick={() =>
+                  void doWeaponAttack(undefined, targetingOther ? effectiveTarget : undefined, 'both')
+                }
+                disabled={acting}
+              >
+                Both hands · 3 AP
+              </button>
+            )}
           </div>
         )}
 
@@ -487,37 +511,41 @@ export function CombatPanel() {
           </div>
         )}
 
-        <div className="combat-form">
-          <span className="combat-form-label">Turn</span>
-          {!inEncounter && (
-            <button
-              className="btn btn--ghost"
-              title="Free-play tick: DoTs, then AP recovery (turns start automatically in combat)"
-              onClick={() => void doTurnStart()}
-              disabled={acting}
-            >
-              Start (AP)
-            </button>
-          )}
-          <button
-            className="btn btn--ghost"
-            title={endBlocked ? 'Not your turn yet' : 'End your turn: HoTs tick, durations expire, play passes on'}
-            onClick={() => void doTurnEnd()}
-            disabled={acting || endBlocked}
-          >
-            End turn
-          </button>
-          {role === 'gm' && (
-            <button
-              className="btn btn--ghost"
-              title="Combat start: AP to starting value, revive-DC counter reset (encounter start does this for everyone)"
-              onClick={() => void doCombatStart()}
-              disabled={acting}
-            >
-              Combat start
-            </button>
-          )}
-        </div>
+        {(!inEncounter || role === 'gm') && (
+          <div className="combat-form">
+            <span className="combat-form-label">Turn</span>
+            {!!encounter?.active && !inEncounter && !!selectedPlayerId && (
+              <button
+                className="btn btn--gold"
+                title="Join the running fight: you roll initiative and go to the END of the order (late arrivals rule); AP resets to starting"
+                onClick={() => void joinEncounter([selectedPlayerId])}
+                disabled={acting}
+              >
+                Join the fight
+              </button>
+            )}
+            {!inEncounter && (
+              <button
+                className="btn btn--ghost"
+                title="Free-play tick: DoTs, then AP recovery (turns start automatically in combat)"
+                onClick={() => void doTurnStart()}
+                disabled={acting}
+              >
+                Start (AP)
+              </button>
+            )}
+            {role === 'gm' && (
+              <button
+                className="btn btn--ghost"
+                title="Combat start: AP to starting value, revive-DC counter reset (encounter start does this for everyone)"
+                onClick={() => void doCombatStart()}
+                disabled={acting}
+              >
+                Combat start
+              </button>
+            )}
+          </div>
+        )}
 
         <div className="combat-form">
           <span className="combat-form-label">Rest</span>
@@ -633,6 +661,16 @@ export function CombatPanel() {
         </div>
       </div>
 
+      {/* F20: End turn lives on its own, bottom right, away from the other actions */}
+      <button
+        className="btn btn--gold end-turn-fab"
+        title={endBlocked ? 'Not your turn yet' : 'End your turn: HoTs tick, durations expire, play passes on'}
+        onClick={() => void doTurnEnd()}
+        disabled={acting || endBlocked}
+      >
+        End turn
+      </button>
+
       {lastResolution && (
         <ResolutionLog
           resolution={lastResolution}
@@ -702,6 +740,36 @@ function CombatLog({ resolutionKey }: { resolutionKey: unknown }) {
           ))}
         </div>
       )}
+    </div>
+  );
+}
+
+/** A labelled bar under HP (feedback F05): mana and the class resource at a glance. */
+function ResourceBar({
+  label,
+  current,
+  max,
+  kind,
+}: {
+  label: string;
+  current: number;
+  max: number;
+  kind: 'mana' | 'resource';
+}) {
+  return (
+    <div className="combat-subbar">
+      <div className="combat-hp-head">
+        <span>{label}</span>
+        <span className="combat-hp-val">
+          {current} / {max}
+        </span>
+      </div>
+      <div className="carry-bar">
+        <div
+          className={`carry-fill carry-fill--${kind}`}
+          style={{ width: `${Math.max(0, Math.min(100, (current / max) * 100))}%` }}
+        />
+      </div>
     </div>
   );
 }

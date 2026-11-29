@@ -105,19 +105,26 @@ class StatDerivationEngineTest {
         }
 
         @Test
-        void scalesWithLevel() {
-            character.addItem(new InventoryEntry("light-armor", 1, 0, true));
-            // light armor: pa=1, paScaling=1, level=5 → 1 + 1*4 = 5
+        void scalesWithArmorTierNotCharacterLevel() {
+            character.addItem(new InventoryEntry("light-armor", 1, 5, true));
+            // light armor: pa=1, paScaling=1, armor tier 5 → 1 + 1*4 = 5
             assertThat(engine.computePA(character)).isEqualTo(5);
+        }
+
+        @Test
+        void unupgradedArmorStaysAtBaseOnALevel5Character() {
+            character.addItem(new InventoryEntry("light-armor", 1, 0, true));
+            assertThat(engine.computePA(character)).isEqualTo(1);
+            assertThat(engine.computeMA(character)).isEqualTo(4);
         }
     }
 
     @Nested
     class MagicArmor {
         @Test
-        void scalesWithLevel() {
-            character.addItem(new InventoryEntry("light-armor", 1, 0, true));
-            // light armor: ma=4, maScaling=4, level=5 → 4 + 4*4 = 20
+        void scalesWithArmorTier() {
+            character.addItem(new InventoryEntry("light-armor", 1, 5, true));
+            // light armor: ma=4, maScaling=4, armor tier 5 → 4 + 4*4 = 20
             assertThat(engine.computeMA(character)).isEqualTo(20);
         }
     }
@@ -171,6 +178,12 @@ class StatDerivationEngineTest {
             character.addEffect(new ActiveEffect("haste", "spell", 1, null, 3, 0));
             // haste: { stat: "apRecovery", value: 1 }
             assertThat(engine.computeAPRecovery(character)).isEqualTo(7);
+        }
+
+        @Test
+        void apBonusGrantsOneApPerStack() {
+            character.addEffect(new ActiveEffect("ap-bonus", "gm", 2, null, 3, 0));
+            assertThat(engine.computeAPRecovery(character)).isEqualTo(8);
         }
 
         @Test
@@ -264,10 +277,10 @@ class StatDerivationEngineTest {
 
     @Nested
     class CorrodedLadder {
-        // medium armor at level 5: AC 12 + DEXmod(2)×2 = 16, PA 2+2×4 = 10, MA 1+1×4 = 5.
+        // medium armor at tier 5: AC 12 + DEXmod(2)×2 = 16, PA 2+2×4 = 10, MA 1+1×4 = 5.
         @Test
         void threeTiersLowerAcHalvePaHalveMa() {
-            character.addItem(new InventoryEntry("medium-armor", 1, 0, true));
+            character.addItem(new InventoryEntry("medium-armor", 1, 5, true));
             character.addEffect(new ActiveEffect("corroded", "acid", 3, null, 1, 0));
 
             assertThat(engine.computeAC(character)).isEqualTo(11); // tier 1: −5
@@ -277,7 +290,7 @@ class StatDerivationEngineTest {
 
         @Test
         void twoTiersLeaveMaUntouched() {
-            character.addItem(new InventoryEntry("medium-armor", 1, 0, true));
+            character.addItem(new InventoryEntry("medium-armor", 1, 5, true));
             character.addEffect(new ActiveEffect("corroded", "acid", 2, null, 1, 0));
 
             assertThat(engine.computeAC(character)).isEqualTo(11);

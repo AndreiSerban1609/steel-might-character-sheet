@@ -49,6 +49,7 @@ export function InventoryPanel() {
   const doUpgrade = useCharacterStore((s) => s.doUpgrade);
   const doEquip = useCharacterStore((s) => s.doEquip);
   const doUnequip = useCharacterStore((s) => s.doUnequip);
+  const doSetMainHand = useCharacterStore((s) => s.doSetMainHand);
   const doUseConsumable = useCharacterStore((s) => s.doUseConsumable);
   const clearResolution = useCharacterStore((s) => s.clearResolution);
 
@@ -74,6 +75,8 @@ export function InventoryPanel() {
 
   if (!inventory) return <div className="panel-msg">Loading inventory…</div>;
 
+  const dualWielding =
+    inventory.items.filter((it) => it.equipped && itemById(it.itemId)?.kind === 'weapon').length > 1;
   const capacity = inventory.carryCapacity;
   const used = editing ? projected : inventory.carriedSpace;
   const over = used > capacity;
@@ -128,6 +131,16 @@ export function InventoryPanel() {
     const sellback = displaySellback(cat, Math.max(1, it.upgradeTier), it.silvered);
     return (
       <span className="inv-actions">
+        {it.equipped && it.offHand && (
+          <button
+            className="btn btn--ghost inv-act"
+            title="Swap hands: this weapon becomes the main hand (2 AP attacks, first strike of a both-hands attack)"
+            onClick={() => void doSetMainHand({ itemId: it.itemId, tier })}
+            disabled={acting}
+          >
+            Make main hand
+          </button>
+        )}
         {isEquippable(cat.kind) &&
           (it.equipped ? (
             <button
@@ -312,7 +325,7 @@ export function InventoryPanel() {
                       <span title={it.spellId ? itemLabel(it.itemId, customItems) : undefined}>
                         {displayName(it.itemId, it.spellId, customItems)}
                       </span>
-                      {it.upgradeTier > 0 && <span className="inv-kind">L{it.upgradeTier}</span>}
+                      {it.upgradeTier > 0 && <span className="inv-kind">lvl {it.upgradeTier}</span>}
                       {cat && <span className="inv-kind">{KIND_LABEL[cat.kind]}</span>}
                       {it.silvered && <span className="inv-kind">silvered</span>}
                       {it.chargesRemaining != null && (
@@ -320,7 +333,15 @@ export function InventoryPanel() {
                           ⚡ {it.chargesRemaining}
                         </span>
                       )}
-                      {it.equipped && <span className="inv-equipped">equipped</span>}
+                      {it.equipped && (
+                        <span className="inv-equipped">
+                          {!dualWielding || itemById(it.itemId)?.kind !== 'weapon'
+                            ? 'equipped'
+                            : it.offHand
+                              ? 'off hand'
+                              : 'main hand'}
+                        </span>
+                      )}
                     </div>
                     <span className="inv-qty-view">×{it.quantity}</span>
                     <span className="inv-space">{round1(it.space * it.quantity)} sl</span>
@@ -554,24 +575,28 @@ function Shop({
           </select>
         )}
         {tiered && (
+          <label className="shop-field" title="Item level (1–20)">
+            Lvl
+            <input
+              className="combat-num"
+              type="number"
+              min={1}
+              max={20}
+              value={tier}
+              onChange={(e) => setTier(Math.max(1, Math.min(20, Number.parseInt(e.target.value, 10) || 1)))}
+            />
+          </label>
+        )}
+        <label className="shop-field" title="Quantity">
+          Qty
           <input
             className="combat-num"
             type="number"
             min={1}
-            max={20}
-            title="Item level (1–20)"
-            value={tier}
-            onChange={(e) => setTier(Math.max(1, Math.min(20, Number.parseInt(e.target.value, 10) || 1)))}
+            value={quantity}
+            onChange={(e) => setQuantity(Math.max(1, Number.parseInt(e.target.value, 10) || 1))}
           />
-        )}
-        <input
-          className="combat-num"
-          type="number"
-          min={1}
-          title="Quantity"
-          value={quantity}
-          onChange={(e) => setQuantity(Math.max(1, Number.parseInt(e.target.value, 10) || 1))}
-        />
+        </label>
         {item?.kind === 'weapon' && (
           <label className="spell-self" title="×5 price — bypasses silver-vulnerable defenses">
             <input type="checkbox" checked={silvered} onChange={(e) => setSilvered(e.target.checked)} />

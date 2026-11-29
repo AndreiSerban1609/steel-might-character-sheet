@@ -224,7 +224,7 @@ export function PlayerDeckPanel() {
         <div className="deck-gallery">
           {playerDeck.cards.map((c, i) => (
             <div className="deck-gallery-cell" key={`${c.name}-${i}`} title={c.description || c.name}>
-              <CardFace card={c} pathId={pathId ?? undefined} size={56} />
+              <CardFace card={c} pathId={pathId ?? undefined} size={56} hideName />
               <span className="deck-gallery-name">{c.name}</span>
             </div>
           ))}

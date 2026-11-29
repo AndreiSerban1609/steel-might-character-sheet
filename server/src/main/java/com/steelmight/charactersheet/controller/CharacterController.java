@@ -144,6 +144,12 @@ public class CharacterController {
         return equipmentService.equip(playerId, req);
     }
 
+    @PostMapping("/{playerId}/actions/main-hand")
+    public ActionResponse<CombatSnapshot> mainHand(@PathVariable String playerId,
+                                                   @RequestBody EquipRequest req) {
+        return equipmentService.setMainHand(playerId, req);
+    }
+
     @PostMapping("/{playerId}/actions/unequip")
     public ActionResponse<CombatSnapshot> unequip(@PathVariable String playerId,
                                                   @RequestBody EquipRequest req) {

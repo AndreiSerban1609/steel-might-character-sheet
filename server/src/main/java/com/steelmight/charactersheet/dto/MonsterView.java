@@ -19,6 +19,10 @@ public record MonsterView(
         String name,
         int level,
         CombatSnapshot.HpView hp,
+        /** Live resource pools (ruling 2026-09-24); mana / resource are null when the block has none. */
+        CombatSnapshot.ApView ap,
+        CombatSnapshot.ManaView mana,
+        CombatSnapshot.ResourceView resource,
         int ac,
         int pa,
         int ma,

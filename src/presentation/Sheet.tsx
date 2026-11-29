@@ -1,3 +1,4 @@
+import { injuryLabel } from '../domain/partyStatus';
 import { useState } from 'react';
 import { useCharacterStore } from '../application/characterStore';
 import type { Viewport } from '../platform/metadataGateway';
@@ -77,6 +78,7 @@ export function Sheet() {
         </div>
         <span className="sheet-topbar-spacer" />
       </div>
+      <PartyStrip />
 
       {tab === 'stats' && <StatsPanel />}
       {tab === 'combat' && <CombatPanel />}
@@ -87,5 +89,46 @@ export function Sheet() {
       {tab === 'bio' && <BioPanel />}
       {tab === 'deck' && <PlayerDeckPanel />}
     </section>
+  );
+}
+
+/** F16: the party at a glance (name + injury label), toggled per viewer. */
+function PartyStrip() {
+  const roster = useCharacterStore((s) => s.roster);
+  const me = useCharacterStore((s) => s.selectedPlayerId);
+  const [shown, setShown] = useState(() => {
+    try {
+      return localStorage.getItem('sm.partyStrip') !== 'off';
+    } catch {
+      return true;
+    }
+  });
+  const party = roster.filter((r) => r.playerId !== me);
+  if (party.length === 0) return null;
+
+  function toggle() {
+    setShown(!shown);
+    try {
+      localStorage.setItem('sm.partyStrip', shown ? 'off' : 'on');
+    } catch {
+      /* per-viewer convenience only */
+    }
+  }
+
+  return (
+    <div className="party-strip">
+      <button className="btn btn--ghost party-strip-toggle" onClick={toggle} title="Show or hide the party">
+        {shown ? '▾ Party' : '▸ Party'}
+      </button>
+      {shown &&
+        party.map((r) => {
+          const label = injuryLabel(r.currentHp, r.maxHp);
+          return (
+            <span className={`party-chip party-chip--${label.toLowerCase()}`} key={r.playerId}>
+              {r.name} <span className="party-chip-status">{label}</span>
+            </span>
+          );
+        })}
+    </div>
   );
 }

@@ -23,5 +23,11 @@ public record MonsterTemplateView(
         List<AbilityScore> savingThrowProficiencies,
         Map<DamageType, Double> damageTaken,
         String abilitiesText,
-        Integer stackThreshold
+        Integer stackThreshold,
+        /** Effective values (defaults filled in) — the export shape imports as-is. Ruling 2026-09-24. */
+        int apRecovery,
+        int apMax,
+        int manaMax,
+        String resourceName,
+        Integer resourceMax
 ) {}

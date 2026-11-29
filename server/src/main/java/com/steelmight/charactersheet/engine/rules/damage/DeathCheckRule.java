@@ -10,10 +10,10 @@ import org.springframework.stereotype.Component;
 
 /**
  * Death check at 0 HP (M2-D, replaces the M0-B DownedRule marker):
- * - WILL modifier > 0 → DOWNED for that many rounds (N18: no Death fight during
- *   the window); the countdown decrements at the character's turn-end.
- * - WILL modifier <= 0 → DEAD outright, Death fight pending (fought after the
- *   current combat, N11a).
+ * - DOWNED for 1 + WILL modifier rounds (ruling 2026-11-28, was WILL mod; N18: no Death
+ *   fight during the window); the countdown decrements at the character's turn-end.
+ * - WILL modifier <= 0 → no window, DEAD outright, Death fight pending (fought after
+ *   the current combat, N11a).
  * Repeated hits while already downed/dead don't re-trigger.
  */
 @Component
@@ -35,6 +35,7 @@ public class DeathCheckRule implements ResolutionRule<DamageEvent> {
         }
 
         int willMod = character.getStats().modifier(AbilityScore.WILL);
+        int window = 1 + willMod;
         if (willMod <= 0) {
             character.setLifeStatus(LifeStatus.DEAD);
             character.setPendingDeathFight(true);
@@ -43,10 +44,10 @@ public class DeathCheckRule implements ResolutionRule<DamageEvent> {
             result.addTriggeredEffect("death");
         } else {
             character.setLifeStatus(LifeStatus.DOWNED);
-            character.setDownedRoundsRemaining(willMod);
+            character.setDownedRoundsRemaining(window);
             character.setDownsThisCombat(character.getDownsThisCombat() + 1);
-            result.addStep("downed", character.getName() + " is downed — " + willMod
-                    + " round(s) to revive (Medicine check)", 0, willMod);
+            result.addStep("downed", character.getName() + " is downed — " + window
+                    + " round(s) to revive (Medicine check)", 0, window);
             result.addTriggeredEffect("downed");
         }
     }

@@ -444,7 +444,7 @@ public class CharacterService {
                 .map(e -> new InventorySnapshot.ItemView(
                         e.getItemId(), e.getQuantity(), e.getUpgradeTier(), e.isEquipped(),
                         e.isSilvered(), statEngine.itemSpace(c, e.getItemId()),
-                        e.getChargesRemaining(), e.getStoredSpellId()))
+                        e.getChargesRemaining(), e.getStoredSpellId(), e.isOffHand()))
                 .toList();
         return new InventorySnapshot(items, c.getGold(),
                 statEngine.computeCarriedSpace(c), statEngine.computeCarryCapacity(c));
@@ -769,7 +769,8 @@ public class CharacterService {
             uses.add(new AbilitiesSnapshot.AbilityUseView(id, perRestRemaining, perRestMax, perTurnRemaining, perTurnMax));
         }
         var custom = c.getCustomAbilities().stream()
-                .map(a -> new AbilitiesSnapshot.CustomAbilityView(a.getName(), a.getText(), a.getApCost()))
+                .map(a -> new AbilitiesSnapshot.CustomAbilityView(a.getName(), a.getText(), a.getApCost(),
+                        a.getCost(), a.getRange(), a.getDuration()))
                 .toList();
         return new AbilitiesSnapshot(c.getClassId(), known, List.copyOf(c.getKnownAbilities()), uses, custom);
     }
@@ -928,6 +929,12 @@ public class CharacterService {
                 throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
                         "duplicate custom ability name: " + a.name().trim());
             }
+            for (var field : new String[] {a.cost(), a.range(), a.duration()}) {
+                if (field != null && field.length() > 100) {
+                    throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                            "cost/range/duration too long (max 100): " + a.name().trim());
+                }
+            }
             if (a.apCost() != null && (a.apCost() < 0 || a.apCost() > 30)) {
                 throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
                         "AP cost out of range (0-30): " + a.name().trim());
@@ -937,11 +944,16 @@ public class CharacterService {
         for (var a : entries) {
             // 0 AP means "explicitly free" — store as no cost so Use skips the spend step
             var apCost = a.apCost() != null && a.apCost() > 0 ? a.apCost() : null;
-            c.getCustomAbilities().add(new CustomAbility(a.name().trim(), a.text() != null ? a.text() : "", apCost));
+            c.getCustomAbilities().add(new CustomAbility(a.name().trim(), a.text() != null ? a.text() : "", apCost,
+                    blankToNull(a.cost()), blankToNull(a.range()), blankToNull(a.duration())));
         }
         repo.save(c);
         audit.log(c, "custom-abilities", "Custom ability list updated (" + entries.size() + " entries)");
         return buildAbilitiesSnapshot(c);
+    }
+
+    private static String blankToNull(String s) {
+        return s == null || s.isBlank() ? null : s.trim();
     }
 
     /**
@@ -967,7 +979,14 @@ public class CharacterService {
                     before, before - apCost);
             repo.save(c);
         }
+        var details = java.util.stream.Stream.of(
+                        ability.getCost() != null ? "Cost: " + ability.getCost() : null,
+                        ability.getRange() != null ? "Range: " + ability.getRange() : null,
+                        ability.getDuration() != null ? "Duration: " + ability.getDuration() : null)
+                .filter(java.util.Objects::nonNull)
+                .collect(java.util.stream.Collectors.joining(" · "));
         result.addStep("use-custom-ability", ability.getName()
+                + (details.isEmpty() ? "" : " [" + details + "]")
                 + (ability.getText().isBlank() ? "" : " — " + ability.getText())
                 + (apCost > 0
                         ? " (free-text — AP spent; the table adjudicates other costs and outcomes)"
@@ -1833,31 +1852,31 @@ public class CharacterService {
     public ActionResponse<CombatSnapshot> weaponAttack(String playerId, WeaponAttackRequest req) {
         var c = getCharacter(playerId);
 
-        var equippedWeapons = c.getInventory().stream()
-                .filter(InventoryEntry::isEquipped)
-                .filter(e -> {
-                    var it = statEngine.resolveItem(c, e.getItemId());
-                    return it != null && it.kind() == ItemKind.WEAPON;
-                })
-                .toList();
+        var equippedWeapons = equippedWeaponsMainFirst(c);
         if (equippedWeapons.isEmpty()) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "no weapon equipped");
         }
-        InventoryEntry entry;
+        boolean dualWielding = equippedWeapons.size() >= 2;
+        boolean bothHands = req != null && "both".equalsIgnoreCase(req.mode());
+        if (bothHands && !dualWielding) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                    "attacking with both hands needs two equipped weapons");
+        }
+        // The main hand is the named weapon, else the one picked in the inventory.
+        InventoryEntry mainHand;
         if (req != null && req.itemId() != null && !req.itemId().isBlank()) {
-            entry = equippedWeapons.stream()
+            mainHand = equippedWeapons.stream()
                     .filter(e -> e.getItemId().equals(req.itemId()))
                     .findFirst()
                     .orElseThrow(() -> new ResponseStatusException(HttpStatus.BAD_REQUEST,
                             req.itemId() + " is not an equipped weapon"));
-        } else if (equippedWeapons.size() == 1) {
-            entry = equippedWeapons.get(0);
         } else {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
-                    "dual-wielding — specify which weapon attacks (itemId)");
+            mainHand = equippedWeapons.get(0);
         }
-        var item = statEngine.resolveItem(c, entry.getItemId());
-        var node = item.node();
+        InventoryEntry offHand = bothHands
+                ? equippedWeapons.stream().filter(e -> e != mainHand).findFirst().orElseThrow()
+                : null;
+        var mainItem = statEngine.resolveItem(c, mainHand.getItemId());
 
         int threshold = statEngine.computeStackThreshold(c);
         for (var hit : ActiveMechanics.collect(c, gameData, threshold, MechanicType.PREVENT_ACTION)) {
@@ -1868,8 +1887,9 @@ public class CharacterService {
             }
         }
 
-        int apCost = Math.max(1, statEngine.resolveModifiedStat(c, ModifiableStat.WEAPON_AP_COST,
-                node.path("apCost").asInt(3)));
+        // Dual wielding (old Guide ln.593, ruled 2026-11-28): one weapon 2 AP, both weapons 3 AP.
+        int baseCost = dualWielding ? (bothHands ? 3 : 2) : mainItem.node().path("apCost").asInt(3);
+        int apCost = Math.max(1, statEngine.resolveModifiedStat(c, ModifiableStat.WEAPON_AP_COST, baseCost));
         requireSufficient("ap", c.getAp().getCurrent(), apCost);
 
         // Story 2.3 last mile: a named target is resolved (and taunt-checked) BEFORE spending —
@@ -1883,19 +1903,9 @@ public class CharacterService {
             combatActions.enforceTaunt(c, target);
         }
 
-        boolean proficient = statEngine.isProficientWith(c, item);
-        // finesse weapons list several stats — the best modifier applies
-        int statMod = 0;
-        boolean first = true;
-        for (var s : node.path("stat")) {
-            int mod = c.getStats().modifier(parseAbility(s.asText()));
-            if (first || mod > statMod) statMod = mod;
-            first = false;
-        }
-
         // Advantage/disadvantage on own attacks: active effects (unconditional
         // ones — "while flanking" etc. stay DM calls) plus non-proficient armor
-        // (Q30); one advantage cancels one disadvantage.
+        // (Q30); one advantage cancels one disadvantage. Applies to every swing.
         int advantage = 0;
         int disadvantage = 0;
         var chargedToConsume = new java.util.ArrayList<String>();
@@ -1917,31 +1927,97 @@ public class CharacterService {
         var result = new ResolutionResult();
         int apBefore = c.getAp().getCurrent();
         c.getAp().setCurrent(apBefore - apCost);
-        result.addStep("spend-ap", "Spent " + apCost + " AP attacking with " + item.name(),
+        String attackName = bothHands
+                ? mainItem.name() + " + " + statEngine.resolveItem(c, offHand.getItemId()).name() + " (both hands)"
+                : mainItem.name();
+        if (dualWielding) result.putPayload("dualWield", bothHands ? "both" : "main");
+        result.addStep("spend-ap", "Spent " + apCost + " AP attacking with " + attackName,
                 apBefore, apBefore - apCost);
+
+        result.getPayload().putAll(swing(c, mainHand, target, advantage, disadvantage, true, "", result));
+        if (offHand != null) {
+            // The off-hand strike rolls its own attack and adds no stat modifier to damage,
+            // unless the Agile combat style is known (full modifier).
+            boolean agile = c.getKnownAbilities().contains("style-agile");
+            if (target != null && target.getLifeStatus() != LifeStatus.ALIVE) {
+                result.addStep("off-hand", "Off-hand strike skipped — " + target.getName() + " is already down", 0, 0);
+            } else {
+                result.putPayload("offHand",
+                        swing(c, offHand, target, advantage, disadvantage, agile, "Off-hand: ", result));
+            }
+        }
+
+        if (armorDisadvantage) {
+            result.addStep("proficiency",
+                    "Non-proficient armor imposes disadvantage on weapon attacks", 0, 0);
+        }
+
+        // single-use riders (disadvantage-next-attack) are spent by this attack
+        for (var effectId : chargedToConsume.stream().distinct().toList()) {
+            mergeSteps(result, "attack", effectEngine.remove(c, effectId));
+            result.addTriggeredEffect("consumed:" + effectId);
+        }
+
+        repo.save(c);
+        audit.log(c, "weapon-attack", "Attacked with " + attackName);
+        return new ActionResponse<>(result, buildCombatSnapshot(c));
+    }
+
+    /** Equipped weapons, the main hand first (the off-hand flag is set from the inventory). */
+    public List<InventoryEntry> equippedWeaponsMainFirst(GameCharacter c) {
+        return c.getInventory().stream()
+                .filter(InventoryEntry::isEquipped)
+                .filter(e -> {
+                    var it = statEngine.resolveItem(c, e.getItemId());
+                    return it != null && it.kind() == ItemKind.WEAPON;
+                })
+                .sorted(java.util.Comparator.comparing(InventoryEntry::isOffHand))
+                .toList();
+    }
+
+    /**
+     * One weapon strike: attack roll (vs the target's AC when named), damage, landing.
+     * Returns this swing's payload (weapon, damageType, properties, attackRoll, damage).
+     * damageMod=false drops the stat modifier from DAMAGE only (the off-hand rule).
+     */
+    private java.util.Map<String, Object> swing(GameCharacter c, InventoryEntry entry, Combatant target,
+                                                int advantage, int disadvantage, boolean damageMod,
+                                                String label, ResolutionResult result) {
+        var item = statEngine.resolveItem(c, entry.getItemId());
+        var node = item.node();
+        var payload = new java.util.LinkedHashMap<String, Object>();
+
+        boolean proficient = statEngine.isProficientWith(c, item);
+        // finesse weapons list several stats — the best modifier applies
+        int statMod = 0;
+        boolean first = true;
+        for (var s : node.path("stat")) {
+            int mod = c.getStats().modifier(parseAbility(s.asText()));
+            if (first || mod > statMod) statMod = mod;
+            first = false;
+        }
 
         var weaponInfo = new java.util.LinkedHashMap<String, Object>();
         weaponInfo.put("id", item.id());
         weaponInfo.put("name", item.name());
-        result.putPayload("weapon", weaponInfo);
-        if (node.hasNonNull("damageType")) result.putPayload("damageType", node.path("damageType").asText());
-        if (entry.isSilvered()) result.putPayload("silvered", true);
+        payload.put("weapon", weaponInfo);
+        if (node.hasNonNull("damageType")) payload.put("damageType", node.path("damageType").asText());
+        if (entry.isSilvered()) payload.put("silvered", true);
         if (proficient && node.path("properties").isArray() && !node.path("properties").isEmpty()) {
             var properties = new java.util.ArrayList<String>();
             node.path("properties").forEach(p -> properties.add(p.asText()));
-            result.putPayload("properties", properties);
+            payload.put("properties", properties);
         }
 
         var attackRoll = new java.util.LinkedHashMap<String, Object>();
         int attackBonus = proficient ? statEngine.computeProficiencyBonus(c) + statMod : 0;
-        boolean critical = false;
 
         if (disadvantage >= 2) {
             // Guide 4.3: an attack that already has disadvantage while wearing
             // non-proficient armor misses automatically.
             attackRoll.put("autoMiss", true);
-            result.putPayload("attackRoll", attackRoll);
-            result.addStep("attack-roll", "Stacked disadvantage — automatic miss", 0, 0);
+            payload.put("attackRoll", attackRoll);
+            result.addStep("attack-roll", label + "Stacked disadvantage — automatic miss", 0, 0);
         } else {
             var rolls = new java.util.ArrayList<Integer>();
             rolls.add(1 + randomSource.nextInt(20));
@@ -1953,7 +2029,7 @@ public class CharacterService {
             }
             int critPercent = statEngine.resolveModifiedStat(c, ModifiableStat.CRIT_RANGE, 5);
             int critFrom = Math.max(2, 21 - Math.max(1, critPercent / 5));
-            critical = natural >= critFrom;
+            boolean critical = natural >= critFrom;
             boolean fumble = natural == 1;
 
             attackRoll.put("roll", natural);
@@ -1976,9 +2052,9 @@ public class CharacterService {
                 attackRoll.put("hit", hit);
                 versus = " vs " + target.getName() + "'s AC " + targetAC + (hit ? " — HIT" : " — MISS");
             }
-            result.putPayload("attackRoll", attackRoll);
+            payload.put("attackRoll", attackRoll);
             result.addStep("attack-roll",
-                    "Weapon attack: d20 " + natural
+                    label + item.name() + ": d20 " + natural
                             + (rolls.size() > 1 ? " (rolled " + rolls + (advantage > 0 ? ", advantage" : ", disadvantage") + ")" : "")
                             + " + " + attackBonus + " = " + (natural + attackBonus)
                             + (critical ? " — CRITICAL" : "")
@@ -1986,7 +2062,7 @@ public class CharacterService {
                             + versus,
                     natural, natural + attackBonus);
 
-            // damage: dice + flat + per-level scaling (+ stat mod when proficient)
+            // damage: dice + flat + per-tier scaling (+ stat mod when proficient)
             int weaponLevel = Math.max(1, entry.getUpgradeTier());
             var damageNode = node.path("damage");
             var formula = new DiceFormula(
@@ -1994,8 +2070,9 @@ public class CharacterService {
                     damageNode.path("flat").asInt(0)
                             + node.path("scaling").asInt(0) * (weaponLevel - 1),
                     Dice.from(damageNode.path("dice")));
-            var damage = rollFormula(formula, null, 0, proficient ? statMod : 0, 0, critical, result, "damage");
-            result.putPayload("damage", damage);
+            var damage = rollFormula(formula, null, 0, proficient && damageMod ? statMod : 0, 0,
+                    critical, result, "damage");
+            payload.put("damage", damage);
 
             // A hit lands through the target's own pipeline (resistance → armor → shields →
             // HP → death), attributed to this attacker.
@@ -2010,23 +2087,10 @@ public class CharacterService {
         }
 
         if (!proficient) {
-            result.addStep("proficiency", "Not proficient with " + item.name()
+            result.addStep("proficiency", label + "Not proficient with " + item.name()
                     + " — bare d20, no stat modifier, weapon properties unavailable", 0, 0);
         }
-        if (armorDisadvantage) {
-            result.addStep("proficiency",
-                    "Non-proficient armor imposes disadvantage on weapon attacks", 0, 0);
-        }
-
-        // single-use riders (disadvantage-next-attack) are spent by this attack
-        for (var effectId : chargedToConsume.stream().distinct().toList()) {
-            mergeSteps(result, "attack", effectEngine.remove(c, effectId));
-            result.addTriggeredEffect("consumed:" + effectId);
-        }
-
-        repo.save(c);
-        audit.log(c, "weapon-attack", "Attacked with " + node.path("name").asText(entry.getItemId()));
-        return new ActionResponse<>(result, buildCombatSnapshot(c));
+        return payload;
     }
 
     private int spellLevelAccess(CasterType casterType, int characterLevel) {
@@ -2764,14 +2828,7 @@ public class CharacterService {
                 List.copyOf(c.getProficiencies()),
                 effectViews,
                 statEngine.findEquippedWeaponId(c),
-                c.getInventory().stream()
-                        .filter(InventoryEntry::isEquipped)
-                        .filter(e -> {
-                            var it = statEngine.resolveItem(c, e.getItemId());
-                            return it != null && it.kind() == ItemKind.WEAPON;
-                        })
-                        .map(InventoryEntry::getItemId)
-                        .toList(),
+                equippedWeaponsMainFirst(c).stream().map(InventoryEntry::getItemId).toList(),
                 statEngine.findEquippedArmorId(c),
                 conditions,
                 deriveProficiencyPenalties(c),
@@ -2783,7 +2840,8 @@ public class CharacterService {
                         .toList(),
                 c.getXp(),
                 xpRules.xpToNext(c.getLevel()),
-                xpRules.levelFor(c.getXp()) > c.getLevel()
+                xpRules.levelFor(c.getXp()) > c.getLevel(),
+                statEngine.computeProficiencyBonus(c)
         );
     }
 

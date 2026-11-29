@@ -22,6 +22,10 @@ import com.steelmight.charactersheet.model.Stats;
 import com.steelmight.charactersheet.repository.CharacterRepository;
 import com.steelmight.charactersheet.repository.MonsterInstanceRepository;
 import com.steelmight.charactersheet.repository.MonsterTemplateRepository;
+import com.steelmight.charactersheet.dto.SpendResourceRequest;
+import com.steelmight.charactersheet.dto.GainResourceRequest;
+import com.steelmight.charactersheet.engine.ResolutionResult;
+import java.util.Locale;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -42,6 +46,8 @@ import java.util.Map;
 public class MonsterService {
 
     private static final int MAX_SPAWN = 20;
+    /** Pool keys a named resource may not shadow. */
+    private static final java.util.Set<String> RESERVED_RESOURCE_KEYS = java.util.Set.of("ap", "mana", "hp");
 
     private final MonsterTemplateRepository templates;
     private final MonsterInstanceRepository instances;
@@ -130,6 +136,28 @@ public class MonsterService {
         if (req.stackThreshold() != null && req.stackThreshold() < 1) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "stackThreshold must be at least 1");
         }
+        // Resource economy (2026-09-24)
+        if (req.apRecovery() != null && req.apRecovery() < 0) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "apRecovery must be >= 0");
+        }
+        if (req.apMax() != null && req.apMax() < 1) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "apMax must be at least 1");
+        }
+        if (req.manaMax() != null && req.manaMax() < 0) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "manaMax must be >= 0");
+        }
+        String resourceName = req.resourceName() != null && !req.resourceName().isBlank()
+                ? req.resourceName().trim() : null;
+        if (resourceName != null) {
+            if (RESERVED_RESOURCE_KEYS.contains(resourceName.toLowerCase(Locale.ROOT))) {
+                throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                        "resourceName '" + resourceName + "' is reserved — pick another name");
+            }
+            if (req.resourceMax() == null || req.resourceMax() < 1) {
+                throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                        "resourceMax (>= 1) is required with resourceName");
+            }
+        }
 
         var block = t.getBlock() != null ? t.getBlock() : MonsterBlock.empty();
         block.setLevel(req.level());
@@ -142,6 +170,11 @@ public class MonsterService {
         block.setInitiativeBonus(req.initiativeBonus());
         block.setStackThreshold(req.stackThreshold());
         block.setAbilitiesText(req.abilitiesText());
+        block.setApRecovery(req.apRecovery());
+        block.setApMax(req.apMax());
+        block.setManaMax(req.manaMax());
+        block.setResourceName(resourceName);
+        block.setResourceMax(resourceName != null ? req.resourceMax() : null);
         var stats = new Stats(10, 10, 10, 10, 10, 10, 10);
         if (req.stats() != null) {
             req.stats().forEach((ability, score) -> {
@@ -171,7 +204,9 @@ public class MonsterService {
                 b.getLevel(), b.getMaxHp(), b.getAc(), b.getPa(), b.getMa(), b.getSpeed(), b.getMight(),
                 b.getInitiativeBonus(), b.getStats().toMap(),
                 List.copyOf(t.getSavingThrowProficiencies()), Map.copyOf(t.getDamageTaken()),
-                b.getAbilitiesText(), b.getStackThreshold());
+                b.getAbilitiesText(), b.getStackThreshold(),
+                b.getApRecovery(), b.getApMax(), b.getManaMax(),
+                b.getResourceName(), b.hasResource() ? b.getResourceMax() : null);
     }
 
     // ---- Instances (the fight) ----
@@ -189,7 +224,9 @@ public class MonsterService {
     /**
      * Stamp a template into the fight. Names auto-number per template: a lone first spawn
      * keeps the bare name ("Goblin"); anything after that, or a batch, is numbered from the
-     * count already in the room ("Goblin 2", "Goblin 3" …).
+     * count already in the room ("Goblin 2", "Goblin 3" …). Into a running encounter the
+     * batch joins as one late-arrival wave: sorted by initiative among itself, placed after
+     * everyone already in the order (ruling 2026-09-24).
      */
     public List<MonsterView> spawn(String room, SpawnMonstersRequest req) {
         var template = requireTemplate(room, req.templateId());
@@ -199,13 +236,16 @@ public class MonsterService {
                     "count must be between 1 and " + MAX_SPAWN);
         }
         long existing = instances.countByRoomNameAndTemplateId(room, template.getId());
-        var spawned = new ArrayList<MonsterView>();
+        var stamped = new ArrayList<MonsterInstance>();
         for (int i = 0; i < count; i++) {
             long ordinal = existing + i + 1;
             String name = (existing == 0 && count == 1) ? template.getName() : template.getName() + " " + ordinal;
-            var m = instances.save(new MonsterInstance(template, name));
-            // Reinforcements: a running encounter rolls them in where their initiative lands.
-            encounters.join(room, m);
+            stamped.add(instances.save(new MonsterInstance(template, name)));
+        }
+        // Reinforcements: one wave at the END of a running order (no-op without an encounter).
+        encounters.joinAll(room, stamped);
+        var spawned = new ArrayList<MonsterView>();
+        for (var m : stamped) {
             audit.log(room, m.getCombatantId(), m.getDisplayName(), "spawn",
                     "Joined the fight (" + template.getName() + ", level " + m.getLevel() + ")");
             spawned.add(toView(m));
@@ -240,6 +280,12 @@ public class MonsterService {
                     c.getName() + " is not in room '" + room + "'");
         }
         var stats = c.getStats();
+        // Full resources (N11c) means the mirror carries the character's AP / mana / class
+        // resource ceilings too (2026-09-24). Builders (unbounded) fall back to the stored max.
+        Integer derivedResMax = c.getResource() != null ? statEngine.computeClassResourceMax(c) : null;
+        Integer resourceMax = c.getResource() == null ? null
+                : derivedResMax == null || derivedResMax == StatDerivationEngine.UNBOUNDED_RESOURCE
+                        ? Math.max(1, c.getResource().getMax()) : Math.max(1, derivedResMax);
         var req = new MonsterTemplateRequest(
                 c.getName() + " (death fight)", c.getLevel(),
                 statEngine.computeMaxHP(c), statEngine.computeAC(c), statEngine.computePA(c), statEngine.computeMA(c),
@@ -248,7 +294,9 @@ public class MonsterService {
                 gameData.getRaceDamageTaken(c.getRaceId()),
                 "Death fight mirror of " + c.getName() + " at full resources (N11c). "
                         + "Class: " + c.getClassId() + ", race: " + c.getRaceId() + ".",
-                null);
+                null,
+                statEngine.computeAPRecovery(c), statEngine.computeMaxAP(c), statEngine.computeMaxMana(c),
+                c.getResource() != null ? c.getResource().getType() : null, resourceMax);
         return createTemplate(room, req);
     }
 
@@ -285,16 +333,105 @@ public class MonsterService {
     }
 
     /**
-     * DoT ticks + start-of-turn triggers (no AP, E1). Gated like a player's turn when the
-     * room's encounter runs; in combat turns begin automatically, so this is the free-play
-     * / GM path.
+     * DoT ticks, AP recovery (none on the first turn of a combat — same rule as players),
+     * start-of-turn triggers. Gated like a player's turn when the room's encounter runs; in
+     * combat turns begin automatically, so this is the free-play / GM path.
      */
     public ActionResponse<MonsterView> turnStart(String room, Long id) {
         var m = requireInstance(room, id);
-        encounters.validateAndMarkTurnStart(m);
-        var result = turnTicks.turnStart(m, false);
+        boolean apRecovery = encounters.validateAndMarkTurnStart(m);
+        var result = turnTicks.turnStart(m, apRecovery);
         persist(m);
         return new ActionResponse<>(result, toView(m));
+    }
+
+    // ---- Resource ledger (ruling 2026-09-24: the GM spends and restores by hand) ----
+
+    /** Combat start (Q18, as for players): AP to its starting value. Silent when already there. */
+    public void combatStart(String room, Long id) {
+        var m = requireInstance(room, id);
+        int starting = Math.min(statEngine.computeMaxAP(m), m.getAp().getRecovery());
+        if (m.getAp().getCurrent() != starting) {
+            m.getAp().setCurrent(starting);
+            instances.save(m);
+        }
+    }
+
+    /** Validated spend: insufficient → 400, never a partial spend, never clamped (mirrors the player ledger). */
+    public ActionResponse<MonsterView> spendResource(String room, Long id, SpendResourceRequest req) {
+        var m = requireInstance(room, id);
+        if (req.amount() <= 0) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "amount must be positive");
+        }
+        var result = new ResolutionResult();
+        String noteSuffix = req.note() != null && !req.note().isBlank() ? " — " + req.note().trim() : "";
+        var pool = resolvePool(m, req.resource());
+        int before = pool.current();
+        if (before < req.amount()) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                    "Insufficient " + pool.key() + ": have " + before + ", need " + req.amount());
+        }
+        pool.set(before - req.amount());
+        result.addStep("spend-" + pool.key(), "Spent " + req.amount() + " " + pool.label() + noteSuffix,
+                before, before - req.amount());
+        persist(m);
+        audit.log(room, m.getCombatantId(), m.getDisplayName(), "spend-resource",
+                "Spent " + req.amount() + " " + pool.label() + noteSuffix);
+        return new ActionResponse<>(result, toView(m));
+    }
+
+    /** Capped gain: the overflow is reported, not banked. */
+    public ActionResponse<MonsterView> gainResource(String room, Long id, GainResourceRequest req) {
+        var m = requireInstance(room, id);
+        if (req.amount() <= 0) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "amount must be positive");
+        }
+        var result = new ResolutionResult();
+        var pool = resolvePool(m, req.resource());
+        int before = pool.current();
+        int after = Math.min(pool.max(), before + req.amount());
+        int lost = before + req.amount() - after;
+        pool.set(after);
+        result.addStep("gain-" + pool.key(),
+                "Gained " + (after - before) + " " + pool.label() + (lost > 0 ? " (" + lost + " lost to cap)" : ""),
+                before, after);
+        persist(m);
+        audit.log(room, m.getCombatantId(), m.getDisplayName(), "gain-resource",
+                "Gained " + (after - before) + " " + pool.label());
+        return new ActionResponse<>(result, toView(m));
+    }
+
+    /** One of a monster's pools behind a uniform read/write seam. */
+    private record Pool(String key, String label, java.util.function.IntSupplier get,
+                        java.util.function.IntConsumer setter, java.util.function.IntSupplier maxGet) {
+        int current() { return get.getAsInt(); }
+        int max() { return maxGet.getAsInt(); }
+        void set(int v) { setter.accept(v); }
+    }
+
+    private Pool resolvePool(MonsterInstance m, String resource) {
+        String key = resource == null ? "" : resource.trim();
+        switch (key.toLowerCase(Locale.ROOT)) {
+            case "ap" -> {
+                var ap = m.getAp();
+                return new Pool("ap", "AP", ap::getCurrent, ap::setCurrent, () -> statEngine.computeMaxAP(m));
+            }
+            case "mana" -> {
+                var mana = m.getMana();
+                if (mana == null) {
+                    throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                            m.getDisplayName() + " has no mana pool");
+                }
+                return new Pool("mana", "mana", mana::getCurrent, mana::setCurrent, mana::getMax);
+            }
+            default -> {
+                var res = m.getResource();
+                if (res != null && res.getType().equalsIgnoreCase(key)) {
+                    return new Pool(res.getType(), res.getType(), res::getCurrent, res::setCurrent, res::getMax);
+                }
+                throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Unknown resource: " + resource);
+            }
+        }
     }
 
     /**
@@ -328,9 +465,15 @@ public class MonsterService {
     public MonsterView toView(MonsterInstance m) {
         var b = m.getBlock();
         Map<AbilityScore, Integer> modifiers = new HashMap<>(m.getStats().modifierMap());
+        var mana = m.getMana();
+        var res = m.getResource();
         return new MonsterView(
                 m.getId(), m.getCombatantId(), m.getTemplateId(), m.getDisplayName(), m.getLevel(),
                 new CombatSnapshot.HpView(m.getHp().getCurrent(), statEngine.computeMaxHP(m), m.getHp().getTemp()),
+                new CombatSnapshot.ApView(m.getAp().getCurrent(), statEngine.computeAPRecovery(m),
+                        statEngine.computeMaxAP(m)),
+                mana != null ? new CombatSnapshot.ManaView(mana.getCurrent(), mana.getMax()) : null,
+                res != null ? new CombatSnapshot.ResourceView(res.getType(), res.getCurrent(), res.getMax()) : null,
                 statEngine.computeAC(m), statEngine.computePA(m), statEngine.computeMA(m),
                 statEngine.computeSpeed(m), b.getMight(),
                 m.getStats().toMap(), modifiers,

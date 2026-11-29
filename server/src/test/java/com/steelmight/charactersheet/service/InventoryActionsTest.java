@@ -276,6 +276,49 @@ class InventoryActionsTest {
                     .isEqualTo("longsword");
         }
 
+        /** Feedback F13: a stack of two identical light weapons splits so both can be held. */
+        @Test
+        void twoIdenticalLightWeaponsFromOneStackDualWieldAndMergeBack() {
+            var c = withItems("barbarian", "warrior");
+            c.addItem(new InventoryEntry("dagger", 2, 1, false));
+            repo.save(c);
+
+            equipment.equip("hero", eq("dagger"));
+            equipment.equip("hero", eq("dagger"));
+            var items = service.getInventorySnapshot("hero").items();
+            assertThat(items.stream().filter(i -> i.equipped()).count()).isEqualTo(2);
+
+            equipment.unequip("hero", eq("dagger"));
+            equipment.unequip("hero", eq("dagger"));
+            items = service.getInventorySnapshot("hero").items();
+            assertThat(items).hasSize(1);
+            assertThat(items.get(0).quantity()).isEqualTo(2);
+            assertThat(items.get(0).equipped()).isFalse();
+        }
+
+        @Test
+        void secondLightWeaponGoesToTheOffHandAndTheInventoryCanSwapHands() {
+            var c = withItems("barbarian", "warrior");
+            c.addItem(new InventoryEntry("hand-axe", 1, 1, false));
+            c.addItem(new InventoryEntry("dagger", 1, 1, false));
+            repo.save(c);
+
+            equipment.equip("hero", eq("hand-axe"));
+            equipment.equip("hero", eq("dagger"));
+            assertThat(service.getCombatSnapshot("hero").equippedWeapons()).containsExactly("hand-axe", "dagger");
+            assertThat(service.getInventorySnapshot("hero").items())
+                    .anyMatch(i -> i.itemId().equals("dagger") && i.offHand());
+
+            equipment.setMainHand("hero", eq("dagger"));
+            assertThat(service.getCombatSnapshot("hero").equippedWeapons()).containsExactly("dagger", "hand-axe");
+
+            // unequipping the main hand leaves the other weapon as the main hand
+            equipment.unequip("hero", eq("dagger"));
+            assertThat(service.getInventorySnapshot("hero").items()).noneMatch(i -> i.offHand());
+            assertThatThrownBy(() -> equipment.setMainHand("hero", eq("dagger")))
+                    .hasMessageContaining("not an equipped weapon");
+        }
+
         // Criterion 3 — non-proficient equip succeeds, penalties surface, casting blocked
         @Test
         void nonProficientArmorListsPenaltiesAndBlocksCasting() {

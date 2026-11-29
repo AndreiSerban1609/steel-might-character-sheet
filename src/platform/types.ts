@@ -152,6 +152,10 @@ export interface CustomAbilityView {
   text: string;
   /** Optional flat AP cost — Use spends it through the validated path; null = table call. */
   apCost?: number | null;
+  /** free-text standard fields (F19) */
+  cost?: string | null;
+  range?: string | null;
+  duration?: string | null;
 }
 
 /** Known class abilities: group-null entries are class-granted; picked = the editable choices. */
@@ -221,6 +225,11 @@ export interface EncounterEntryView {
   maxHp: number | null;
   /** Notes of the player's readied reactions (2026-08-27) — shown as ⚑ chips; empty for monsters. */
   prepared: string[];
+  /** A monster's live AP (ruling 2026-09-24 — monsters run the resource economy); null for players. */
+  ap: number | null;
+  maxAp: number | null;
+  /** Arrival wave: 0 = the order as rolled; N = the N-th batch of late arrivals, placed after everyone before it. */
+  wave: number;
 }
 
 /** A live monster in the room's fight (server: dto.MonsterView). */
@@ -232,6 +241,10 @@ export interface MonsterView {
   name: string;
   level: number;
   hp: { current: number; max: number; temp: number };
+  /** Live resource pools (ruling 2026-09-24); mana / resource are null when the block has none. */
+  ap: ApView;
+  mana: ManaView | null;
+  resource: ResourceView | null;
   ac: number;
   pa: number;
   ma: number;
@@ -267,12 +280,24 @@ export interface MonsterTemplateRequest {
   abilitiesText: string | null;
   /** Ruling E2: authored stack threshold; null = ceil(level/2). */
   stackThreshold: number | null;
+  /** Resource economy (ruling 2026-09-24). null = the players' defaults (AP 6 / 10), no mana, no named resource. */
+  apRecovery: number | null;
+  apMax: number | null;
+  manaMax: number | null;
+  /** Optional named resource the GM tracks by hand ("fury"); not ap / mana / hp. */
+  resourceName: string | null;
+  /** Required (>= 1) when resourceName is set. */
+  resourceMax: number | null;
 }
 
 export interface MonsterTemplateView extends MonsterTemplateRequest {
   id: number;
   roomName: string;
   stats: Record<AbilityScore, number>;
+  /** Effective values — the server fills the defaults in so an export imports as-is. */
+  apRecovery: number;
+  apMax: number;
+  manaMax: number;
 }
 
 /** Snapshot from a combatant action route: exactly one of character/monster is set. */
@@ -406,6 +431,10 @@ export interface ResolutionPayload {
   newAbilities?: string[];
   /** weapon attacks */
   weapon?: { id: string; name: string };
+  /** dual wielding: which attack was made ('main' 2 AP, 'both' 3 AP) */
+  dualWield?: 'main' | 'both';
+  /** 'both' only: the off-hand strike — own attack roll, no stat mod on damage unless Agile */
+  offHand?: { weapon: { id: string; name: string }; attackRoll?: AttackRollView; damage?: RollBreakdown; damageType?: string };
   silvered?: boolean;
   properties?: string[];
 }
@@ -462,6 +491,8 @@ export interface InventoryItemView {
   chargesRemaining?: number | null;
   /** scrolls: the spell written on this scroll ("Scroll of Magic Bolt") */
   spellId?: string | null;
+  /** dual wielding: this equipped weapon is the off hand */
+  offHand?: boolean;
 }
 
 export interface InventorySnapshot {
@@ -585,6 +616,8 @@ export interface CombatSnapshot {
   xpToNext: number | null;
   /** XP already covers the next level — the level-up flow may run (it is never automatic). */
   levelAvailable: boolean;
+  /** proficiency bonus (feedback F04) */
+  proficiencyBonus: number;
 }
 
 export interface PreparedReactionView {

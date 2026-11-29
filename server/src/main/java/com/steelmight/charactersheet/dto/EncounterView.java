@@ -26,9 +26,15 @@ public record EncounterView(
      * metadata keys); {@code hp}/{@code maxHp} are null for players, whose vitals live
      * in their own mirrored sheet slices.
      */
-    /** {@code prepared}: the notes of a player's readied reactions (2026-08-27); empty for monsters. */
+    /**
+     * {@code prepared}: the notes of a player's readied reactions (2026-08-27); empty for monsters.
+     * {@code ap}/{@code maxAp}: a monster's action points, live (ruling 2026-09-24 — monsters run
+     * the resource economy, the GM spends for them); null for players. {@code wave}: 0 for the
+     * original order, N for the N-th batch of late arrivals — they sit after everyone before them.
+     */
     public record Entry(String playerId, String name, int initiative, String status, boolean surprised,
-                        CombatantType combatantType, Integer hp, Integer maxHp, List<String> prepared) {}
+                        CombatantType combatantType, Integer hp, Integer maxHp, List<String> prepared,
+                        Integer ap, Integer maxAp, int wave) {}
 
     public static EncounterView inactive() {
         return new EncounterView(false, 0, null, false, List.of(), 0);

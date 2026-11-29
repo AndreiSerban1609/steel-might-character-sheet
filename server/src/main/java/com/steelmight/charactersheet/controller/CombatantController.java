@@ -3,6 +3,8 @@ package com.steelmight.charactersheet.controller;
 import com.steelmight.charactersheet.dto.ActionResponse;
 import com.steelmight.charactersheet.dto.ApplyEffectRequest;
 import com.steelmight.charactersheet.dto.CombatantView;
+import com.steelmight.charactersheet.dto.SpendResourceRequest;
+import com.steelmight.charactersheet.dto.GainResourceRequest;
 import com.steelmight.charactersheet.dto.DamageRequest;
 import com.steelmight.charactersheet.dto.HealRequest;
 import com.steelmight.charactersheet.service.CombatantActionService;
@@ -51,6 +53,20 @@ public class CombatantController {
     public ActionResponse<CombatantView> removeEffect(@PathVariable String room, @PathVariable String combatantId,
                                                       @RequestParam String effectId) {
         return actions.removeEffect(room, combatantId, effectId);
+    }
+
+    /** Validated spend of AP / mana / the named resource (2026-09-24 — monsters run the ledger too). */
+    @PostMapping("/actions/spend-resource")
+    public ActionResponse<CombatantView> spendResource(@PathVariable String room, @PathVariable String combatantId,
+                                                       @Valid @RequestBody SpendResourceRequest req) {
+        return actions.spendResource(room, combatantId, req);
+    }
+
+    /** Capped gain of AP / mana / the named resource. */
+    @PostMapping("/actions/gain-resource")
+    public ActionResponse<CombatantView> gainResource(@PathVariable String room, @PathVariable String combatantId,
+                                                      @Valid @RequestBody GainResourceRequest req) {
+        return actions.gainResource(room, combatantId, req);
     }
 
     @PostMapping("/actions/turn-start")

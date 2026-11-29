@@ -3,6 +3,8 @@ package com.steelmight.charactersheet.service;
 import com.steelmight.charactersheet.dto.ApplyEffectRequest;
 import com.steelmight.charactersheet.dto.CombatantView;
 import com.steelmight.charactersheet.dto.DamageRequest;
+import com.steelmight.charactersheet.dto.SpendResourceRequest;
+import com.steelmight.charactersheet.dto.GainResourceRequest;
 import com.steelmight.charactersheet.dto.HealRequest;
 import com.steelmight.charactersheet.dto.MonsterTemplateRequest;
 import com.steelmight.charactersheet.dto.MonsterTemplateView;
@@ -33,7 +35,8 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 /**
  * Epic 2 Story 2.2 (ADR-001): monsters are Combatants — they take damage through the same
  * resist → armor → HP → death pipeline as players, tick DoTs, and answer the combatant
- * action routes next to players. Rulings E1/E2/E4/E7/E9 each get a case.
+ * action routes next to players. Rulings E2/E4/E7/E9 each get a case; E1's "no AP pool" was
+ * superseded 2026-09-24 — monsters run the resource ledger, the GM spends by hand.
  */
 @SpringBootTest
 class MonsterServiceTest {
@@ -178,7 +181,7 @@ class MonsterServiceTest {
         assertThat(healed.snapshot().hp().current()).isEqualTo(40); // capped at authored max
     }
 
-    // ---- Effects, thresholds (E2) and turn ticks (E1: no AP) ----
+    // ---- Effects, thresholds (E2) and turn ticks ----
 
     @Test
     void authoredStackThresholdReplacesTheFormula_E2() {
@@ -202,23 +205,108 @@ class MonsterServiceTest {
     }
 
     @Test
-    void turnStartTicksDotsButHasNoApStep_E1() {
+    void turnStartTicksDotsThenRecoversAp_ruling20260924() {
         var g = spawnOne(goblin(null, 8));
+        // Default economy: AP 6/10, opens on starting AP (= recovery); no mana, no named resource.
+        assertThat(g.ap().current()).isEqualTo(6);
+        assertThat(g.ap().recovery()).isEqualTo(6);
+        assertThat(g.ap().max()).isEqualTo(10);
+        assertThat(g.mana()).isNull();
+        assertThat(g.resource()).isNull();
         // Burning is multi-instance (never threshold-gated): 4 stacks = 4 fire at turn start,
         // which the goblin's innate ×0.5 halves to 2 — DoTs skip armor but not resistance.
         monsters.applyEffect(ROOM, g.id(),
                 new ApplyEffectRequest("burning", 4, null, null, "test", false, false, false, null));
 
+        // Free play (no encounter): DoT first, then AP recovery capped at max — the player rule, verbatim.
         var start = monsters.turnStart(ROOM, g.id());
         assertThat(start.snapshot().hp().current()).isEqualTo(38);
+        assertThat(start.snapshot().ap().current()).isEqualTo(10);
         assertThat(start.resolution().getSteps())
                 .anySatisfy(s -> assertThat(s.rule()).startsWith("burning:"))
-                .noneSatisfy(s -> assertThat(s.rule()).isEqualTo("ap-recovery"));
+                .anySatisfy(s -> assertThat(s.rule()).isEqualTo("ap-recovery"));
 
-        // Turn end ticks cleanly too (HoTs / expiry) — still no AP economy anywhere in the log.
         var end = monsters.turnEnd(ROOM, g.id());
-        assertThat(end.resolution().getSteps()).noneSatisfy(s -> assertThat(s.rule()).isEqualTo("ap-recovery"));
         assertThat(end.snapshot().hp().current()).isEqualTo(38);
+    }
+
+    @Test
+    void theGmSpendsAndRestoresAMonstersResourcesByHand() {
+        var t = monsters.createTemplate(ROOM, new MonsterTemplateRequest("Naga", 6, 60, 14, 2, 2, 30, 4, 0,
+                Map.of(AbilityScore.DEX, 12), List.of(), Map.of(), "Spits.", null,
+                4, 8, 20, "venom", 3));
+        var n = monsters.spawn(ROOM, new SpawnMonstersRequest(t.id(), 1)).get(0);
+        assertThat(n.ap().current()).isEqualTo(4); // starting = min(max, recovery)
+        assertThat(n.ap().max()).isEqualTo(8);
+        assertThat(n.mana().current()).isEqualTo(20);
+        assertThat(n.resource().type()).isEqualTo("venom");
+        assertThat(n.resource().current()).isEqualTo(3);
+        assertThat(n.resource().max()).isEqualTo(3);
+
+        var spent = monsters.spendResource(ROOM, n.id(), new SpendResourceRequest("ap", 3, "lunged"));
+        assertThat(spent.snapshot().ap().current()).isEqualTo(1);
+        assertThat(spent.resolution().getSteps()).anySatisfy(s -> {
+            assertThat(s.rule()).isEqualTo("spend-ap");
+            assertThat(s.note()).contains("lunged");
+        });
+        // Validated: never partial, never clamped.
+        assertThatThrownBy(() -> monsters.spendResource(ROOM, n.id(), new SpendResourceRequest("ap", 2)))
+                .isInstanceOf(ResponseStatusException.class)
+                .hasMessageContaining("Insufficient ap: have 1, need 2");
+        assertThat(monsters.get(ROOM, n.id()).ap().current()).isEqualTo(1);
+
+        // Gains cap at max and report the overflow.
+        var gained = monsters.gainResource(ROOM, n.id(), new GainResourceRequest("ap", 20));
+        assertThat(gained.snapshot().ap().current()).isEqualTo(8);
+        assertThat(gained.resolution().getSteps()).anySatisfy(s -> assertThat(s.note()).contains("lost to cap"));
+
+        assertThat(monsters.spendResource(ROOM, n.id(), new SpendResourceRequest("mana", 5))
+                .snapshot().mana().current()).isEqualTo(15);
+        // The named resource matches case-insensitively.
+        assertThat(monsters.spendResource(ROOM, n.id(), new SpendResourceRequest("Venom", 3))
+                .snapshot().resource().current()).isEqualTo(0);
+        assertThat(monsters.gainResource(ROOM, n.id(), new GainResourceRequest("venom", 1))
+                .snapshot().resource().current()).isEqualTo(1);
+        assertThatThrownBy(() -> monsters.spendResource(ROOM, n.id(), new SpendResourceRequest("fury", 1)))
+                .isInstanceOf(ResponseStatusException.class).hasMessageContaining("Unknown resource: fury");
+
+        // A default goblin has no mana pool to draw on.
+        var g = spawnOne(goblin(null, 8));
+        assertThatThrownBy(() -> monsters.spendResource(ROOM, g.id(), new SpendResourceRequest("mana", 1)))
+                .isInstanceOf(ResponseStatusException.class).hasMessageContaining("has no mana pool");
+
+        // The combatant route dispatches by id prefix like every other action.
+        var viaRoute = combatants.spendResource(ROOM, g.combatantId(), new SpendResourceRequest("ap", 2));
+        assertThat(viaRoute.snapshot().type()).isEqualTo(CombatantView.MONSTER);
+        assertThat(viaRoute.snapshot().monster().ap().current()).isEqualTo(4);
+    }
+
+    @Test
+    void resourceFieldsValidateAndExportWithDefaultsFilledIn() {
+        assertThatThrownBy(() -> monsters.createTemplate(ROOM, new MonsterTemplateRequest("Bad", 1, 10, 10, 0, 0, 30,
+                null, 0, null, null, null, null, null, null, null, null, "venom", null)))
+                .isInstanceOf(ResponseStatusException.class).hasMessageContaining("resourceMax");
+        assertThatThrownBy(() -> monsters.createTemplate(ROOM, new MonsterTemplateRequest("Bad", 1, 10, 10, 0, 0, 30,
+                null, 0, null, null, null, null, null, null, null, null, "ap", 3)))
+                .isInstanceOf(ResponseStatusException.class).hasMessageContaining("reserved");
+        assertThatThrownBy(() -> monsters.createTemplate(ROOM, new MonsterTemplateRequest("Bad", 1, 10, 10, 0, 0, 30,
+                null, 0, null, null, null, null, null, null, 0, null, null, null)))
+                .isInstanceOf(ResponseStatusException.class).hasMessageContaining("apMax");
+
+        var t = monsters.createTemplate(ROOM, new MonsterTemplateRequest("Naga", 6, 60, 14, 2, 2, 30, 4, 0,
+                null, null, null, null, null, 4, 8, 20, "venom", 3));
+        assertThat(t.apRecovery()).isEqualTo(4);
+        assertThat(t.apMax()).isEqualTo(8);
+        assertThat(t.manaMax()).isEqualTo(20);
+        assertThat(t.resourceName()).isEqualTo("venom");
+        assertThat(t.resourceMax()).isEqualTo(3);
+        // Defaults are filled in on the view so an export imports as-is in another room.
+        var plain = monsters.createTemplate(ROOM, goblin(null, 8));
+        assertThat(plain.apRecovery()).isEqualTo(6);
+        assertThat(plain.apMax()).isEqualTo(10);
+        assertThat(plain.manaMax()).isEqualTo(0);
+        assertThat(plain.resourceName()).isNull();
+        assertThat(plain.resourceMax()).isNull();
     }
 
     // ---- Combatant routes: one namespace for players and monsters ----

@@ -29,5 +29,11 @@ public record AbilitiesSnapshot(
     ) {}
 
     /** apCost is the one structured field — null means the table adjudicates the cost. */
-    public record CustomAbilityView(String name, String text, Integer apCost) {}
+    public record CustomAbilityView(String name, String text, Integer apCost,
+                                    /** free text (F19): e.g. "10 mana", "30 ft", "2 rounds" */
+                                    String cost, String range, String duration) {
+        public CustomAbilityView(String name, String text, Integer apCost) {
+            this(name, text, apCost, null, null, null);
+        }
+    }
 }

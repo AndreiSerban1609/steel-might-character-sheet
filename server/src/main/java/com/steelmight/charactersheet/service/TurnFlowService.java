@@ -46,6 +46,20 @@ public class TurnFlowService {
         startTurn(room, view.currentPlayerId(), new ResolutionResult(), null);
     }
 
+    /**
+     * DM skip: the skipped combatant's turn still ENDS — end-of-turn ticks run (effect
+     * durations, the downed countdown) so a skipped turn can't freeze them (feedback F10).
+     * No-op when the current turn never started.
+     */
+    public void endSkippedTurn(String room) {
+        var view = encounters.get(room);
+        if (!view.active() || !view.turnStarted() || view.currentPlayerId() == null) return;
+        Combatant c = lookup.find(room, view.currentPlayerId()).orElse(null);
+        if (c == null || c.getLifeStatus() == LifeStatus.DEAD) return;
+        ticks.turnEnd(c);
+        lookup.save(c);
+    }
+
     private void startTurn(String room, String combatantId, ResolutionResult into, String prefix) {
         // find, not require: a row deleted mid-combat must never 404 someone ELSE's turn end
         // (advance() skips missing entries, but belt and braces).

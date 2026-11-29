@@ -35,7 +35,11 @@ public interface Combatant {
 
     HitPoints getHp();
 
-    /** Null for combatants without an AP economy (monsters, ruling E1) — callers must guard. */
+    /**
+     * The AP pool. Never null for players or monsters since the 2026-09-24 ruling (monsters run
+     * the resource economy too); the null guard in the turn ticks stays for any future
+     * combatant kind without one.
+     */
     ActionPoints getAp();
 
     /** Base movement before effects (ft per AP). */

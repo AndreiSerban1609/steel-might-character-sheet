@@ -30,6 +30,9 @@ public class InventoryEntry {
      *  chosen at purchase (Game Owner 2026-07-07); null on non-scroll entries. */
     private String storedSpellId;
 
+    /** Dual wielding: this equipped weapon is the off hand (the other one is the main hand). */
+    private Boolean offHand;
+
     protected InventoryEntry() {}
 
     public InventoryEntry(String itemId, int quantity, int upgradeTier, boolean equipped) {
@@ -64,4 +67,7 @@ public class InventoryEntry {
 
     public String getStoredSpellId() { return storedSpellId; }
     public void setStoredSpellId(String storedSpellId) { this.storedSpellId = storedSpellId; }
+
+    public boolean isOffHand() { return Boolean.TRUE.equals(offHand); }
+    public void setOffHand(boolean offHand) { this.offHand = offHand; }
 }

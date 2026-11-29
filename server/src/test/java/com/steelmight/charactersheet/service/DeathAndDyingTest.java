@@ -18,8 +18,8 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 /**
- * M2-D acceptance criteria. Level-5 character, WILL 14 → modifier +2 → a 2-round
- * downed window; revive DC baseline 3 + ceil(5/2) = 6.
+ * M2-D acceptance criteria. Level-5 character, WILL 14 → modifier +2 → a 3-round
+ * downed window (1 + WILL mod, ruling 2026-11-28); revive DC baseline 3 + ceil(5/2) = 6.
  */
 @SpringBootTest
 class DeathAndDyingTest {
@@ -106,12 +106,14 @@ class DeathAndDyingTest {
     @Nested
     class DownedCountdown {
         @Test
-        void willModTwoGivesTwoRoundsThenDeath() {
+        void willModTwoGivesThreeRoundsThenDeath() {
             damage(200);
             var snap = service.getCombatSnapshot("p1");
             assertThat(snap.status()).isEqualTo("DOWNED");
-            assertThat(snap.downedRoundsRemaining()).isEqualTo(2);
+            assertThat(snap.downedRoundsRemaining()).isEqualTo(3);
 
+            snap = service.turnEnd("p1").snapshot();
+            assertThat(snap.downedRoundsRemaining()).isEqualTo(2);
             snap = service.turnEnd("p1").snapshot();
             assertThat(snap.downedRoundsRemaining()).isEqualTo(1);
             assertThat(snap.status()).isEqualTo("DOWNED");
@@ -124,8 +126,15 @@ class DeathAndDyingTest {
         }
 
         @Test
+        void willModOneGivesTwoRounds() {
+            setWill(12); // modifier +1 → 1 + 1 = 2 rounds
+            damage(200);
+            assertThat(service.getCombatSnapshot("p1").downedRoundsRemaining()).isEqualTo(2);
+        }
+
+        @Test
         void willModZeroDiesOutright() {
-            setWill(10); // modifier 0 → no window (N18)
+            setWill(10); // modifier 0 → no downed window, no revive (ruling 2026-11-28)
             var response = service.damage("p1",
                     new DamageRequest(200, DamageType.TRUE, null, false, null, false));
 
@@ -171,7 +180,7 @@ class DeathAndDyingTest {
         @Test
         void deathFightVictoryGrantsAPersistentDeathStack() {
             setWill(10);
-            damage(200); // outright death
+            damage(200); // outright death (WILL mod 0)
             var back = service.revive("p1", new ReviveRequest(125, true, false));
 
             assertThat(back.snapshot().status()).isEqualTo("ALIVE");

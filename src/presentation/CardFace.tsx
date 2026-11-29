@@ -20,9 +20,11 @@ interface CardFaceProps {
   pathId?: string;
   size?: number;
   animating?: boolean;
+  /** gallery thumbnails print the full name under the card — skip the truncated copy on it (F06) */
+  hideName?: boolean;
 }
 
-export function CardFace({ card, pathId, size = 200, animating = false }: CardFaceProps) {
+export function CardFace({ card, pathId, size = 200, animating = false, hideName = false }: CardFaceProps) {
   const themeId = card.type === 'CLASS' && pathId ? normalizeThemeId(pathId) : undefined;
   const theme = resolveCardTheme(card, themeId);
   const label = resolveCardLabel(card, themeId);
@@ -218,6 +220,7 @@ export function CardFace({ card, pathId, size = 200, animating = false }: CardFa
         )}
 
         <div style={{ textAlign: 'center', zIndex: 5, maxWidth: '100%' }}>
+          {!hideName && (
           <div
             style={{
               fontSize: compact ? 11 : 13,
@@ -232,6 +235,7 @@ export function CardFace({ card, pathId, size = 200, animating = false }: CardFa
           >
             {card.name}
           </div>
+          )}
           {!isCrit && !compact && card.description && (
             <div style={{ fontSize: 11, color: 'rgba(255,255,255,0.55)', fontStyle: 'italic', lineHeight: 1.3, maxHeight: 30, overflow: 'hidden' }}>
               {card.description}

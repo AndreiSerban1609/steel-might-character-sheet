@@ -46,7 +46,7 @@ public class EquipmentService {
 
     public ActionResponse<CombatSnapshot> equip(String playerId, EquipRequest req) {
         var c = characterService.getCharacter(playerId);
-        var entry = findEntry(c, req);
+        var entry = findEntry(c, req, false);
         var item = statEngine.resolveItem(c, entry.getItemId());
         var result = new ResolutionResult();
 
@@ -90,8 +90,19 @@ public class EquipmentService {
                     item.id() + " is not equippable");
         }
 
+        // Equip ONE item out of a stack: it gets its own row, so a second identical light
+        // weapon can be equipped for dual wielding (feedback F13).
+        if (entry.getQuantity() > 1) {
+            entry.setQuantity(entry.getQuantity() - 1);
+            var single = twinOf(entry);
+            c.addItem(single);
+            entry = single;
+        }
         entry.setEquipped(true);
-        result.addStep("equip", "Equipped " + item.name(), 0, 1);
+        // a second light weapon goes to the off hand; the inventory can swap them
+        entry.setOffHand(item.kind() == ItemKind.WEAPON && equippedWeaponSet(c).size() > 1);
+        result.addStep("equip", "Equipped " + item.name()
+                + (entry.isOffHand() ? " (off hand)" : ""), 0, 1);
         if (!statEngine.isProficientWith(c, item)) {
             result.addStep("proficiency", item.id() + " without proficiency — "
                     + penaltyText(item), 0, 0);
@@ -103,15 +114,42 @@ public class EquipmentService {
 
     public ActionResponse<CombatSnapshot> unequip(String playerId, EquipRequest req) {
         var c = characterService.getCharacter(playerId);
-        var entry = findEntry(c, req);
+        var entry = findEntry(c, req, true);
         var result = new ResolutionResult();
         if (!entry.isEquipped()) {
             result.addStep("unequip", entry.getItemId() + " was not equipped", 0, 0);
         } else {
             entry.setEquipped(false);
+            entry.setOffHand(false);
+            // the weapon left behind becomes the main hand
+            c.getInventory().forEach(e -> { if (e.isEquipped()) e.setOffHand(false); });
+            // fold back into an identical unequipped stack, undoing the equip-time split
+            var stack = entry;
+            c.getInventory().stream()
+                    .filter(e -> e != stack && !e.isEquipped() && sameKind(e, stack))
+                    .findFirst()
+                    .ifPresent(other -> {
+                        other.setQuantity(other.getQuantity() + stack.getQuantity());
+                        c.getInventory().remove(stack);
+                    });
             result.addStep("unequip", "Unequipped " + entry.getItemId(), 1, 0);
             repo.save(c);
         }
+        return new ActionResponse<>(result, characterService.getCombatSnapshot(playerId));
+    }
+
+    /** Dual wielding: make this equipped weapon the main hand; the other becomes the off hand. */
+    public ActionResponse<CombatSnapshot> setMainHand(String playerId, EquipRequest req) {
+        var c = characterService.getCharacter(playerId);
+        var entry = findEntry(c, req, true);
+        var weapons = equippedWeaponSet(c);
+        if (!entry.isEquipped() || !weapons.contains(entry)) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, req.itemId() + " is not an equipped weapon");
+        }
+        weapons.forEach(e -> e.setOffHand(e != entry));
+        var result = new ResolutionResult();
+        result.addStep("main-hand", statEngine.resolveItem(c, entry.getItemId()).name() + " is now the main hand", 0, 1);
+        repo.save(c);
         return new ActionResponse<>(result, characterService.getCombatSnapshot(playerId));
     }
 
@@ -124,7 +162,23 @@ public class EquipmentService {
 
     // ---- Helpers ----
 
-    private InventoryEntry findEntry(GameCharacter c, EquipRequest req) {
+    private static InventoryEntry twinOf(InventoryEntry e) {
+        var t = new InventoryEntry(e.getItemId(), 1, e.getUpgradeTier(), false);
+        t.setSilvered(e.isSilvered());
+        t.setChargesRemaining(e.getChargesRemaining());
+        t.setStoredSpellId(e.getStoredSpellId());
+        return t;
+    }
+
+    private static boolean sameKind(InventoryEntry a, InventoryEntry b) {
+        return a.getItemId().equals(b.getItemId()) && a.getUpgradeTier() == b.getUpgradeTier()
+                && a.isSilvered() == b.isSilvered()
+                && java.util.Objects.equals(a.getChargesRemaining(), b.getChargesRemaining())
+                && java.util.Objects.equals(a.getStoredSpellId(), b.getStoredSpellId());
+    }
+
+    /** preferEquipped: which row wins when the same item sits both equipped and in the pack. */
+    private InventoryEntry findEntry(GameCharacter c, EquipRequest req, boolean preferEquipped) {
         if (req.itemId() == null || req.itemId().isBlank()) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "itemId is required");
         }
@@ -135,6 +189,7 @@ public class EquipmentService {
         var matches = c.getInventory().stream()
                 .filter(e -> e.getItemId().equals(req.itemId()))
                 .filter(e -> req.tier() == null || e.getUpgradeTier() == req.tier())
+                .sorted(java.util.Comparator.comparing(e -> e.isEquipped() != preferEquipped))
                 .toList();
         if (matches.isEmpty()) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "not carrying " + req.itemId());
@@ -152,6 +207,7 @@ public class EquipmentService {
         for (var e : c.getInventory()) {
             if (e.isEquipped() && slotMatch.test(e)) {
                 e.setEquipped(false);
+                e.setOffHand(false);
                 result.addStep("unequip", e.getItemId() + " auto-unequipped (slot occupied)", 1, 0);
             }
         }

@@ -14,6 +14,9 @@ function parsePositive(v: string): number | null {
  * library, see vitals / effects / conditions at a glance, and run damage, healing and
  * effects on any of them through the same pipelines a player's sheet uses. Monster
  * turns are ended from here (or from the tracker); nobody starts turns in combat.
+ * Since the 2026-09-24 ruling every monster also runs the resource economy — AP (with
+ * turn-start recovery), optional mana and one optional named resource — which the GM
+ * spends and restores by hand from each card, since monster abilities stay free text.
  */
 export function MonsterBoard() {
   const monsters = useCharacterStore((s) => s.monsters);
@@ -69,7 +72,7 @@ export function MonsterBoard() {
             <button
               className="btn btn--gold"
               disabled={acting || !chosenTemplate}
-              title="Stamps the template into the fight. If combat is running they roll initiative and join the order."
+              title="Stamps the template into the fight. If combat is running they roll initiative and join at the END of the order, sorted among themselves."
               onClick={() => void spawnMonsters(Number(chosenTemplate), parsePositive(count) ?? 1)}
             >
               Spawn
@@ -119,6 +122,8 @@ function MonsterCard({
   const doTargetedHeal = useCharacterStore((s) => s.doTargetedHeal);
   const doTargetedApplyEffect = useCharacterStore((s) => s.doTargetedApplyEffect);
   const doMonsterRemoveEffect = useCharacterStore((s) => s.doMonsterRemoveEffect);
+  const doMonsterSpendResource = useCharacterStore((s) => s.doMonsterSpendResource);
+  const doMonsterGainResource = useCharacterStore((s) => s.doMonsterGainResource);
   const endMonsterTurn = useCharacterStore((s) => s.endMonsterTurn);
 
   const [dmg, setDmg] = useState('10');
@@ -167,6 +172,40 @@ function MonsterCard({
             {c}
           </span>
         ))}
+      </div>
+
+      <div className="monster-resources">
+        <MonsterResourceRow
+          label="AP"
+          current={m.ap.current}
+          max={m.ap.max}
+          hint={`Action points — recovers ${m.ap.recovery} at turn start (none on its first turn of a combat)`}
+          disabled={acting || dead}
+          onSpend={(v) => void doMonsterSpendResource(m.combatantId, 'ap', v)}
+          onGain={(v) => void doMonsterGainResource(m.combatantId, 'ap', v)}
+        />
+        {m.mana && (
+          <MonsterResourceRow
+            label="Mana"
+            current={m.mana.current}
+            max={m.mana.max}
+            hint="Mana — the GM pays spell costs by hand"
+            disabled={acting || dead}
+            onSpend={(v) => void doMonsterSpendResource(m.combatantId, 'mana', v)}
+            onGain={(v) => void doMonsterGainResource(m.combatantId, 'mana', v)}
+          />
+        )}
+        {m.resource && (
+          <MonsterResourceRow
+            label={m.resource.type}
+            current={m.resource.current}
+            max={m.resource.max}
+            hint="Named resource from the template"
+            disabled={acting || dead}
+            onSpend={(v) => void doMonsterSpendResource(m.combatantId, m.resource!.type, v)}
+            onGain={(v) => void doMonsterGainResource(m.combatantId, m.resource!.type, v)}
+          />
+        )}
       </div>
 
       {m.activeEffects.length > 0 && (
@@ -294,6 +333,61 @@ function MonsterCard({
           </button>
         </div>
       </div>
+    </div>
+  );
+}
+
+/** One live pool (AP / mana / named resource) with the GM's hand ledger: validated spend, capped gain. */
+function MonsterResourceRow({
+  label,
+  current,
+  max,
+  hint,
+  disabled,
+  onSpend,
+  onGain,
+}: {
+  label: string;
+  current: number;
+  max: number | null;
+  hint?: string;
+  disabled: boolean;
+  onSpend: (amount: number) => void;
+  onGain: (amount: number) => void;
+}) {
+  const [amount, setAmount] = useState('1');
+  return (
+    <div className="monster-resource">
+      <span className="monster-resource-label" title={hint}>
+        {label}
+      </span>
+      <span className="monster-resource-val">
+        <strong>{current}</strong>
+        {max != null ? ` / ${max}` : ' / ∞'}
+      </span>
+      <input type="number" min={1} value={amount} onChange={(e) => setAmount(e.target.value)} title="Amount" />
+      <button
+        className="btn btn--ghost"
+        disabled={disabled}
+        title="Validated: rejects if the pool has less than the amount"
+        onClick={() => {
+          const v = parsePositive(amount);
+          if (v) onSpend(v);
+        }}
+      >
+        Spend
+      </button>
+      <button
+        className="btn btn--ghost"
+        disabled={disabled}
+        title="Capped at the pool's max"
+        onClick={() => {
+          const v = parsePositive(amount);
+          if (v) onGain(v);
+        }}
+      >
+        Gain
+      </button>
     </div>
   );
 }

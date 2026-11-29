@@ -23,6 +23,13 @@ public class EncounterEntry {
     /** Nullable → PLAYER for rows written before monsters existed. */
     @Enumerated(EnumType.STRING)
     private CombatantType combatantType;
+    /**
+     * Arrival wave (ruling 2026-09-24): 0 = in the order when it was rolled; each batch of
+     * late arrivals (reinforcements, a player joining mid-fight) gets the next number and is
+     * placed AFTER everyone already in the order, sorted by initiative only within its wave.
+     * Nullable → 0 for rows written before waves existed (wrapper-null-safety house pattern).
+     */
+    private Integer wave;
 
     protected EncounterEntry() {}
 
@@ -51,4 +58,6 @@ public class EncounterEntry {
         return combatantType != null ? combatantType : CombatantType.of(playerId);
     }
     public boolean isMonster() { return getCombatantType() == CombatantType.MONSTER; }
+    public int getWave() { return wave != null ? wave : 0; }
+    public void setWave(int wave) { this.wave = wave; }
 }

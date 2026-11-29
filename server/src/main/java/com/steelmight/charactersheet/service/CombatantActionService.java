@@ -4,6 +4,8 @@ import com.steelmight.charactersheet.dto.ActionResponse;
 import com.steelmight.charactersheet.dto.ApplyEffectRequest;
 import com.steelmight.charactersheet.dto.CombatSnapshot;
 import com.steelmight.charactersheet.dto.CombatantView;
+import com.steelmight.charactersheet.dto.SpendResourceRequest;
+import com.steelmight.charactersheet.dto.GainResourceRequest;
 import com.steelmight.charactersheet.dto.DamageRequest;
 import com.steelmight.charactersheet.dto.HealRequest;
 import com.steelmight.charactersheet.dto.MonsterView;
@@ -65,6 +67,21 @@ public class CombatantActionService {
             return monster(monsters.removeEffect(room, monsterId(combatantId), effectId));
         }
         return player(combatantId, characters.removeEffect(combatantId, effectId));
+    }
+
+    /** Resource ledger by combatant id (2026-09-24): the GM spends / restores a monster's AP, mana or named resource. */
+    public ActionResponse<CombatantView> spendResource(String room, String combatantId, SpendResourceRequest req) {
+        if (MonsterInstance.isMonsterId(combatantId)) {
+            return monster(monsters.spendResource(room, monsterId(combatantId), req));
+        }
+        return player(combatantId, characters.spendResource(combatantId, req));
+    }
+
+    public ActionResponse<CombatantView> gainResource(String room, String combatantId, GainResourceRequest req) {
+        if (MonsterInstance.isMonsterId(combatantId)) {
+            return monster(monsters.gainResource(room, monsterId(combatantId), req));
+        }
+        return player(combatantId, characters.gainResource(combatantId, req));
     }
 
     public ActionResponse<CombatantView> turnStart(String room, String combatantId) {

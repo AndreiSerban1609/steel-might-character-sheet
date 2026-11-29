@@ -4,7 +4,7 @@
  * asserted is the store's contract — which route an action takes for which target kind,
  * what state it adopts from the response, and how it refreshes the rest of the table.
  */
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type {
   ActionResponse,
   CombatSnapshot,
@@ -32,6 +32,7 @@ vi.mock('../platform/http', async (importOriginal) => {
     fetchCombatSnapshot: vi.fn(),
     fetchAbilities: vi.fn(),
     spawnMonsters: vi.fn(),
+    fetchRoster: vi.fn(),
   };
 });
 
@@ -65,6 +66,9 @@ function monster(id: number, name: string, hp: number): MonsterView {
     name,
     level: 4,
     hp: { current: hp, max: 40, temp: 0 },
+    ap: { current: 6, recovery: 6, max: 10 },
+    mana: null,
+    resource: null,
     ac: 13,
     pa: 2,
     ma: 0,
@@ -96,8 +100,8 @@ function encounter(current: string, active = true): EncounterView {
     currentPlayerId: current,
     turnStarted: true, xpPool: 0,
     entries: [
-      { playerId: 'p1', name: 'Alpha', initiative: 15, status: 'ALIVE', surprised: false, combatantType: 'PLAYER', hp: null, maxHp: null, prepared: [] },
-      { playerId: 'monster:1', name: 'Goblin', initiative: 12, status: 'ALIVE', surprised: false, combatantType: 'MONSTER', hp: 30, maxHp: 40, prepared: [] },
+      { playerId: 'p1', name: 'Alpha', initiative: 15, status: 'ALIVE', surprised: false, combatantType: 'PLAYER', hp: null, maxHp: null, prepared: [], ap: null, maxAp: null, wave: 0 },
+      { playerId: 'monster:1', name: 'Goblin', initiative: 12, status: 'ALIVE', surprised: false, combatantType: 'MONSTER', hp: 30, maxHp: 40, prepared: [], ap: 6, maxAp: 10, wave: 0 },
     ],
   };
 }
@@ -218,7 +222,7 @@ describe('resolve-onto-target actions refresh whoever they landed on', () => {
     await useCharacterStore.getState().doWeaponAttack(undefined, 'monster:1');
     await flush();
 
-    expect(http.weaponAttack).toHaveBeenCalledWith('p1', undefined, 'monster:1');
+    expect(http.weaponAttack).toHaveBeenCalledWith('p1', undefined, 'monster:1', undefined);
     expect(useCharacterStore.getState().lastResolutionTarget).toBe('Goblin');
     expect(http.fetchMonsters).toHaveBeenCalled();
   });
@@ -294,5 +298,52 @@ describe('spawning', () => {
     expect(http.spawnMonsters).toHaveBeenCalledWith('test-room', 1, 1);
     expect(useCharacterStore.getState().monsters).toHaveLength(2);
     expect(http.fetchEncounter).toHaveBeenCalled();
+  });
+});
+
+describe('room events (ADR-002 live sync)', () => {
+  function event(seq: number, kind: 'character' | 'monsters' | 'encounter', actor: string | null) {
+    return { room: 'test-room', kind, actor, path: '/x', seq, at: '' };
+  }
+
+  beforeEach(() => {
+    vi.useFakeTimers();
+    mocked(http.fetchEncounter).mockClear();
+    mocked(http.fetchMonsters).mockClear();
+    mocked(http.fetchCombatSnapshot).mockClear();
+    mocked(http.fetchRoster).mockResolvedValue([]);
+    mocked(http.fetchCombatSnapshot).mockResolvedValue(snapshot('Alpha', 90));
+    arrange({ encounter: encounter('p1') });
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  it('coalesces a burst into one refresh of the order, the fight list and my sheet when someone else acted', async () => {
+    const s = useCharacterStore.getState();
+    s.onRoomEvent(event(101, 'character', 'p2'));
+    s.onRoomEvent(event(102, 'monsters', 'monster:1'));
+    s.onRoomEvent(event(102, 'monsters', 'monster:1')); // duplicate after a reconnect — dropped
+    expect(http.fetchEncounter).not.toHaveBeenCalled(); // not yet: coalescing window
+
+    await vi.advanceTimersByTimeAsync(200);
+    expect(http.fetchEncounter).toHaveBeenCalledTimes(1);
+    expect(http.fetchMonsters).toHaveBeenCalledTimes(1);
+    expect(http.fetchCombatSnapshot).toHaveBeenCalledWith('p1');
+    expect(useCharacterStore.getState().snapshot?.hp.current).toBe(90);
+  });
+
+  it('my own action’s event refreshes the room but never re-fetches my own sheet', async () => {
+    useCharacterStore.getState().onRoomEvent(event(201, 'character', 'p1'));
+    await vi.advanceTimersByTimeAsync(200);
+    expect(http.fetchEncounter).toHaveBeenCalledTimes(1);
+    expect(http.fetchCombatSnapshot).not.toHaveBeenCalled();
+  });
+
+  it('ignores events for another room', async () => {
+    useCharacterStore.getState().onRoomEvent({ ...event(301, 'encounter', null), room: 'elsewhere' });
+    await vi.advanceTimersByTimeAsync(200);
+    expect(http.fetchEncounter).not.toHaveBeenCalled();
   });
 });

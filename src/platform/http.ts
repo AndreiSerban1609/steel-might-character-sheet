@@ -372,9 +372,15 @@ export function sendHeal(playerId: string, value: number): Promise<CombatAction>
   return combatAction(playerId, 'heal', { value });
 }
 
-/** targetCombatantId (Story 2.3): the roll meets THEIR AC and a hit's damage lands on them. */
-export function weaponAttack(playerId: string, itemId?: string, targetCombatantId?: string): Promise<CombatAction> {
-  return combatAction(playerId, 'weapon-attack', { itemId: itemId || undefined, targetCombatantId });
+/** targetCombatantId (Story 2.3): the roll meets THEIR AC and a hit's damage lands on them.
+ *  mode (dual wielding): 'main' = main hand only (2 AP), 'both' = main + off-hand (3 AP). */
+export function weaponAttack(
+  playerId: string,
+  itemId?: string,
+  targetCombatantId?: string,
+  mode?: 'main' | 'both',
+): Promise<CombatAction> {
+  return combatAction(playerId, 'weapon-attack', { itemId: itemId || undefined, targetCombatantId, mode });
 }
 
 /** Use a class ability: validate → spend costs → resolve (auto) or print the rule (manual). */
@@ -536,6 +542,14 @@ export function equipItem(
   return combatAction(playerId, 'equip', body);
 }
 
+/** dual wielding: make this equipped weapon the main hand (the other becomes the off hand) */
+export function setMainHand(
+  playerId: string,
+  body: { itemId: string; tier?: number },
+): Promise<CombatAction> {
+  return combatAction(playerId, 'main-hand', body);
+}
+
 export function unequipItem(
   playerId: string,
   body: { itemId: string; tier?: number },
@@ -665,6 +679,13 @@ export function setEncounterInitiative(
   });
 }
 
+/** Late arrivals (ruling 2026-09-24): they roll initiative but are appended AFTER everyone already
+ *  in the order, sorted among themselves; each gets the combat-start reset. Monsters join the same
+ *  way through the spawn route. */
+export function joinEncounter(room: string, playerIds: string[]): Promise<EncounterView> {
+  return sendJson<EncounterView>('POST', `/rooms/${encodeURIComponent(room)}/encounter/join`, { playerIds });
+}
+
 export function updateRoomDeck(room: string, template: DeckTemplate): Promise<DeckTemplate> {
   return sendJson<DeckTemplate>('PUT', `/rooms/${encodeURIComponent(room)}/deck`, template);
 }
@@ -790,4 +811,25 @@ export async function combatantRemoveEffect(
 /** The GM ends a monster's turn; the order advances and the next turn auto-starts. */
 export function combatantTurnEnd(room: string, combatantId: string): Promise<CombatantAction> {
   return combatantAction(room, combatantId, 'turn-end', {});
+}
+
+/** The GM's hand ledger on a monster (ruling 2026-09-24): validated spend of AP / mana / its named resource. */
+export function combatantSpendResource(
+  room: string,
+  combatantId: string,
+  resource: string,
+  amount: number,
+  note?: string,
+): Promise<CombatantAction> {
+  return combatantAction(room, combatantId, 'spend-resource', { resource, amount, note });
+}
+
+/** Capped gain of AP / mana / the named resource. */
+export function combatantGainResource(
+  room: string,
+  combatantId: string,
+  resource: string,
+  amount: number,
+): Promise<CombatantAction> {
+  return combatantAction(room, combatantId, 'gain-resource', { resource, amount });
 }

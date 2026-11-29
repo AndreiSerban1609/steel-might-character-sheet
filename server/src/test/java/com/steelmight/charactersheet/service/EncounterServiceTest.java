@@ -33,6 +33,9 @@ class EncounterServiceTest {
     @Autowired
     private RoomEncounterRepository encounterRepo;
 
+    @Autowired
+    private TurnFlowService turnFlow;
+
     @BeforeEach
     void setUp() {
         encounterRepo.deleteAll();
@@ -55,6 +58,24 @@ class EncounterServiceTest {
         c.setAp(new ActionPoints(6, 6, 10));
         c.setBonusInitiative(bonusInitiative);
         return repo.save(c);
+    }
+
+    /** Feedback F10: a DM skip still ends the turn, so the downed countdown keeps running. */
+    @Test
+    void skippingADownedPlayersTurnStillTicksTheirCountdown() {
+        encounters.start(ROOM, null);
+        turnFlow.autoStartCurrent(ROOM);
+        var currentId = encounters.get(ROOM).currentPlayerId();
+        var c = repo.findById(currentId).orElseThrow();
+        c.setLifeStatus(LifeStatus.DOWNED);
+        c.setDownedRoundsRemaining(2);
+        repo.save(c);
+
+        turnFlow.endSkippedTurn(ROOM);
+        encounters.forceNext(ROOM);
+
+        assertThat(repo.findById(currentId).orElseThrow().getDownedRoundsRemaining()).isEqualTo(1);
+        assertThat(encounters.get(ROOM).currentPlayerId()).isNotEqualTo(currentId);
     }
 
     @Test

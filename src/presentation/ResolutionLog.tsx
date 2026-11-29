@@ -109,6 +109,33 @@ export function ResolutionLog({
             />
           )}
           {payload.healing && <RollCard label="Healing" roll={payload.healing} />}
+          {payload.offHand && (
+            <div className="cast-roll">
+              <span className="cast-roll-label">Off-hand: {payload.offHand.weapon.name}</span>
+              {payload.offHand.attackRoll?.autoMiss ? (
+                <span className="cast-warn">automatic miss</span>
+              ) : (
+                payload.offHand.attackRoll && (
+                  <>
+                    <span className="cast-roll-dice">
+                      <span className="cast-die">{payload.offHand.attackRoll.roll}</span>
+                      <span className="cast-roll-part">+{payload.offHand.attackRoll.bonus}</span>
+                    </span>
+                    <span className="cast-roll-total">{payload.offHand.attackRoll.total}</span>
+                    {payload.offHand.attackRoll.critical && <span className="cast-crit">CRIT</span>}
+                    {payload.offHand.attackRoll.hit === true && <span className="cast-crit">HIT</span>}
+                    {payload.offHand.attackRoll.hit === false && <span className="cast-warn">MISS</span>}
+                  </>
+                )
+              )}
+            </div>
+          )}
+          {payload.offHand?.damage && (
+            <RollCard
+              label={`Off-hand damage${payload.offHand.damageType ? ` (${payload.offHand.damageType})` : ''}`}
+              roll={payload.offHand.damage}
+            />
+          )}
         </div>
       )}
 

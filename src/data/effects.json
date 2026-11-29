@@ -1031,16 +1031,11 @@
       "mechanics": [
         {
           "type": "statModifier",
-          "stat": "apStart",
-          "value": 1
-        },
-        {
-          "type": "statModifier",
           "stat": "apRecovery",
-          "value": 1
+          "valueFromStacks": true
         }
       ],
-      "description": "Starting AP and AP recovery increased by 1."
+      "description": "AP recovery increased by 1 per stack (stacks = AP per round), for the set number of rounds. Static AP gains go through Edit stats."
     },
     {
       "id": "save-bonus",
