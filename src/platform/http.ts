@@ -379,8 +379,9 @@ export function weaponAttack(
   itemId?: string,
   targetCombatantId?: string,
   mode?: 'main' | 'both',
+  rollMode?: 'advantage' | 'disadvantage',
 ): Promise<CombatAction> {
-  return combatAction(playerId, 'weapon-attack', { itemId: itemId || undefined, targetCombatantId, mode });
+  return combatAction(playerId, 'weapon-attack', { itemId: itemId || undefined, targetCombatantId, mode, rollMode });
 }
 
 /** Use a class ability: validate → spend costs → resolve (auto) or print the rule (manual). */

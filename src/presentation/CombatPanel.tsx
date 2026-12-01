@@ -44,6 +44,7 @@ export function CombatPanel() {
 
   const doWeaponAttack = useCharacterStore((s) => s.doWeaponAttack);
   const [dmgValue, setDmgValue] = useState('10');
+  const [rollMode, setRollMode] = useState<'' | 'advantage' | 'disadvantage'>('');
   const [dmgType, setDmgType] = useState<DamageTypeId>('SLASHING');
   const [dmgMight, setDmgMight] = useState('');
   /** '' = unnamed attacker; a monster's combatant id fills its might/source in server-side (Story 2.4). */
@@ -265,6 +266,15 @@ export function CombatPanel() {
                 {itemLabel(snapshot.equippedWeapons[1], customItems)}
               </span>
             )}
+            <select
+              title="Roll two d20 and keep the higher (advantage) or lower (disadvantage). Adds to advantage or disadvantage from effects; one of each cancels out."
+              value={rollMode}
+              onChange={(e) => setRollMode(e.target.value as typeof rollMode)}
+            >
+              <option value="">Normal roll</option>
+              <option value="advantage">Advantage</option>
+              <option value="disadvantage">Disadvantage</option>
+            </select>
             <button
               className="btn btn--gold"
               title={
@@ -278,6 +288,7 @@ export function CombatPanel() {
                   undefined,
                   targetingOther ? effectiveTarget : undefined,
                   snapshot.equippedWeapons.length > 1 ? 'main' : undefined,
+                  rollMode || undefined,
                 )
               }
               disabled={acting}
@@ -293,7 +304,7 @@ export function CombatPanel() {
                 className="btn btn--gold"
                 title="Both weapons (3 AP): each strike rolls its own attack; the off-hand adds no stat modifier to damage (Agile style: full modifier)"
                 onClick={() =>
-                  void doWeaponAttack(undefined, targetingOther ? effectiveTarget : undefined, 'both')
+                  void doWeaponAttack(undefined, targetingOther ? effectiveTarget : undefined, 'both', rollMode || undefined)
                 }
                 disabled={acting}
               >

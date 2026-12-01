@@ -223,6 +223,17 @@ class WeaponAttackTest {
                 .hasMessageContaining("two equipped weapons");
     }
 
+    /** Advantage or disadvantage declared at the table rides on the request itself. */
+    @Test
+    void declaredDisadvantageRollsTwice() {
+        barbarian(new Stats(16, 10, 14, 8, 10, 10, 10), "greataxe");
+        @SuppressWarnings("unchecked")
+        var declared = (Map<String, Object>) service.weaponAttack("barb",
+                new WeaponAttackRequest(null, null, null, "disadvantage")).resolution().getPayload().get("attackRoll");
+        assertThat(declared.get("disadvantage")).isEqualTo(true);
+        assertThat(declared).containsKey("rolls");
+    }
+
     /** Advantage rolls twice-take-higher; one advantage cancels one disadvantage,
      *  and single-use riders (disadvantage-next-attack) are consumed by the attack. */
     @Test

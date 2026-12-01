@@ -1923,6 +1923,9 @@ public class CharacterService {
         }
         boolean armorDisadvantage = statEngine.hasNonProficientArmorEquipped(c);
         if (armorDisadvantage) disadvantage++;
+        // Declared at the table (flanking, cover…): one more source, cancelling like any other.
+        if (req != null && "advantage".equalsIgnoreCase(req.rollMode())) advantage++;
+        if (req != null && "disadvantage".equalsIgnoreCase(req.rollMode())) disadvantage++;
         int cancelled = Math.min(advantage, disadvantage);
         advantage -= cancelled;
         disadvantage -= cancelled;
@@ -1966,7 +1969,6 @@ public class CharacterService {
         return new ActionResponse<>(result, buildCombatSnapshot(c));
     }
 
-    /** Equipped weapons, the main hand first (the off-hand flag is set from the inventory). */
     /** A downed or dead character cannot attack, cast, or use abilities. */
     public void requireAbleToAct(GameCharacter c) {
         if (c.getLifeStatus() != LifeStatus.ALIVE) {
@@ -1975,6 +1977,7 @@ public class CharacterService {
         }
     }
 
+    /** Equipped weapons, the main hand first (the off-hand flag is set from the inventory). */
     public List<InventoryEntry> equippedWeaponsMainFirst(GameCharacter c) {
         return c.getInventory().stream()
                 .filter(InventoryEntry::isEquipped)

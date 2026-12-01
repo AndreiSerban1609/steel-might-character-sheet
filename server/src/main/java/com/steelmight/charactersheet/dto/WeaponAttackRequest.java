@@ -11,8 +11,14 @@ package com.steelmight.charactersheet.dto;
  * @param mode              dual-wielding only: "main" (default, 2 AP, main hand only) or
  *                          "both" (3 AP, main then off-hand, each with its own attack roll;
  *                          the off-hand adds no stat modifier to damage unless Agile)
+ * @param rollMode          optional — "advantage" or "disadvantage" declared at the table
+ *                          (flanking, cover…); counts as one more source next to the effects
  */
-public record WeaponAttackRequest(String itemId, String targetCombatantId, String mode) {
+public record WeaponAttackRequest(String itemId, String targetCombatantId, String mode, String rollMode) {
+    public WeaponAttackRequest(String itemId, String targetCombatantId, String mode) {
+        this(itemId, targetCombatantId, mode, null);
+    }
+
     public WeaponAttackRequest(String itemId) {
         this(itemId, null, null);
     }

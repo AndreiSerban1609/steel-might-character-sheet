@@ -242,7 +242,7 @@ export interface CharacterState {
   doCastScroll: (body: { itemId: string; tier?: number; spellId?: string; applyEffectsToSelf?: boolean; targetPlayerId?: string; targetCombatantId?: string }) => Promise<void>;
   doLevelUp: (choices: LevelUpChoices) => Promise<void>;
   /** targetId (Story 2.3): the roll meets the target's AC and a hit lands on them. */
-  doWeaponAttack: (itemId?: string, targetId?: string, mode?: 'main' | 'both') => Promise<void>;
+  doWeaponAttack: (itemId?: string, targetId?: string, mode?: 'main' | 'both', rollMode?: 'advantage' | 'disadvantage') => Promise<void>;
   doDamage: (value: number, damageType: DamageTypeId, tags?: string[], attackerMight?: number, attackerCombatantId?: string) => Promise<void>;
   doHeal: (value: number) => Promise<void>;
   /** Quiet room-roster refresh — feeds the target pickers without touching loading flags. */
@@ -877,8 +877,8 @@ export const useCharacterStore = create<CharacterState>((set, get) => ({
     if (!get().error && get().spellbook) await get().loadSpellbook();
   },
 
-  doWeaponAttack: async (itemId, targetId, mode) => {
-    await runCombatAction(set, get, (id) => weaponAttack(id, itemId, targetId, mode));
+  doWeaponAttack: async (itemId, targetId, mode, rollMode) => {
+    await runCombatAction(set, get, (id) => weaponAttack(id, itemId, targetId, mode, rollMode));
     // The hit landed on the target server-side — refresh their board row / mirrored sheet.
     afterTargetedCast(set, get, targetId);
   },
