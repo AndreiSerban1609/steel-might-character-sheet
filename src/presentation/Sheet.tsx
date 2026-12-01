@@ -124,7 +124,7 @@ function PartyStrip() {
         party.map((r) => {
           const label = injuryLabel(r.currentHp, r.maxHp);
           return (
-            <span className={`party-chip party-chip--${label.toLowerCase()}`} key={r.playerId}>
+            <span className={`party-chip party-chip--${label.toLowerCase().replace(' ', '-')}`} key={r.playerId}>
               {r.name} <span className="party-chip-status">{label}</span>
             </span>
           );

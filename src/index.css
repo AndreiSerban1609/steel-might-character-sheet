@@ -3313,8 +3313,8 @@ body {
   margin-left: 4px;
 }
 
-.party-chip--bloodied .party-chip-status,
-.party-chip--critical .party-chip-status,
+.party-chip--injured .party-chip-status,
+.party-chip--severely-injured .party-chip-status,
 .party-chip--down .party-chip-status {
   color: var(--negative);
 }
