@@ -32,7 +32,9 @@ export function subscribeRoomEvents(
   const url = `${getApiBase()}/rooms/${encodeURIComponent(room)}/events`;
   const source = new EventSource(url);
   onStatus('connecting');
-  source.onopen = () => onStatus('open');
+  // Open only once the server's hello frame arrives: a buffering proxy (Cloudflare quick tunnel)
+  // answers the request but never delivers a frame, and the store must keep polling then.
+  source.addEventListener('hello', () => onStatus('open'));
   // The browser keeps retrying by itself; CLOSED only happens for a fatal (e.g. CORS) failure.
   source.onerror = () => onStatus(source.readyState === EventSource.CLOSED ? 'closed' : 'connecting');
   source.addEventListener('room', (raw) => {

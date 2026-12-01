@@ -291,6 +291,8 @@ let stopRoomStream: (() => void) | null = null;
 let lastRoomEventSeq = 0;
 let pendingRoomEvents: RoomEvent[] = [];
 let roomEventTimer: ReturnType<typeof setTimeout> | null = null;
+let roomPollTimer: ReturnType<typeof setInterval> | null = null;
+const ROOM_POLL_MS = 5000;
 const ROOM_EVENT_COALESCE_MS = 120;
 
 export const useCharacterStore = create<CharacterState>((set, get) => ({
@@ -499,8 +501,14 @@ export const useCharacterStore = create<CharacterState>((set, get) => ({
       (event) => get().onRoomEvent(event),
       (status) => set({ liveStream: status }),
     );
+    // No live stream (closed, or a proxy that buffers it): poll so other people's changes still show.
+    roomPollTimer = setInterval(() => {
+      if (get().liveStream !== 'open') refreshRoomViews(true);
+    }, ROOM_POLL_MS);
     stopRoomStream = () => {
       stop();
+      if (roomPollTimer != null) clearInterval(roomPollTimer);
+      roomPollTimer = null;
       stopRoomStream = null;
       set({ liveStream: 'off' });
     };
@@ -517,22 +525,8 @@ export const useCharacterStore = create<CharacterState>((set, get) => ({
     roomEventTimer = setTimeout(() => {
       roomEventTimer = null;
       const batch = pendingRoomEvents.splice(0);
-      const s = get();
-      const me = s.selectedPlayerId;
-      // Turn order + monsters + party list: cheap, idempotent, and what every view shows.
-      void s.loadEncounter();
-      void s.refreshParty();
-      // My own sheet only when someone ELSE acted — my own action's response already carried
-      // the fresh snapshot, and a stale re-fetch must never clobber it.
-      if (me && !s.acting && batch.some((e) => e.actor !== me)) {
-        void fetchCombatSnapshot(me).then(
-          (snap) => {
-            const now = get();
-            if (!now.acting && now.selectedPlayerId === me) set({ snapshot: snap });
-          },
-          () => undefined /* best-effort refresh */,
-        );
-      }
+      const me = get().selectedPlayerId;
+      refreshRoomViews(batch.some((e) => e.actor !== me));
     }, ROOM_EVENT_COALESCE_MS);
   },
   setEmail: (email) => set({ email }),
@@ -1186,6 +1180,26 @@ async function runCombatAction(
  * state and mirror it so their client picks the applied effects up (no-op
  * outside OBR), and label the resolution with the target's name.
  */
+/** Re-fetch what the room shows: after a live event, or on the poll while no stream is live. */
+function refreshRoomViews(othersActed: boolean) {
+  const s = useCharacterStore.getState();
+  const me = s.selectedPlayerId;
+  // Turn order + monsters + party list: cheap, idempotent, and what every view shows.
+  void s.loadEncounter();
+  void s.refreshParty();
+  // My own sheet only when someone ELSE acted — my own action's response already carried
+  // the fresh snapshot, and a stale re-fetch must never clobber it.
+  if (me && !s.acting && othersActed) {
+    void fetchCombatSnapshot(me).then(
+      (snap) => {
+        const now = useCharacterStore.getState();
+        if (!now.acting && now.selectedPlayerId === me) useCharacterStore.setState({ snapshot: snap });
+      },
+      () => undefined /* best-effort refresh */,
+    );
+  }
+}
+
 function afterTargetedCast(
   set: (partial: Partial<CharacterState>) => void,
   get: () => CharacterState,
