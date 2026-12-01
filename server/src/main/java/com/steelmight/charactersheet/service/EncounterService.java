@@ -122,6 +122,17 @@ public class EncounterService {
     /** End the combat AND pay out its XP pool to the players in the order (ruling 2026-08-27). */
     public EndEncounterResponse endAndAward(String room) {
         var award = repo.findById(room).map(xp::award).orElse(XpAward.none());
+        // Round-timed effects only tick on turns, so they would freeze forever once the fight is
+        // over (playtest 2026-12-01): they end with the combat. Untimed / until-rest effects stay.
+        repo.findById(room).ifPresent(enc -> enc.getEntries().forEach(entry ->
+                lookup.find(room, entry.getCombatantId()).ifPresent(c -> {
+                    var timed = c.getActiveEffects().stream()
+                            .filter(e -> e.getDurationType() == com.steelmight.charactersheet.model.DurationType.ROUNDS)
+                            .toList();
+                    if (timed.isEmpty()) return;
+                    timed.forEach(c::removeEffect);
+                    lookup.save(c);
+                })));
         repo.deleteById(room);
         return new EndEncounterResponse(EncounterView.inactive(), award);
     }

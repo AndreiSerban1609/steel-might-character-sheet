@@ -60,6 +60,25 @@ public class TurnFlowService {
         lookup.save(c);
     }
 
+    /**
+     * A combatant that died on its own turn (GM damage, its start-of-turn DoT) must not hold
+     * the order: pass to the next living one and begin that turn. Loops because the next one
+     * can die to its own DoT too. Called after every room mutation (RoomChangeInterceptor).
+     */
+    @org.springframework.transaction.annotation.Transactional
+    public void passDeadTurns(String room) {
+        for (int guard = 0; guard < 50; guard++) {
+            var view = encounters.get(room);
+            if (!view.active() || view.currentPlayerId() == null) return;
+            if (lookup.status(view.currentPlayerId()).orElse(LifeStatus.DEAD) != LifeStatus.DEAD) return;
+            boolean anyoneLeft = view.entries().stream().anyMatch(e ->
+                    lookup.status(e.playerId()).orElse(LifeStatus.DEAD) != LifeStatus.DEAD);
+            if (!anyoneLeft) return; // everyone is dead — the DM ends the encounter
+            encounters.forceNext(room);
+            autoStartCurrent(room);
+        }
+    }
+
     private void startTurn(String room, String combatantId, ResolutionResult into, String prefix) {
         // find, not require: a row deleted mid-combat must never 404 someone ELSE's turn end
         // (advance() skips missing entries, but belt and braces).

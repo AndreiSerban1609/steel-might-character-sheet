@@ -31,7 +31,11 @@ public class RoomChangeInterceptor implements HandlerInterceptor {
     private final RoomEventBus bus;
     private final CharacterRepository characters;
 
-    public RoomChangeInterceptor(RoomEventBus bus, CharacterRepository characters) {
+    private final com.steelmight.charactersheet.service.TurnFlowService turnFlow;
+
+    public RoomChangeInterceptor(RoomEventBus bus, CharacterRepository characters,
+                                 com.steelmight.charactersheet.service.TurnFlowService turnFlow) {
+        this.turnFlow = turnFlow;
         this.bus = bus;
         this.characters = characters;
     }
@@ -46,6 +50,7 @@ public class RoomChangeInterceptor implements HandlerInterceptor {
                 room = characters.findById(change.lookupPlayerId()).map(GameCharacter::getRoomName).orElse(null);
             }
             if (room == null || room.isBlank()) return;
+            turnFlow.passDeadTurns(room); // before the publish, so clients fetch the advanced order
             bus.publish(room, change.kind(), change.actor(), request.getRequestURI());
         });
     }

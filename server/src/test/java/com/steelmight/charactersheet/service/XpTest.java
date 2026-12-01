@@ -37,6 +37,7 @@ class XpTest {
     @Autowired private EncounterService encounters;
     @Autowired private MonsterService monsters;
     @Autowired private XpRules rules;
+    @Autowired private TurnFlowService turnFlow;
     @Autowired private CharacterRepository characterRepo;
     @Autowired private MonsterTemplateRepository templateRepo;
     @Autowired private MonsterInstanceRepository instanceRepo;
@@ -181,5 +182,35 @@ class XpTest {
         assertThatThrownBy(() -> characters.gainXp("x1", new GainXpRequest(0, null)))
                 .isInstanceOf(ResponseStatusException.class)
                 .hasMessageContaining("amount must not be 0");
+    }
+    // ---- Playtest 2026-12-01: dead turns pass by themselves; round-timed effects end with the combat ----
+
+    @Test
+    void aCombatantThatDiesOnItsOwnTurnPassesTheTurn() {
+        monster(1);
+        encounters.start(ROOM, null);
+        String current = encounters.get(ROOM).currentPlayerId();
+        var lethal = new DamageRequest(999, DamageType.TRUE, null, false, null, false);
+        if (current.startsWith("monster:")) monsters.damage(ROOM, MonsterInstance.parseId(current), lethal);
+        else characters.damage(current, lethal); // WILL mod 0 → dies outright
+
+        turnFlow.passDeadTurns(ROOM);
+
+        var after = encounters.get(ROOM);
+        assertThat(after.currentPlayerId()).isNotEqualTo(current);
+        assertThat(after.turnStarted()).isTrue();
+    }
+
+    @Test
+    void roundTimedEffectsEndWithTheCombatButUntimedOnesStay() {
+        encounters.start(ROOM, null);
+        characters.applyEffect("x1", new com.steelmight.charactersheet.dto.ApplyEffectRequest(
+                "haste", 1, null, 3, "gm", false, false, false, null));
+        characters.applyEffect("x1", new com.steelmight.charactersheet.dto.ApplyEffectRequest(
+                "burning", 1, null, null, "gm", false, false, false, null));
+
+        encounters.endAndAward(ROOM);
+
+        assertThat(characters.getCombatSnapshot("x1").activeEffects()).extracting("id").containsExactly("burning");
     }
 }

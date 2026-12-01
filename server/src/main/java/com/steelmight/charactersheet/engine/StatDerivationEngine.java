@@ -208,13 +208,17 @@ public class StatDerivationEngine {
         return findEquippedArmorNode(character, true);
     }
 
+    /** The main-hand weapon: the equipped weapon not marked off hand, else any equipped weapon. */
     public JsonNode findEquippedWeapon(GameCharacter character) {
+        JsonNode offHand = null;
         for (var item : character.getInventory()) {
             if (!item.isEquipped()) continue;
             var resolved = resolveItem(character, item.getItemId());
-            if (resolved != null && resolved.kind() == ItemKind.WEAPON) return resolved.node();
+            if (resolved == null || resolved.kind() != ItemKind.WEAPON) continue;
+            if (!item.isOffHand()) return resolved.node();
+            if (offHand == null) offHand = resolved.node();
         }
-        return null;
+        return offHand;
     }
 
     private JsonNode getClassData(GameCharacter character) {

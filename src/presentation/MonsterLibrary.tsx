@@ -286,8 +286,8 @@ function TemplateEditor({
         {numberField('PA', 'pa')}
         {numberField('MA', 'ma')}
         {numberField('Speed (ft/AP)', 'speed')}
-        <label title="Sets the concentration DC (5 + might) of its attacks — optional">
-          Might
+        <label title="Might ≈ the party level this monster is an even fight for (1–20). It sets the concentration DC (5 + might) of its attacks AND the XP it pays when slain: the XP table is read at its might, not its level (might 1 = 100 XP, might 3 = 400 XP). Empty = XP by level.">
+          Might (sets XP)
           <input
             type="number"
             min={0}

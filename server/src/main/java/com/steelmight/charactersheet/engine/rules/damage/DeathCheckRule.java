@@ -23,7 +23,13 @@ public class DeathCheckRule implements ResolutionRule<DamageEvent> {
     public void apply(DamageEvent event, Combatant character, ResolutionResult result) {
         if (event.getValue() <= 0) return;
         if (character.getHp().getCurrent() > 0) return;
-        if (character.getLifeStatus() != LifeStatus.ALIVE) return;
+        if (character.getLifeStatus() != LifeStatus.ALIVE) {
+            // Already down/dead: the hit changes nothing — say so instead of an empty log (playtest 2026-12-01).
+            result.addStep("already-down", character.getName() + " is already "
+                    + (character.getLifeStatus() == LifeStatus.DEAD ? "dead" : "downed")
+                    + " — further damage has no effect", 0, 0);
+            return;
+        }
 
         // Rulings E4 + 2026-08-26: monsters simply die at 0 HP — no downed window, no Medicine
         // revival, no Death fight. Only players use the death rules.

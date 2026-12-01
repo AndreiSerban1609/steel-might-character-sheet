@@ -311,6 +311,15 @@ class InventoryActionsTest {
 
             equipment.setMainHand("hero", eq("dagger"));
             assertThat(service.getCombatSnapshot("hero").equippedWeapons()).containsExactly("dagger", "hand-axe");
+            assertThat(service.getCombatSnapshot("hero").equippedWeapon()).isEqualTo("dagger");
+
+            // a downed character cannot attack
+            c = service.getCharacter("hero");
+            c.setLifeStatus(LifeStatus.DOWNED);
+            repo.save(c);
+            assertThatThrownBy(() -> service.weaponAttack("hero", null)).hasMessageContaining("cannot act");
+            c.setLifeStatus(LifeStatus.ALIVE);
+            repo.save(c);
 
             // unequipping the main hand leaves the other weapon as the main hand
             equipment.unequip("hero", eq("dagger"));

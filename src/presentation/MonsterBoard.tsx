@@ -34,6 +34,7 @@ export function MonsterBoard() {
 
   const [templateId, setTemplateId] = useState('');
   const [count, setCount] = useState('1');
+  const [confirmClear, setConfirmClear] = useState(false);
 
   useEffect(() => {
     void loadMonsters();
@@ -82,8 +83,18 @@ export function MonsterBoard() {
           <span className="skills-hint">Add a template in the Monster library below to spawn from.</span>
         )}
         {monsters.length > 0 && (
-          <button className="btn btn--ghost" disabled={acting} onClick={() => void clearMonsters()}>
-            Clear all
+          <button
+            className={'btn ' + (confirmClear ? 'btn--gold' : 'btn--ghost')}
+            disabled={acting}
+            title="Removes every monster from the board (asks once more — no modal: those are unreliable in the OBR iframe)"
+            onBlur={() => setConfirmClear(false)}
+            onClick={() => {
+              if (!confirmClear) return setConfirmClear(true);
+              setConfirmClear(false);
+              void clearMonsters();
+            }}
+          >
+            {confirmClear ? `Remove all ${monsters.length}? Click again` : 'Clear all'}
           </button>
         )}
       </div>

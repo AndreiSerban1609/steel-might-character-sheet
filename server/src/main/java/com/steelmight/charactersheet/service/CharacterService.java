@@ -1030,6 +1030,7 @@ public class CharacterService {
      */
     public ActionResponse<CombatSnapshot> useAbility(String playerId, UseAbilityRequest req) {
         var c = getCharacter(playerId);
+        requireAbleToAct(c);
         var ability = gameData.getAbility(req.abilityId());
         if (ability == null) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "unknown ability: " + req.abilityId());
@@ -1371,6 +1372,7 @@ public class CharacterService {
     /** M4-A: validate → spend AP + mana → payload with saveDC/attackBonus (dice arrive M4-B). */
     public ActionResponse<CombatSnapshot> cast(String playerId, CastRequest req) {
         var c = getCharacter(playerId);
+        requireAbleToAct(c);
         if (req.spellId() == null || req.spellId().isBlank()) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "spellId is required");
         }
@@ -1851,6 +1853,7 @@ public class CharacterService {
      */
     public ActionResponse<CombatSnapshot> weaponAttack(String playerId, WeaponAttackRequest req) {
         var c = getCharacter(playerId);
+        requireAbleToAct(c);
 
         var equippedWeapons = equippedWeaponsMainFirst(c);
         if (equippedWeapons.isEmpty()) {
@@ -1964,6 +1967,14 @@ public class CharacterService {
     }
 
     /** Equipped weapons, the main hand first (the off-hand flag is set from the inventory). */
+    /** A downed or dead character cannot attack, cast, or use abilities. */
+    public void requireAbleToAct(GameCharacter c) {
+        if (c.getLifeStatus() != LifeStatus.ALIVE) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, c.getName() + " is "
+                    + (c.getLifeStatus() == LifeStatus.DEAD ? "dead" : "downed") + " and cannot act");
+        }
+    }
+
     public List<InventoryEntry> equippedWeaponsMainFirst(GameCharacter c) {
         return c.getInventory().stream()
                 .filter(InventoryEntry::isEquipped)

@@ -7,3 +7,14 @@ export function injuryLabel(current: number, max: number): 'Healthy' | 'Injured'
   if (pct <= 0.5) return 'Bloodied';
   return 'Injured';
 }
+
+/**
+ * What players see of a monster's health in the turn tracker: the game's own condition terms
+ * (effects.json conditionTerms — injured below 50%, severely injured below 10%), never numbers.
+ */
+export function monsterHealthLabel(current: number, max: number): '' | 'Injured' | 'Severely Injured' {
+  if (max <= 0 || current <= 0) return ''; // dead is shown by the ☠ marker
+  if (current < 0.1 * max) return 'Severely Injured';
+  if (current < 0.5 * max) return 'Injured';
+  return '';
+}

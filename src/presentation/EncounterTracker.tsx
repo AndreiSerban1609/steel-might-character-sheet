@@ -1,5 +1,6 @@
 import { Fragment, useEffect, useState } from 'react';
 import { useCharacterStore } from '../application/characterStore';
+import { monsterHealthLabel } from '../domain/partyStatus';
 
 /**
  * Room turn order. The server's event stream pushes updates (ADR-002); inside OBR the
@@ -216,12 +217,16 @@ export function EncounterTracker() {
               >
                 {isCurrent && <span className="encounter-arrow">▶</span>}
                 {e.name}
-                {e.combatantType === 'MONSTER' && e.hp != null && (
+                {e.combatantType === 'MONSTER' && e.hp != null && isGm && (
                   <span className="encounter-hp" title="Monster HP (live)">
                     {e.hp}/{e.maxHp}
                   </span>
                 )}
-                {e.combatantType === 'MONSTER' && e.ap != null && (
+                {/* Players never see monster numbers — only the health status. */}
+                {e.combatantType === 'MONSTER' && e.hp != null && !isGm && monsterHealthLabel(e.hp, e.maxHp ?? 0) && (
+                  <span className="encounter-hp">{monsterHealthLabel(e.hp, e.maxHp ?? 0)}</span>
+                )}
+                {e.combatantType === 'MONSTER' && e.ap != null && isGm && (
                   <span className="encounter-ap" title="Monster AP (live) — the GM spends it from the board">
                     AP {e.ap}/{e.maxAp}
                   </span>

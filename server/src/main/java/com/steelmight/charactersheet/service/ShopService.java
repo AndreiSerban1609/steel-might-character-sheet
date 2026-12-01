@@ -338,6 +338,7 @@ public class ShopService {
      */
     public ActionResponse<CombatSnapshot> castScroll(String playerId, CastScrollRequest req) {
         var c = characterService.getCharacter(playerId);
+        characterService.requireAbleToAct(c);
         var item = requireItem(req.itemId());
         if (item.kind() != ItemKind.SCROLL) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
