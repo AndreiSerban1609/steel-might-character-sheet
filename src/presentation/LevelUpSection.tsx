@@ -239,8 +239,11 @@ export function LevelUpSection() {
           <h4 className="combat-section-title">Proficiency milestone</h4>
           <select value={milestonePick} onChange={(e) => setMilestonePick(e.target.value)}>
             <option value="">Choose an increase…</option>
-            <option value="mana">Increased mana</option>
-            <option value="other">Increased {manaAlternative}</option>
+            <option value="mana">Increased mana (more mana per level, all levels)</option>
+            <option value="other">
+              Increased {manaAlternative}
+              {manaAlternative === 'weapon damage' ? ' (weapon dice + modifier once more)' : ''}
+            </option>
           </select>
         </div>
       )}

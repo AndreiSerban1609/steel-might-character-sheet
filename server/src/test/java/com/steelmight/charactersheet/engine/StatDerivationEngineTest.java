@@ -238,19 +238,25 @@ class StatDerivationEngineTest {
         }
 
         @Test
-        void choiceClassesCountOnlyTheIncreasesTaken() {
-            character.setClassId("guardian"); // minor, 30/level, "[weapon damage or mana]"
+        void onlyTheMilestonesSpentOnManaCount() {
+            character.setClassId("guardian"); // minor, 30/level
             character.setLevel(9);
-            assertThat(engine.computeMaxMana(character)).isEqualTo(270); // chose damage twice
+            character.setManaIncreasesChosen(0); // chose damage twice
+            assertThat(engine.computeMaxMana(character)).isEqualTo(270);
+            assertThat(engine.damageIncreasesTaken(character)).isEqualTo(2);
             character.setManaIncreasesChosen(1);
             assertThat(engine.computeMaxMana(character)).isEqualTo((30 + 15) * 9);
+            assertThat(engine.damageIncreasesTaken(character)).isEqualTo(1);
         }
 
         @Test
-        void damageOnlyMinorCastersGetNoIncrease() {
-            character.setClassId("paladin"); // table says "increased damage roll"
-            character.setLevel(9);
-            assertThat(engine.computeMaxMana(character)).isEqualTo(270);
+        void nonCastersTakeDamageAtEveryMilestoneAndMinstrelsNever() {
+            character.setLevel(13);
+            character.setClassId("barbarian");
+            assertThat(engine.damageIncreasesTaken(character)).isEqualTo(3);
+            character.setClassId("minstrel"); // its alternative is song power, not weapon damage
+            character.setManaIncreasesChosen(0);
+            assertThat(engine.damageIncreasesTaken(character)).isZero();
         }
 
         @Test

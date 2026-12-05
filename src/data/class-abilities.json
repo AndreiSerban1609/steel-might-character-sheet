@@ -287,6 +287,12 @@
     "spellStat": "will",
     "resourceType": "mana",
     "manaPerLevel": 30,
+    "manaIncreases": [
+      15,
+      15,
+      20,
+      20
+    ],
     "abilities": [
       {
         "level": 1,
@@ -924,7 +930,6 @@
       20,
       20
     ],
-    "manaIncreaseChoice": "weapon damage",
     "abilities": [
       {
         "level": 1,
@@ -1464,7 +1469,6 @@
       20,
       20
     ],
-    "manaIncreaseChoice": "weapon damage",
     "abilities": [
       {
         "level": 1,
@@ -1826,6 +1830,12 @@
     "spellStat": "cha",
     "resourceType": "mana",
     "manaPerLevel": 30,
+    "manaIncreases": [
+      15,
+      15,
+      20,
+      20
+    ],
     "abilities": [
       {
         "level": 1,

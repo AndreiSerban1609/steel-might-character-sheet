@@ -13,8 +13,8 @@ import java.util.Map;
  *                newSpells per the caster progression arrays; talentId at
  *                3/7/11/15/19 (and 17 when neither spec talent is owned yet);
  *                featId ("active" | "passive" | "modification") at 5/9/13;
- *                increaseMana required at 5/9/13/17 for classes whose table offers
- *                "[weapon damage or mana]" (manaIncreaseChoice), rejected otherwise
+ *                increaseMana (true = mana, false = damage) required at 5/9/13/17 for
+ *                every class with mana, rejected otherwise
  */
 public record LevelUpRequest(Choices choices) {
 

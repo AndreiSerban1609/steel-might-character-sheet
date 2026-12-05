@@ -71,8 +71,8 @@ public class GameCharacter implements Combatant {
     @Column(name = "xp")
     private Integer xp;
 
-    /** Times "Increase Mana" was picked at a 5/9/13/17 milestone — only read for classes
-     *  whose table offers a choice (manaIncreaseChoice); wrapper so old rows read as 0. */
+    /** Times a caster picked "Increase Mana" (over damage) at a 5/9/13/17 milestone. Null =
+     *  leveled before the choice existed — StatDerivationEngine reads that as "always mana". */
     @Column(name = "mana_increases_chosen")
     private Integer manaIncreasesChosen;
 
@@ -354,7 +354,7 @@ public class GameCharacter implements Combatant {
     public void setDownsThisCombat(int downsThisCombat) { this.downsThisCombat = downsThisCombat; }
     public int getXp() { return xp != null ? xp : 0; }
     public void setXp(int xp) { this.xp = Math.max(0, xp); }
-    public int getManaIncreasesChosen() { return manaIncreasesChosen != null ? manaIncreasesChosen : 0; }
+    public Integer getManaIncreasesChosen() { return manaIncreasesChosen; }
     public void setManaIncreasesChosen(int manaIncreasesChosen) { this.manaIncreasesChosen = manaIncreasesChosen; }
 
     public List<AbilityScore> getSavingThrowProficiencies() { return savingThrowProficiencies; }

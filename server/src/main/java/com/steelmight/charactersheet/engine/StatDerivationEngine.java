@@ -385,22 +385,47 @@ public class StatDerivationEngine {
 
         // "Increase Mana" (GM ruling 2026-12-05): the Nth increase taken adds manaIncreases[N-1]
         // to mana PER LEVEL, retroactively — major 50 → 75 → 100 → 130 → 160 per level.
-        // Classes whose table offers a choice count the picks; the rest take one per milestone.
         var increases = classData.path("manaIncreases");
-        int taken = milestoneManaChoice(character) != null
-                ? character.getManaIncreasesChosen()
-                : (character.getLevel() - 1) / 4; // milestones 5/9/13/17 reached
+        int taken = manaIncreasesTaken(character);
         for (int i = 0; i < Math.min(increases.size(), taken); i++) {
             manaPerLevel += increases.get(i).asInt(0);
         }
         return manaPerLevel * character.getLevel();
     }
 
-    /** The alternative to "Increase Mana" at a 5/9/13/17 milestone ("weapon damage", "song power")
-     *  when the class table offers a choice; null when it does not. */
-    public String milestoneManaChoice(GameCharacter character) {
+    // ---- Proficiency milestones (5/9/13/17): every caster picks mana OR damage ----
+
+    private static final String WEAPON_DAMAGE = "weapon damage";
+
+    private static int milestonesReached(GameCharacter character) {
+        return Math.max(0, (character.getLevel() - 1) / 4);
+    }
+
+    /** What a mana caster may take instead of mana at a milestone — "weapon damage", or the
+     *  class's own alternative (minstrel: "song power"); null for classes without mana. */
+    public String milestoneAlternative(GameCharacter character) {
         var classData = getClassData(character);
-        return classData == null ? null : classData.path("manaIncreaseChoice").asText(null);
+        if (classData == null || classData.path("manaPerLevel").asInt(0) == 0) return null;
+        return classData.path("manaIncreaseChoice").asText(WEAPON_DAMAGE);
+    }
+
+    /** Mana picks so far. Characters leveled before the choice existed (null) count every
+     *  milestone as mana — that is what they were given at the time. */
+    public int manaIncreasesTaken(GameCharacter character) {
+        if (milestoneAlternative(character) == null) return 0;
+        int reached = milestonesReached(character);
+        Integer chosen = character.getManaIncreasesChosen();
+        return chosen == null ? reached : Math.min(chosen, reached);
+    }
+
+    /** Weapon-damage increases so far: each adds the weapon's dice and the stat modifier once
+     *  more (greatsword 2d6 + mod → 4d6 + 2×mod → 6d6 + 3×mod). Classes without mana take one
+     *  at every milestone; casters take one per milestone not spent on mana. */
+    public int damageIncreasesTaken(GameCharacter character) {
+        String alternative = milestoneAlternative(character);
+        if (alternative == null) return milestonesReached(character);
+        if (!WEAPON_DAMAGE.equals(alternative)) return 0; // minstrel song power: not a weapon bonus
+        return milestonesReached(character) - manaIncreasesTaken(character);
     }
 
     // ---- Movement / AP ----

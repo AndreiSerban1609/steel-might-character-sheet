@@ -2076,7 +2076,8 @@ public class CharacterService {
                             + versus,
                     natural, natural + attackBonus);
 
-            // damage: dice + flat + per-tier scaling (+ stat mod when proficient)
+            // damage: dice + flat + per-tier scaling (+ stat mod when proficient); each milestone
+            // damage increase adds the weapon's dice and the stat modifier once more
             int weaponLevel = Math.max(1, entry.getUpgradeTier());
             var damageNode = node.path("damage");
             var formula = new DiceFormula(
@@ -2084,8 +2085,10 @@ public class CharacterService {
                     damageNode.path("flat").asInt(0)
                             + node.path("scaling").asInt(0) * (weaponLevel - 1),
                     Dice.from(damageNode.path("dice")));
-            var damage = rollFormula(formula, null, 0, proficient && damageMod ? statMod : 0, 0,
-                    critical, result, "damage");
+            var damage = rollFormula(formula,
+                    new DiceFormula(formula.modMultiplier(), 0, formula.dice()),
+                    statEngine.damageIncreasesTaken(c),
+                    proficient && damageMod ? statMod : 0, 0, critical, result, "damage");
             payload.put("damage", damage);
 
             // A hit lands through the target's own pipeline (resistance → armor → shields →

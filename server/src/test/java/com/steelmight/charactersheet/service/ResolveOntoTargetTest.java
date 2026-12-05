@@ -183,13 +183,13 @@ class ResolveOntoTargetTest {
 
         var r = service.weaponAttack("barb", new WeaponAttackRequest(null, g.combatantId()));
         assertThat(map(r.resolution().getPayload().get("attackRoll")).get("hit")).isEqualTo(true);
-        // 10 (die) + 7 (flat) + 3 (STR) = 20 slashing → PA 2 → 18 HP lost.
-        assertThat(map(r.resolution().getPayload().get("damage")).get("total")).isEqualTo(20);
+        // level 5: 2×10 (dice) + 7 (flat) + 2×3 (STR) = 33 slashing → PA 2 → 31 HP lost.
+        assertThat(map(r.resolution().getPayload().get("damage")).get("total")).isEqualTo(33);
         var target = map(r.resolution().getPayload().get("target"));
         assertThat(target.get("name")).isEqualTo("Goblin");
-        assertThat(target.get("hpAfter")).isEqualTo(22);
+        assertThat(target.get("hpAfter")).isEqualTo(9);
         assertThat(r.resolution().getSteps()).anySatisfy(s -> assertThat(s.rule()).isEqualTo("Goblin:armor"));
-        assertThat(monsters.get(ROOM, g.id()).hp().current()).isEqualTo(22);
+        assertThat(monsters.get(ROOM, g.id()).hp().current()).isEqualTo(9);
     }
 
     @Test

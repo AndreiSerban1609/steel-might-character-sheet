@@ -78,8 +78,16 @@ public class ProgressionService {
                             + creation.path("statIncreaseLevels") + ")");
         }
 
-        // Milestone choice (Guide 5.2): only where the class table offers mana OR damage.
-        String manaAlternative = statEngine.milestoneManaChoice(c);
+        // Spells per the progression arrays — never hardcoded counts.
+        var newSpells = choices.newSpells() != null ? choices.newSpells() : List.<String>of();
+        validateNewSpells(c, newLevel, newSpells);
+
+        // Talents & spec feats (M6-C).
+        String talentToGrant = validateTalentChoice(c, newLevel, spec, choices.talentId());
+        String featToGrant = validateFeatChoice(c, newLevel, spec, choices.featId());
+
+        // Milestone choice (GM ruling 2026-12-05): every mana caster picks mana OR damage.
+        String manaAlternative = statEngine.milestoneAlternative(c);
         boolean manaChoiceLevel = manaAlternative != null && MILESTONE_LEVELS.contains(newLevel);
         if (manaChoiceLevel && choices.increaseMana() == null) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
@@ -90,23 +98,18 @@ public class ProgressionService {
                     "level " + newLevel + " offers no mana-or-damage choice for this class");
         }
 
-        // Spells per the progression arrays — never hardcoded counts.
-        var newSpells = choices.newSpells() != null ? choices.newSpells() : List.<String>of();
-        validateNewSpells(c, newLevel, newSpells);
-
-        // Talents & spec feats (M6-C).
-        String talentToGrant = validateTalentChoice(c, newLevel, spec, choices.talentId());
-        String featToGrant = validateFeatChoice(c, newLevel, spec, choices.featId());
-
         // ---- mutate ----
 
         var result = new ResolutionResult();
         int hpBefore = statEngine.computeMaxHP(c);
         int manaBefore = statEngine.computeMaxMana(c);
 
+        int manaTaken = statEngine.manaIncreasesTaken(c); // before the level changes
         c.setLevel(newLevel);
-        if (manaChoiceLevel && choices.increaseMana()) {
-            c.setManaIncreasesChosen(c.getManaIncreasesChosen() + 1);
+        if (manaChoiceLevel) {
+            c.setManaIncreasesChosen(manaTaken + (choices.increaseMana() ? 1 : 0));
+            result.addStep("milestone", choices.increaseMana()
+                    ? "Chose increased mana" : "Chose increased " + manaAlternative, 0, 1);
         }
         result.addStep("level-up", c.getName() + " reaches level " + newLevel,
                 newLevel - 1, newLevel);

@@ -79,8 +79,8 @@ class LevelUpTest {
         void levelFiveGrantsSpellAccessAndManaMilestone() {
             sorcerer(4);
             // 4→5 is also a feat level (M6-C) — the sorcerer picks its spec's active feat
-            var response = progression.levelUp("sorc", choices(null,
-                    List.of("veil-crevasse"), null, "active")); // level-2 spell, learnable at 5
+            var response = progression.levelUp("sorc", new LevelUpRequest(new LevelUpRequest.Choices(
+                    null, List.of("veil-crevasse"), null, "active", true))); // level-2 spell, learnable at 5
 
             assertThat(response.snapshot().level()).isEqualTo(5);
             // sorcerer: manaPerLevel (50 + 25) per level × 5 = 375 (was 200 at level 4)
@@ -92,20 +92,22 @@ class LevelUpTest {
             assertThat(again.getLevel()).isEqualTo(5);
         }
 
-        // Guide 5.2: the mana-or-damage choice exists only where the class table offers it
+        // Every mana caster must pick mana or damage at 5/9/13/17; nobody else may
         @Test
-        void milestoneChoiceIsRequiredOnlyForChoiceClasses() {
-            sorcerer(4); // table says "increased mana" — no choice to make
-            assertThatThrownBy(() -> progression.levelUp("sorc", new LevelUpRequest(
-                    new LevelUpRequest.Choices(null, List.of("veil-crevasse"), null, "active", true))))
-                    .hasMessageContaining("no mana-or-damage choice");
-
-            var g = sorcerer(4);
-            g.setPathId("warrior");
-            g.setClassId("guardian"); // table says "[weapon damage or mana]"
-            repo.save(g);
-            assertThatThrownBy(() -> progression.levelUp("sorc", choices(null, null, null, null)))
+        void milestoneChoiceIsRequiredForCastersOnly() {
+            sorcerer(4);
+            assertThatThrownBy(() -> progression.levelUp("sorc",
+                    choices(null, List.of("veil-crevasse"), null, "active")))
                     .hasMessageContaining("increased mana or weapon damage");
+
+            var damage = progression.levelUp("sorc", new LevelUpRequest(new LevelUpRequest.Choices(
+                    null, List.of("veil-crevasse"), null, "active", false)));
+            assertThat(damage.snapshot().mana().max()).isEqualTo(250); // 50 × 5, no mana pick
+
+            barbarian(4);
+            assertThatThrownBy(() -> progression.levelUp("barb", new LevelUpRequest(
+                    new LevelUpRequest.Choices(null, null, null, "active", true))))
+                    .hasMessageContaining("no mana-or-damage choice");
         }
 
         @Test

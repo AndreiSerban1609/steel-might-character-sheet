@@ -49,7 +49,7 @@ class WeaponAttackTest {
         FixedRandom.next = 4;
     }
 
-    /** Level-5 barbarian: proficiency 3. */
+    /** Level-5 barbarian: proficiency 3, one milestone damage increase (dice + modifier ×2). */
     private GameCharacter barbarian(Stats stats, String... equippedWeapons) {
         var c = new GameCharacter("barb");
         c.setName("barb");
@@ -89,10 +89,10 @@ class WeaponAttackTest {
 
         @SuppressWarnings("unchecked")
         var damage = (Map<String, Object>) payload.get("damage");
-        assertThat(damage.get("rolls")).isEqualTo(List.of(5)); // 1d12
-        assertThat(damage.get("flat")).isEqualTo(7);
-        assertThat(damage.get("modifier")).isEqualTo(3);
-        assertThat(damage.get("total")).isEqualTo(15);
+        assertThat(damage.get("rolls")).isEqualTo(List.of(5, 5)); // 1d12, twice at level 5
+        assertThat(damage.get("flat")).isEqualTo(7); // flat is not multiplied
+        assertThat(damage.get("modifier")).isEqualTo(6); // 2 × STR
+        assertThat(damage.get("total")).isEqualTo(23);
 
         assertThat(payload.get("damageType")).isEqualTo("slashing");
         assertThat((List<String>) payload.get("properties")).contains("two-handed");
@@ -128,7 +128,7 @@ class WeaponAttackTest {
         @SuppressWarnings("unchecked")
         var damage = (Map<String, Object>) response.resolution().getPayload().get("damage");
         assertThat(damage.get("flat")).isEqualTo(15);
-        assertThat(damage.get("total")).isEqualTo(23); // 5 + 15 + 3
+        assertThat(damage.get("total")).isEqualTo(31); // 2×5 + 15 + 2×3
     }
 
     /** Crits double the whole damage (Game Owner ruling). */
@@ -145,7 +145,7 @@ class WeaponAttackTest {
         @SuppressWarnings("unchecked")
         var damage = (Map<String, Object>) payload.get("damage");
         assertThat(damage.get("critMultiplier")).isEqualTo(2);
-        assertThat(damage.get("total")).isEqualTo(44); // (12 + 7 + 3) × 2
+        assertThat(damage.get("total")).isEqualTo(74); // (2×12 + 7 + 2×3) × 2
     }
 
     /** Finesse weapons use the better of their listed stats. */
@@ -160,7 +160,7 @@ class WeaponAttackTest {
         assertThat(attackRoll.get("bonus")).isEqualTo(6); // prof 3 + DEX 3
         @SuppressWarnings("unchecked")
         var damage = (Map<String, Object>) payload.get("damage");
-        assertThat(damage.get("total")).isEqualTo(13); // 1d8(5) + 5 + 3
+        assertThat(damage.get("total")).isEqualTo(21); // 2×1d8(5) + 5 + 2×3
     }
 
     /** Dual wielding (ruled 2026-11-28): main hand alone 2 AP; itemId picks the main hand. */
@@ -198,7 +198,7 @@ class WeaponAttackTest {
         @SuppressWarnings("unchecked")
         var offDamage = (Map<String, Object>) off.get("damage");
         assertThat(off).containsKey("attackRoll");
-        assertThat((Integer) mainDamage.get("total") - (Integer) offDamage.get("total")).isEqualTo(3);
+        assertThat((Integer) mainDamage.get("total") - (Integer) offDamage.get("total")).isEqualTo(6); // 2 × STR at level 5
     }
 
     /** Agile combat style: the off-hand keeps its full modifier. */
