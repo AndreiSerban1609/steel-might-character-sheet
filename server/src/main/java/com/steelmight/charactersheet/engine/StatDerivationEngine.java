@@ -383,18 +383,17 @@ public class StatDerivationEngine {
         int manaPerLevel = classData.path("manaPerLevel").asInt(0);
         if (manaPerLevel == 0) return 0;
 
-        int base = manaPerLevel * character.getLevel();
-
-        // Guide 5.2 "Increase Mana": flat amounts, the Nth increase taken adds manaIncreases[N-1].
+        // "Increase Mana" (GM ruling 2026-12-05): the Nth increase taken adds manaIncreases[N-1]
+        // to mana PER LEVEL, retroactively — major 50 → 75 → 100 → 130 → 160 per level.
         // Classes whose table offers a choice count the picks; the rest take one per milestone.
         var increases = classData.path("manaIncreases");
         int taken = milestoneManaChoice(character) != null
                 ? character.getManaIncreasesChosen()
                 : (character.getLevel() - 1) / 4; // milestones 5/9/13/17 reached
         for (int i = 0; i < Math.min(increases.size(), taken); i++) {
-            base += increases.get(i).asInt(0);
+            manaPerLevel += increases.get(i).asInt(0);
         }
-        return base;
+        return manaPerLevel * character.getLevel();
     }
 
     /** The alternative to "Increase Mana" at a 5/9/13/17 milestone ("weapon damage", "song power")

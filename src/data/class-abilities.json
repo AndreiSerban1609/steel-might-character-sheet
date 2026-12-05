@@ -9,10 +9,10 @@
     "resourceType": "mana",
     "manaPerLevel": 50,
     "manaIncreases": [
-      225,
-      250,
-      275,
-      300
+      25,
+      25,
+      30,
+      30
     ],
     "abilities": [
       {
@@ -109,10 +109,10 @@
     "resourceType": "mana",
     "manaPerLevel": 50,
     "manaIncreases": [
-      225,
-      250,
-      275,
-      300
+      25,
+      25,
+      30,
+      30
     ],
     "abilities": [
       {
@@ -181,10 +181,10 @@
     "resourceType": "mana",
     "manaPerLevel": 50,
     "manaIncreases": [
-      225,
-      250,
-      275,
-      300
+      25,
+      25,
+      30,
+      30
     ],
     "manaIncreaseChoice": "song power",
     "proficiencyChoice": "songPowerOrMana",
@@ -357,10 +357,10 @@
     "resourceType": "mana",
     "manaPerLevel": 50,
     "manaIncreases": [
-      225,
-      250,
-      275,
-      300
+      25,
+      25,
+      30,
+      30
     ],
     "abilities": [
       {
@@ -444,10 +444,10 @@
     "resourceType": "mana",
     "manaPerLevel": 50,
     "manaIncreases": [
-      225,
-      250,
-      275,
-      300
+      25,
+      25,
+      30,
+      30
     ],
     "abilities": [
       {
@@ -533,10 +533,10 @@
     "resourceType": "mana",
     "manaPerLevel": 50,
     "manaIncreases": [
-      225,
-      250,
-      275,
-      300
+      25,
+      25,
+      30,
+      30
     ],
     "abilities": [
       {
@@ -695,10 +695,10 @@
     "resourceType": "mana",
     "manaPerLevel": 50,
     "manaIncreases": [
-      225,
-      250,
-      275,
-      300
+      25,
+      25,
+      30,
+      30
     ],
     "abilities": [
       {
@@ -919,10 +919,10 @@
     "resourceType": "mana",
     "manaPerLevel": 30,
     "manaIncreases": [
-      135,
-      150,
-      165,
-      180
+      15,
+      15,
+      20,
+      20
     ],
     "manaIncreaseChoice": "weapon damage",
     "abilities": [
@@ -1459,10 +1459,10 @@
     "resourceType": "mana",
     "manaPerLevel": 30,
     "manaIncreases": [
-      135,
-      150,
-      165,
-      180
+      15,
+      15,
+      20,
+      20
     ],
     "manaIncreaseChoice": "weapon damage",
     "abilities": [
@@ -1893,10 +1893,10 @@
     "resourceType": "mana",
     "manaPerLevel": 50,
     "manaIncreases": [
-      225,
-      250,
-      275,
-      300
+      25,
+      25,
+      30,
+      30
     ],
     "abilities": [
       {
@@ -2006,10 +2006,10 @@
     "resourceType": "mana",
     "manaPerLevel": 50,
     "manaIncreases": [
-      225,
-      250,
-      275,
-      300
+      25,
+      25,
+      30,
+      30
     ],
     "abilities": [
       {
@@ -2106,10 +2106,10 @@
     "resourceType": "mana",
     "manaPerLevel": 50,
     "manaIncreases": [
-      225,
-      250,
-      275,
-      300
+      25,
+      25,
+      30,
+      30
     ],
     "abilities": [
       {
@@ -2178,10 +2178,10 @@
     "resourceType": "mana",
     "manaPerLevel": 50,
     "manaIncreases": [
-      225,
-      250,
-      275,
-      300
+      25,
+      25,
+      30,
+      30
     ],
     "abilities": [
       {
@@ -2256,10 +2256,10 @@
     "resourceType": "mana",
     "manaPerLevel": 50,
     "manaIncreases": [
-      225,
-      250,
-      275,
-      300
+      25,
+      25,
+      30,
+      30
     ],
     "abilities": [
       {
@@ -2335,10 +2335,10 @@
     "resourceType": "mana",
     "manaPerLevel": 50,
     "manaIncreases": [
-      225,
-      250,
-      275,
-      300
+      25,
+      25,
+      30,
+      30
     ],
     "abilities": [
       {
@@ -2693,10 +2693,10 @@
     "resourceType": "mana",
     "manaPerLevel": 30,
     "manaIncreases": [
-      135,
-      150,
-      165,
-      180
+      15,
+      15,
+      20,
+      20
     ],
     "abilities": [
       {
@@ -2771,10 +2771,10 @@
     "resourceType": "mana",
     "manaPerLevel": 30,
     "manaIncreases": [
-      135,
-      150,
-      165,
-      180
+      15,
+      15,
+      20,
+      20
     ],
     "abilities": [
       {
@@ -2850,10 +2850,10 @@
     "resourceType": "mana",
     "manaPerLevel": 30,
     "manaIncreases": [
-      135,
-      150,
-      165,
-      180
+      15,
+      15,
+      20,
+      20
     ],
     "abilities": [
       {

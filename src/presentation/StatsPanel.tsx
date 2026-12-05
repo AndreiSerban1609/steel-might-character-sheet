@@ -24,7 +24,7 @@ interface SheetDraft {
 /** Mirrors the server's OverridableStat enum. */
 const OVERRIDABLE: { key: string; label: string; hint: string }[] = [
   { key: 'maxHp', label: 'Max HP', hint: '(hpPerLevel + 3 × CON mod) × level' },
-  { key: 'maxMana', label: 'Max Mana', hint: 'mana per level × level + flat increases taken at 5/9/13/17' },
+  { key: 'maxMana', label: 'Max Mana', hint: '(mana per level + increases taken at 5/9/13/17) × level' },
   { key: 'ac', label: 'AC', hint: 'armor base + DEX mod + shield' },
   { key: 'pa', label: 'PA', hint: 'body armor PA + scaling per level' },
   { key: 'ma', label: 'MA', hint: 'body armor MA + scaling per level' },

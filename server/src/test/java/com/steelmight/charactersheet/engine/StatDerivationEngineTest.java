@@ -231,10 +231,10 @@ class StatDerivationEngineTest {
         @Test
         void computesFromSubclass() {
             // bard: manaPerLevel=50, level=5 → 250
-            // first flat increase at milestone 5 → +225 (Guide 5.2)
-            assertThat(engine.computeMaxMana(character)).isEqualTo(475);
+            // first increase at milestone 5 → +25 per level, retroactive: 75 × 5
+            assertThat(engine.computeMaxMana(character)).isEqualTo(375);
             character.setLevel(9);
-            assertThat(engine.computeMaxMana(character)).isEqualTo(450 + 225 + 250);
+            assertThat(engine.computeMaxMana(character)).isEqualTo((50 + 25 + 25) * 9);
         }
 
         @Test
@@ -243,7 +243,7 @@ class StatDerivationEngineTest {
             character.setLevel(9);
             assertThat(engine.computeMaxMana(character)).isEqualTo(270); // chose damage twice
             character.setManaIncreasesChosen(1);
-            assertThat(engine.computeMaxMana(character)).isEqualTo(270 + 135);
+            assertThat(engine.computeMaxMana(character)).isEqualTo((30 + 15) * 9);
         }
 
         @Test

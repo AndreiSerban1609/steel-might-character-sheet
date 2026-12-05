@@ -83,9 +83,9 @@ class LevelUpTest {
                     List.of("veil-crevasse"), null, "active")); // level-2 spell, learnable at 5
 
             assertThat(response.snapshot().level()).isEqualTo(5);
-            // sorcerer: manaPerLevel 50 ×5 + first flat increase 225 = 475 (was 200 at level 4)
-            assertThat(response.snapshot().mana().max()).isEqualTo(475);
-            assertThat(response.snapshot().mana().current()).isEqualTo(475); // current rises too
+            // sorcerer: manaPerLevel (50 + 25) per level × 5 = 375 (was 200 at level 4)
+            assertThat(response.snapshot().mana().max()).isEqualTo(375);
+            assertThat(response.snapshot().mana().current()).isEqualTo(375); // current rises too
 
             // a level-3 spell is learnable at 5 (access = 3): re-check the validator accepts it
             var again = repo.findById("sorc").orElseThrow();

@@ -91,7 +91,7 @@ class RestActionsTest {
     class FullRest {
         @Test
         void restoresHpManaClearsEffectsStacksTempAndPreparedSpells() {
-            var c = seed("bard", "musician", "bard", 5); // derived max HP 125, mana 475
+            var c = seed("bard", "musician", "bard", 5); // derived max HP 125, mana 375
             c.getHp().setCurrent(50);
             c.getMana().setCurrent(100);
             c.getPreparedSpells().add("some-spell");
@@ -108,7 +108,7 @@ class RestActionsTest {
 
             assertThat(snap.hp().current()).isEqualTo(125);
             assertThat(snap.hp().temp()).isZero();
-            assertThat(snap.mana().current()).isEqualTo(475);
+            assertThat(snap.mana().current()).isEqualTo(375);
             assertThat(snap.activeEffects()).noneMatch(e -> e.id().equals("temporary-hp"));
             assertThat(snap.activeEffects()).noneMatch(e -> e.id().equals("haste"));
             assertThat(snap.activeEffects()).noneMatch(e -> e.id().equals("dazed"));
