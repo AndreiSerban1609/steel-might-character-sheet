@@ -33,6 +33,7 @@ public class ProgressionService {
 
     private static final Set<Integer> TALENT_LEVELS = Set.of(3, 7, 11, 15, 19);
     private static final Set<Integer> FEAT_LEVELS = Set.of(5, 9, 13);
+    private static final Set<Integer> MILESTONE_LEVELS = Set.of(5, 9, 13, 17);
     private static final Set<String> FEAT_SLOTS = Set.of("active", "passive", "modification");
 
     private final CharacterRepository repo;
@@ -55,7 +56,7 @@ public class ProgressionService {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "already at the level cap (20)");
         }
         var choices = req != null && req.choices() != null
-                ? req.choices() : new LevelUpRequest.Choices(null, null, null, null);
+                ? req.choices() : new LevelUpRequest.Choices(null, null, null, null, null);
         var creation = gameData.getCharacterCreation();
         var spec = c.getSpecializationId() != null
                 ? gameData.findSpecialization(c.getClassId(), c.getSpecializationId()) : null;
@@ -77,6 +78,18 @@ public class ProgressionService {
                             + creation.path("statIncreaseLevels") + ")");
         }
 
+        // Milestone choice (Guide 5.2): only where the class table offers mana OR damage.
+        String manaAlternative = statEngine.milestoneManaChoice(c);
+        boolean manaChoiceLevel = manaAlternative != null && MILESTONE_LEVELS.contains(newLevel);
+        if (manaChoiceLevel && choices.increaseMana() == null) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                    "level " + newLevel + " requires choosing increased mana or " + manaAlternative);
+        }
+        if (!manaChoiceLevel && choices.increaseMana() != null) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                    "level " + newLevel + " offers no mana-or-damage choice for this class");
+        }
+
         // Spells per the progression arrays — never hardcoded counts.
         var newSpells = choices.newSpells() != null ? choices.newSpells() : List.<String>of();
         validateNewSpells(c, newLevel, newSpells);
@@ -92,6 +105,9 @@ public class ProgressionService {
         int manaBefore = statEngine.computeMaxMana(c);
 
         c.setLevel(newLevel);
+        if (manaChoiceLevel && choices.increaseMana()) {
+            c.setManaIncreasesChosen(c.getManaIncreasesChosen() + 1);
+        }
         result.addStep("level-up", c.getName() + " reaches level " + newLevel,
                 newLevel - 1, newLevel);
 
@@ -114,8 +130,11 @@ public class ProgressionService {
         }
         int manaAfter = statEngine.computeMaxMana(c);
         if (manaAfter != manaBefore) {
-            result.addStep("mana-growth", "Max mana " + manaBefore + " → " + manaAfter,
-                    manaBefore, manaAfter);
+            // Guide 5.2: an increase adds to maximum AND current mana (same as HP above).
+            c.getMana().setCurrent(c.getMana().getCurrent() + (manaAfter - manaBefore));
+            c.getMana().setMax(manaAfter);
+            result.addStep("mana-growth", "Max mana " + manaBefore + " → " + manaAfter
+                    + "; current rises by the delta", manaBefore, manaAfter);
         }
 
         // Class resource max recomputes (M3 Part A); builders stay unbounded/at-zero.

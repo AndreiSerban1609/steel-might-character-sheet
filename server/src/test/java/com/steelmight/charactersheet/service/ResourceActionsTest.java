@@ -14,7 +14,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 /**
- * M0-D acceptance criteria. Level-5 bard → derived max mana = 50×5 + 25 (milestone 5) = 275.
+ * M0-D acceptance criteria. Level-5 bard → derived max mana = 50×5 + 225 (milestone 5) = 475.
  */
 @SpringBootTest
 class ResourceActionsTest {
@@ -35,7 +35,7 @@ class ResourceActionsTest {
         c.setClassId("bard");
         c.setStats(new Stats(10, 10, 10, 10, 10, 10, 10));
         c.setHp(new HitPoints(125, 125, 0));
-        c.setMana(new ManaPool(265, 275)); // 10 below derived max 275
+        c.setMana(new ManaPool(465, 475)); // 10 below derived max 475
         c.setAp(new ActionPoints(3, 6, 10));
         repo.save(c);
     }
@@ -63,7 +63,7 @@ class ResourceActionsTest {
     @Test
     void gainingManaBeyondMaxIsCappedWithANote() {
         var response = service.gainResource("p1", new GainResourceRequest("mana", 50));
-        assertThat(response.snapshot().mana().current()).isEqualTo(275);
+        assertThat(response.snapshot().mana().current()).isEqualTo(475);
         var step = response.resolution().getSteps().get(0);
         assertThat(step.rule()).isEqualTo("gain-mana");
         assertThat(step.note()).contains("Gained 10").contains("40 lost to cap");

@@ -34,7 +34,7 @@ class LevelUpTest {
 
     private static LevelUpRequest choices(Map<AbilityScore, Integer> stats, List<String> spells,
                                           String talentId, String featId) {
-        return new LevelUpRequest(new LevelUpRequest.Choices(stats, spells, talentId, featId));
+        return new LevelUpRequest(new LevelUpRequest.Choices(stats, spells, talentId, featId, null));
     }
 
     /** Level-N sorcerer (Study spec, luck-crafter starting talent, magic-bolt known). */
@@ -83,12 +83,29 @@ class LevelUpTest {
                     List.of("veil-crevasse"), null, "active")); // level-2 spell, learnable at 5
 
             assertThat(response.snapshot().level()).isEqualTo(5);
-            // sorcerer: manaPerLevel 50 ×5 + first milestone 25 = 275
-            assertThat(response.snapshot().mana().max()).isEqualTo(275);
+            // sorcerer: manaPerLevel 50 ×5 + first flat increase 225 = 475 (was 200 at level 4)
+            assertThat(response.snapshot().mana().max()).isEqualTo(475);
+            assertThat(response.snapshot().mana().current()).isEqualTo(475); // current rises too
 
             // a level-3 spell is learnable at 5 (access = 3): re-check the validator accepts it
             var again = repo.findById("sorc").orElseThrow();
             assertThat(again.getLevel()).isEqualTo(5);
+        }
+
+        // Guide 5.2: the mana-or-damage choice exists only where the class table offers it
+        @Test
+        void milestoneChoiceIsRequiredOnlyForChoiceClasses() {
+            sorcerer(4); // table says "increased mana" — no choice to make
+            assertThatThrownBy(() -> progression.levelUp("sorc", new LevelUpRequest(
+                    new LevelUpRequest.Choices(null, List.of("veil-crevasse"), null, "active", true))))
+                    .hasMessageContaining("no mana-or-damage choice");
+
+            var g = sorcerer(4);
+            g.setPathId("warrior");
+            g.setClassId("guardian"); // table says "[weapon damage or mana]"
+            repo.save(g);
+            assertThatThrownBy(() -> progression.levelUp("sorc", choices(null, null, null, null)))
+                    .hasMessageContaining("increased mana or weapon damage");
         }
 
         @Test

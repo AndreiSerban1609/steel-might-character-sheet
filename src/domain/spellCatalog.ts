@@ -99,6 +99,7 @@ export type CasterType = 'major' | 'minor' | 'none';
 interface ClassAbilitiesEntry {
   casterType?: CasterType;
   spellStat?: string | null;
+  manaIncreaseChoice?: string;
 }
 
 const classAbilities = classAbilitiesRaw as unknown as Record<string, ClassAbilitiesEntry>;
@@ -106,6 +107,13 @@ const classAbilities = classAbilitiesRaw as unknown as Record<string, ClassAbili
 const spellcasting = spellcastingRaw as unknown as {
   spellLevelAccess: Record<'minor' | 'major', number[]>;
 };
+
+/** At a 5/9/13/17 milestone, classes whose table reads "[X or mana]" choose; returns X
+ *  ("weapon damage", "song power"), else null. */
+export function milestoneManaChoice(classId: string, newLevel: number): string | null {
+  if (![5, 9, 13, 17].includes(newLevel)) return null;
+  return classAbilities[classId]?.manaIncreaseChoice ?? null;
+}
 
 export function casterTypeOf(classId: string): CasterType {
   return classAbilities[classId]?.casterType ?? 'none';

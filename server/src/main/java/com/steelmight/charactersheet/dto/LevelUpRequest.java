@@ -12,7 +12,9 @@ import java.util.Map;
  * @param choices statIncreases required at levels 6/12/18 (sum 5, max 2/stat);
  *                newSpells per the caster progression arrays; talentId at
  *                3/7/11/15/19 (and 17 when neither spec talent is owned yet);
- *                featId ("active" | "passive" | "modification") at 5/9/13
+ *                featId ("active" | "passive" | "modification") at 5/9/13;
+ *                increaseMana required at 5/9/13/17 for classes whose table offers
+ *                "[weapon damage or mana]" (manaIncreaseChoice), rejected otherwise
  */
 public record LevelUpRequest(Choices choices) {
 
@@ -20,6 +22,7 @@ public record LevelUpRequest(Choices choices) {
             Map<AbilityScore, Integer> statIncreases,
             List<String> newSpells,
             String talentId,
-            String featId
+            String featId,
+            Boolean increaseMana
     ) {}
 }

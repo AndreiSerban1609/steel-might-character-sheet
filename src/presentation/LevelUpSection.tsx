@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useCharacterStore } from '../application/characterStore';
 import type { AbilityScore } from '../platform/types';
 import { ABILITY_ORDER } from '../domain/stats';
-import { maxSpellLevel, spellsForClass } from '../domain/spellCatalog';
+import { maxSpellLevel, milestoneManaChoice, spellsForClass } from '../domain/spellCatalog';
 import {
   BONUS_POINTS,
   FEAT_LEVELS,
@@ -36,6 +36,7 @@ export function LevelUpSection() {
   const [spellPicks, setSpellPicks] = useState<string[]>([]);
   const [talentId, setTalentId] = useState('');
   const [featId, setFeatId] = useState('');
+  const [milestonePick, setMilestonePick] = useState('');
 
   const newLevel = (snapshot?.level ?? 0) + 1;
   const spellsNeeded = snapshot ? spellsToLearn(snapshot.classId, newLevel) : 0;
@@ -73,12 +74,15 @@ export function LevelUpSection() {
     ? featOptions(snapshot.classId, snapshot.specializationId, snapshot.specFeats)
     : [];
 
+  const manaAlternative = milestoneManaChoice(snapshot.classId, newLevel);
+
   const bonusSum = ABILITY_ORDER.reduce((sum, a) => sum + bonus[a], 0);
   const ready =
     (!statLevel || bonusSum === BONUS_POINTS) &&
     spellPicks.filter(Boolean).length === spellsNeeded &&
     (!(talentLevel || needsSpecPick) || !!talentId) &&
-    (!featLevel || feats.length === 0 || !!featId);
+    (!featLevel || feats.length === 0 || !!featId) &&
+    (!manaAlternative || !!milestonePick);
 
   function submit() {
     const statIncreases: Partial<Record<AbilityScore, number>> = {};
@@ -90,6 +94,7 @@ export function LevelUpSection() {
       newSpells: spellsNeeded > 0 ? spellPicks.filter(Boolean) : undefined,
       talentId: talentId || undefined,
       featId: featId || undefined,
+      increaseMana: manaAlternative ? milestonePick === 'mana' : undefined,
     }).then(() => {
       if (!useCharacterStore.getState().error) {
         setOpen(false);
@@ -97,6 +102,7 @@ export function LevelUpSection() {
         setSpellPicks([]);
         setTalentId('');
         setFeatId('');
+        setMilestonePick('');
       }
     });
   }
@@ -224,6 +230,17 @@ export function LevelUpSection() {
                 {f.name} ({f.slot})
               </option>
             ))}
+          </select>
+        </div>
+      )}
+
+      {manaAlternative && (
+        <div className="create-section">
+          <h4 className="combat-section-title">Proficiency milestone</h4>
+          <select value={milestonePick} onChange={(e) => setMilestonePick(e.target.value)}>
+            <option value="">Choose an increase…</option>
+            <option value="mana">Increased mana</option>
+            <option value="other">Increased {manaAlternative}</option>
           </select>
         </div>
       )}

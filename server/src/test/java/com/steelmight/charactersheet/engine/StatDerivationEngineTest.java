@@ -231,8 +231,26 @@ class StatDerivationEngineTest {
         @Test
         void computesFromSubclass() {
             // bard: manaPerLevel=50, level=5 → 250
-            // manaIncreases at proficiency milestone 5 → +25
-            assertThat(engine.computeMaxMana(character)).isEqualTo(275);
+            // first flat increase at milestone 5 → +225 (Guide 5.2)
+            assertThat(engine.computeMaxMana(character)).isEqualTo(475);
+            character.setLevel(9);
+            assertThat(engine.computeMaxMana(character)).isEqualTo(450 + 225 + 250);
+        }
+
+        @Test
+        void choiceClassesCountOnlyTheIncreasesTaken() {
+            character.setClassId("guardian"); // minor, 30/level, "[weapon damage or mana]"
+            character.setLevel(9);
+            assertThat(engine.computeMaxMana(character)).isEqualTo(270); // chose damage twice
+            character.setManaIncreasesChosen(1);
+            assertThat(engine.computeMaxMana(character)).isEqualTo(270 + 135);
+        }
+
+        @Test
+        void damageOnlyMinorCastersGetNoIncrease() {
+            character.setClassId("paladin"); // table says "increased damage roll"
+            character.setLevel(9);
+            assertThat(engine.computeMaxMana(character)).isEqualTo(270);
         }
 
         @Test

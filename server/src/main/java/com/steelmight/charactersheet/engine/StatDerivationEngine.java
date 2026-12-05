@@ -385,17 +385,23 @@ public class StatDerivationEngine {
 
         int base = manaPerLevel * character.getLevel();
 
-        // milestone mana bonuses at proficiency breakpoints [5, 9, 13, 17]
+        // Guide 5.2 "Increase Mana": flat amounts, the Nth increase taken adds manaIncreases[N-1].
+        // Classes whose table offers a choice count the picks; the rest take one per milestone.
         var increases = classData.path("manaIncreases");
-        if (increases.isArray()) {
-            int[] milestones = {5, 9, 13, 17};
-            for (int i = 0; i < Math.min(increases.size(), milestones.length); i++) {
-                if (character.getLevel() >= milestones[i]) {
-                    base += increases.get(i).asInt(0);
-                }
-            }
+        int taken = milestoneManaChoice(character) != null
+                ? character.getManaIncreasesChosen()
+                : (character.getLevel() - 1) / 4; // milestones 5/9/13/17 reached
+        for (int i = 0; i < Math.min(increases.size(), taken); i++) {
+            base += increases.get(i).asInt(0);
         }
         return base;
+    }
+
+    /** The alternative to "Increase Mana" at a 5/9/13/17 milestone ("weapon damage", "song power")
+     *  when the class table offers a choice; null when it does not. */
+    public String milestoneManaChoice(GameCharacter character) {
+        var classData = getClassData(character);
+        return classData == null ? null : classData.path("manaIncreaseChoice").asText(null);
     }
 
     // ---- Movement / AP ----

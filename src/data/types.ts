@@ -396,6 +396,8 @@ export interface ClassAbilitiesEntry {
   resourceType: string | null;
   manaPerLevel?: number;
   manaIncreases?: number[];
+  /** Set when the class table offers "[X or mana]" at 5/9/13/17 — names the alternative X. */
+  manaIncreaseChoice?: string;
   resourcePerLevel?: number[];
   maxEnergy?: number;
   sacredEnergyPerLevel?: number[];

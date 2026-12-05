@@ -586,6 +586,8 @@ export interface LevelUpChoices {
   newSpells?: string[];
   talentId?: string;
   featId?: string;
+  /** Required at 5/9/13/17 for classes whose table offers "[X or mana]"; omitted otherwise. */
+  increaseMana?: boolean;
 }
 
 export function levelUp(playerId: string, choices: LevelUpChoices): Promise<CombatAction> {
