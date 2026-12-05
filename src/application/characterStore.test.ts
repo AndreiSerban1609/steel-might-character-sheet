@@ -222,7 +222,7 @@ describe('resolve-onto-target actions refresh whoever they landed on', () => {
     await useCharacterStore.getState().doWeaponAttack(undefined, 'monster:1');
     await flush();
 
-    expect(http.weaponAttack).toHaveBeenCalledWith('p1', undefined, 'monster:1', undefined);
+    expect(http.weaponAttack).toHaveBeenCalledWith('p1', undefined, 'monster:1', undefined, undefined);
     expect(useCharacterStore.getState().lastResolutionTarget).toBe('Goblin');
     expect(http.fetchMonsters).toHaveBeenCalled();
   });
