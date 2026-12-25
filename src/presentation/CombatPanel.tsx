@@ -8,6 +8,7 @@ import { camelToWords } from '../domain/stats';
 import { EncounterTracker } from './EncounterTracker';
 import { HoverInfo } from './HoverInfo';
 import { ResolutionLog } from './ResolutionLog';
+import { AuditList } from './AuditList';
 
 function parsePositive(v: string): number | null {
   const n = Number.parseInt(v, 10);
@@ -702,7 +703,8 @@ export function CombatPanel() {
  */
 function CombatLog({ resolutionKey }: { resolutionKey: unknown }) {
   const playerId = useCharacterStore((s) => s.selectedPlayerId);
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(true);
+  const [details, setDetails] = useState(true);
   const [entries, setEntries] = useState<AuditView[] | null>(null);
   const [failed, setFailed] = useState(false);
 
@@ -735,22 +737,16 @@ function CombatLog({ resolutionKey }: { resolutionKey: unknown }) {
             Refresh
           </button>
         )}
+        {open && (
+          <label className="audit-toggle">
+            <input type="checkbox" checked={details} onChange={(e) => setDetails(e.target.checked)} />
+            Formulas &amp; steps
+          </label>
+        )}
       </div>
       {open && failed && <p className="inline-error">Could not load your combat log.</p>}
       {open && entries && entries.length === 0 && <p className="deck-empty">Nothing yet.</p>}
-      {open && entries && entries.length > 0 && (
-        <div className="audit-list">
-          {entries.map((e, i) => (
-            <div className="audit-row" key={i}>
-              <span className="audit-time">
-                {new Date(e.time).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
-              </span>
-              <span className="audit-summary">{e.summary}</span>
-              <span className="audit-action">{e.action}</span>
-            </div>
-          ))}
-        </div>
-      )}
+      {open && entries && entries.length > 0 && <AuditList entries={entries} details={details} />}
     </div>
   );
 }

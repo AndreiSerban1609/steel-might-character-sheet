@@ -25,7 +25,9 @@ public class ArmorRule implements ResolutionRule<DamageEvent> {
 
     @Override
     public void apply(DamageEvent event, Combatant character, ResolutionResult result) {
-        if (event.hasTag("dot") || event.hasTag("ignoresArmor")) return;
+        if (event.hasTag("ignoresArmor")) return;
+        // Living Armor (talent): armor also reduces start/end-of-turn damage.
+        if (event.hasTag("dot") && !StatDerivationEngine.hasTalent(character, "living-armor")) return;
 
         int armor;
         String armorName;

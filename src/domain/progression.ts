@@ -18,7 +18,7 @@ const spellcasting = spellcastingRaw as unknown as {
   spellsKnownProgression: Record<'minor' | 'major', { cumulative: number[] }>;
 };
 
-const talents = talentsRaw as unknown as { id: string; name: string; description: string }[];
+const talents = talentsRaw as unknown as { id: string; name: string; description: string; automated?: string }[];
 
 interface RawSpec {
   name: string;
@@ -57,6 +57,8 @@ export interface TalentOption {
   id: string;
   name: string;
   description?: string;
+  /** What the sheet resolves on its own for this talent (absent = adjudicated at the table). */
+  automated?: string;
   fromSpec?: boolean;
 }
 
@@ -83,7 +85,7 @@ export function talentPool(
   newLevel: number,
   owned: string[],
 ): TalentOption[] {
-  const pool: TalentOption[] = talents.map((t) => ({ id: t.id, name: t.name, description: t.description }));
+  const pool: TalentOption[] = talents.map((t) => ({ ...t }));
   if (newLevel >= 5) pool.push(...specTalentOptions(classId, specializationId));
   return pool
     .filter((t) => !owned.includes(t.id))
@@ -121,7 +123,7 @@ export function talentInfo(
   talentId: string,
 ): TalentOption | undefined {
   const base = talents.find((t) => t.id === talentId);
-  if (base) return { id: base.id, name: base.name, description: base.description };
+  if (base) return { ...base };
   if (!classId) return undefined;
   return specTalentOptions(classId, specializationId).find((t) => t.id === talentId);
 }

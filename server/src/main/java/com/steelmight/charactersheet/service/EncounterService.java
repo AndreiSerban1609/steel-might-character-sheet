@@ -6,7 +6,7 @@ import com.steelmight.charactersheet.dto.XpAward;
 import com.steelmight.charactersheet.dto.SetInitiativeRequest;
 import com.steelmight.charactersheet.dto.StartEncounterRequest;
 import com.steelmight.charactersheet.engine.RandomSource;
-import com.steelmight.charactersheet.model.AbilityScore;
+import com.steelmight.charactersheet.engine.StatDerivationEngine;
 import com.steelmight.charactersheet.model.Combatant;
 import com.steelmight.charactersheet.model.CombatantType;
 import com.steelmight.charactersheet.model.EncounterEntry;
@@ -79,7 +79,7 @@ public class EncounterService {
         for (var c : participants) rolled.add(new Rolled(c, rollInitiative(c)));
         rolled.sort(Comparator
                 .comparingInt(Rolled::initiative).reversed()
-                .thenComparing((Rolled r) -> -r.c().getStats().modifier(AbilityScore.DEX))
+                .thenComparing((Rolled r) -> -StatDerivationEngine.agilityModifier(r.c()))
                 .thenComparing(r -> r.c().getName()));
 
         var surprised = req != null && req.surprisedPlayerIds() != null
@@ -95,13 +95,15 @@ public class EncounterService {
         enc.getEntries().clear();
         for (var r : rolled) {
             var entry = new EncounterEntry(r.c().getCombatantId(), r.c().getName(), r.initiative());
-            entry.setSurprised(surprised.contains(r.c().getCombatantId()));
+            // Alert: never surprised — they still act in the surprise round.
+            entry.setSurprised(surprised.contains(r.c().getCombatantId())
+                    && !StatDerivationEngine.hasTalent(r.c(), "alert"));
             entry.setWave(0);
             enc.getEntries().add(entry);
         }
         // Surprise round = round 0: the full order stands, but surprised entries are
         // auto-skipped (as if at 0 AP) until the order wraps into round 1.
-        enc.setRoundNumber(surprised.isEmpty() ? 1 : 0);
+        enc.setRoundNumber(enc.getEntries().stream().anyMatch(EncounterEntry::isSurprised) ? 0 : 1);
         enc.setCurrentIndex(0);
         enc.setTurnStarted(false);
         skipInactive(enc);
@@ -205,7 +207,7 @@ public class EncounterService {
         for (var c : newcomers) rolled.add(new Rolled(c, rollInitiative(c)));
         rolled.sort(Comparator
                 .comparingInt(Rolled::initiative).reversed()
-                .thenComparing((Rolled r) -> -r.c().getStats().modifier(AbilityScore.DEX))
+                .thenComparing((Rolled r) -> -StatDerivationEngine.agilityModifier(r.c()))
                 .thenComparing(r -> r.c().getName()));
         var added = new ArrayList<String>();
         for (var r : rolled) {
@@ -331,7 +333,9 @@ public class EncounterService {
 
     private int rollInitiative(Combatant c) {
         int roll = random.nextInt(20) + 1;
-        return roll + c.getStats().modifier(AbilityScore.DEX) + c.getInitiativeBonus();
+        // Alert: advantage on initiative. All Brawn: STR instead of DEX when higher.
+        if (StatDerivationEngine.hasTalent(c, "alert")) roll = Math.max(roll, random.nextInt(20) + 1);
+        return roll + StatDerivationEngine.agilityModifier(c) + c.getInitiativeBonus();
     }
 
     private RoomEncounter encounterFor(Combatant c) {

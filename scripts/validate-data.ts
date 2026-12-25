@@ -186,6 +186,21 @@ if (talents) {
   for (const t of talents) {
     if (!t.name) error(`talents.json [${t.id}]: missing name`);
     if (!t.description) error(`talents.json [${t.id}]: missing description`);
+    // Server-resolved talents: the fields below drive real mechanics, so typos are errors.
+    if (t.grantsProficiency && !skillIds.has(t.grantsProficiency)) {
+      error(`talents.json [${t.id}]: grantsProficiency "${t.grantsProficiency}" is not a skill`);
+    }
+    for (const m of t.mechanics ?? []) {
+      if (m.condition && !['belowHalfHp', 'dualWieldingOrShield'].includes(m.condition)) {
+        error(`talents.json [${t.id}]: unknown mechanic condition "${m.condition}"`);
+      }
+    }
+    if (t.pool && (!t.pool.id || typeof t.pool.max !== 'number' || typeof t.pool.initial !== 'number')) {
+      error(`talents.json [${t.id}]: pool needs id, initial and max`);
+    }
+    if ((t.mechanics || t.grantsProficiency || t.pool) && !t.automated) {
+      error(`talents.json [${t.id}]: has mechanics but no "automated" note for the player`);
+    }
   }
 }
 

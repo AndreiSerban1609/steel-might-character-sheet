@@ -2,6 +2,7 @@
   {
     "id": "executioner",
     "name": "Executioner",
+    "automated": "When your attack or spell kills a named target you regain AP equal to your AP recovery, once per turn.",
     "description": "When you kill a target, regain AP equal to your recovery AP. Can only trigger once per turn."
   },
   {
@@ -22,6 +23,11 @@
   {
     "id": "blood-rush",
     "name": "Blood Rush",
+    "mechanics": [
+      { "type": "statModifier", "stat": "apRecovery", "value": 1, "condition": "belowHalfHp" },
+      { "type": "statModifier", "stat": "speed", "value": 5, "condition": "belowHalfHp" }
+    ],
+    "automated": "+1 AP recovery and +5 movement speed whenever your HP is below half.",
     "description": "You are hasted while below half HP (hasted = +1 AP each round and MS increased by 5)."
   },
   {
@@ -32,16 +38,21 @@
   {
     "id": "erratic-presence",
     "name": "Erratic Presence",
+    "automated": "Each time you lose HP the log rolls the distance (1d4 × 10 ft) and a random direction; move the token yourself.",
     "description": "Whenever you take damage, you are teleported 1d4 × 10 feet in a random direction (cannot teleport through walls)."
   },
   {
     "id": "change-fate",
     "name": "Change Fate",
+    "pool": { "id": "change-fate", "name": "Change Fate", "initial": 1, "max": 1, "restore": "on-rest" },
+    "automated": "Tracked as a 1-use counter on the Combat tab that comes back on a rest. The roll itself is changed at the table.",
     "description": "Once per long rest, you can have a failed die roll succeed instead. Cannot be used on CHA checks (persuasion, seduction, deception, etc.) and cannot make an enemy's successful save fail."
   },
   {
     "id": "alert",
     "name": "Alert",
+    "grantsProficiency": "perception",
+    "automated": "Initiative is rolled twice, keeping the higher; you are never marked surprised; Perception counts as proficient. If you already had Perception, pick the replacement WIS skill by hand.",
     "description": "Cannot be surprised. Advantage on initiative rolls. Become proficient in perception; if already proficient, choose another WIS-based skill instead."
   },
   {
@@ -52,16 +63,22 @@
   {
     "id": "overpower",
     "name": "Overpower",
+    "automated": "Against a named target with less current HP than you, all damage dice of your attacks and spells roll their maximum.",
     "description": "Roll max damage dice values for any attack and spell if your current HP is greater than the target's current HP."
   },
   {
     "id": "protection",
     "name": "Protection",
+    "mechanics": [
+      { "type": "statModifier", "stat": "ac", "value": 2, "condition": "dualWieldingOrShield" }
+    ],
+    "automated": "+2 AC while two weapons or a shield are equipped.",
     "description": "AC increased by 2 while dual wielding or wielding a shield."
   },
   {
     "id": "predator",
     "name": "Predator",
+    "automated": "Weapon attacks and single-target attack spells against a named target that is stunned or prone are critical hits (a natural 1 still misses).",
     "description": "Your targeted attacks and spells (not AoE) against a stunned or knocked-down target always critically hit."
   },
   {
@@ -92,6 +109,7 @@
   {
     "id": "glass-cannon",
     "name": "Glass Cannon",
+    "automated": "AC, PA and MA are locked at 0 and your critical range is widened by 4.",
     "mechanics": [
       { "type": "statModifier", "stat": "ac", "value": 0, "override": true },
       { "type": "statModifier", "stat": "pa", "value": 0, "override": true },
@@ -118,16 +136,19 @@
   {
     "id": "arcane-reprise",
     "name": "Arcane Reprise",
+    "automated": "When a spell aimed at a named target misses, or is saved against for no damage, half its mana cost is refunded.",
     "description": "When a spell you cast misses entirely (dealt no damage and had no effect due to missing or saving throws), regain half the mana consumed (using the final cost after all reductions/increases)."
   },
   {
     "id": "battle-hoarder",
     "name": "Battle Hoarder",
+    "automated": "Every 10 identical weapons or potions take the inventory space of one. (Swapping weapons already costs no AP on the sheet.)",
     "description": "10 identical weapons count as 1 in your inventory. Applies to potions as well. Swapping weapons no longer costs AP."
   },
   {
     "id": "living-armor",
     "name": "Living Armor",
+    "automated": "Your PA / MA also reduce damage-over-time ticks. The doubling on first becoming injured is not automated.",
     "description": "Your armor (PA and MA) is applied against all damage including start/end of turn effects, unless a spell/attack specifies it pierces armor. First time you become injured in combat: PA and MA doubled for 1 round. First time you become severely injured: PA and MA doubled for 1 round."
   },
   {
@@ -143,11 +164,14 @@
   {
     "id": "luck-crafter",
     "name": "Luck Crafter",
+    "pool": { "id": "luck-crafter", "name": "Luck Crafter", "initial": 1, "max": 1, "restore": "on-rest" },
+    "automated": "Tracked as a 1-use counter on the Combat tab that comes back on a rest. The reroll itself happens at the table.",
     "description": "Once per long rest, reroll any single die and keep the better result."
   },
   {
     "id": "all-brawn",
     "name": "All Brawn",
+    "automated": "AC and initiative use STR instead of DEX whenever STR is higher.",
     "description": "You can use STR instead of DEX for AC calculation and initiative."
   },
   {
@@ -158,6 +182,8 @@
   {
     "id": "athlete",
     "name": "Athlete",
+    "grantsProficiency": "athletics",
+    "automated": "Athletics counts as proficient. Throwing ranges are not automated.",
     "description": "Become proficient in athletics. All proficient weapons without throwable gain a base throwing range equal to your STR (extended range = 2× STR)."
   },
   {

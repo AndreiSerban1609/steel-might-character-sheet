@@ -70,6 +70,7 @@ export function LevelUpSection() {
     : needsSpecPick
       ? missingSpec
       : [];
+  const pickedTalent = talents.find((t) => t.id === talentId);
   const feats = featLevel
     ? featOptions(snapshot.classId, snapshot.specializationId, snapshot.specFeats)
     : [];
@@ -209,9 +210,17 @@ export function LevelUpSection() {
               <option key={t.id} value={t.id} title={t.description}>
                 {t.name}
                 {t.fromSpec ? ' (specialization)' : ''}
+                {t.automated ? ' ⚙' : ''}
               </option>
             ))}
           </select>
+          <p className="deck-empty">⚙ = the sheet applies this talent for you; the rest are played at the table.</p>
+          {pickedTalent && (
+            <p className="talent-pick-info">
+              {pickedTalent.description}
+              {pickedTalent.automated && <span className="talent-auto"> ⚙ {pickedTalent.automated}</span>}
+            </p>
+          )}
         </div>
       )}
       {newLevel === SPEC_TALENT_LEVEL && missingSpec.length === 1 && (

@@ -379,8 +379,23 @@ export function StatsPanel() {
             {snapshot.talents.map((id) => {
               const t = talentInfo(snapshot.classId, snapshot.specializationId, id);
               return (
-                <HoverInfo info={t?.description} key={id}>
-                  <span className="talent-chip">{t?.name ?? titleCase(id)}</span>
+                <HoverInfo
+                  info={
+                    t?.automated ? (
+                      <>
+                        {t.description}
+                        <span className="talent-auto"> ⚙ {t.automated}</span>
+                      </>
+                    ) : (
+                      t?.description
+                    )
+                  }
+                  key={id}
+                >
+                  <span className="talent-chip">
+                    {t?.name ?? titleCase(id)}
+                    {t?.automated ? ' ⚙' : ''}
+                  </span>
                 </HoverInfo>
               );
             })}

@@ -343,6 +343,8 @@ export interface AuditView {
   characterName: string;
   action: string;
   summary: string;
+  /** The action's resolution steps, one per line: attack and damage formulas, what reduced a hit. */
+  detail?: string | null;
 }
 
 /** A room's turn order. active=false → no encounter running. round 0 = surprise round. */
@@ -372,6 +374,8 @@ export interface RollBreakdown {
   weaponDamage?: number;
   /** present (= 2) when a critical hit doubled the damage */
   critMultiplier?: number;
+  /** the formula as written, before rolling: "2d6 + 2 + 3 (STR)" */
+  formula?: string;
   total: number;
 }
 
@@ -388,6 +392,8 @@ export interface AttackRollView {
   /** stacked disadvantage (Guide 4.3) — no roll happens */
   autoMiss?: boolean;
   bonus?: number;
+  /** the formula as written: "d20 + 3 (proficiency) + 3 (STR)" */
+  formula?: string;
   total?: number;
   critical?: boolean;
   criticalFailure?: boolean;

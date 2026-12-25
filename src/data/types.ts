@@ -317,6 +317,14 @@ export interface Talent {
   id: string;
   name: string;
   description: string;
+  /** What the server resolves on its own for this talent; absent = the table adjudicates it. */
+  automated?: string;
+  /** Permanent stat modifiers (effects.json mechanic shape); `condition` limits when they apply. */
+  mechanics?: { type: string; stat?: string; value?: number; override?: boolean; condition?: string }[];
+  /** A skill this talent makes the character proficient in. */
+  grantsProficiency?: string;
+  /** A tracked counter the talent brings (once-per-rest uses). */
+  pool?: { id: string; name: string; initial: number; max: number; restore: 'on-rest' | 'manual' };
 }
 
 // ── Spells ──

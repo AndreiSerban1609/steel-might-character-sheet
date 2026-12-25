@@ -29,8 +29,13 @@ public class DamageResolutionPipeline {
 
     private final List<ResolutionRule<DamageEvent>> rules;
     private final TriggeredEffectsRule triggeredEffectsRule;
+    private final RandomSource random;
 
-    public DamageResolutionPipeline(ImmunityRule immunityRule,
+    private static final String[] DIRECTIONS = {
+            "north", "north-east", "east", "south-east", "south", "south-west", "west", "north-west"};
+
+    public DamageResolutionPipeline(RandomSource random,
+                                    ImmunityRule immunityRule,
                                     ResistanceVulnerabilityRule resistanceVulnerabilityRule,
                                     FlatTakenModifierRule flatTakenModifierRule,
                                     ArmorRule armorRule,
@@ -51,6 +56,7 @@ public class DamageResolutionPipeline {
                 deathCheckRule,
                 concentrationCheckRule);
         this.triggeredEffectsRule = triggeredEffectsRule;
+        this.random = random;
     }
 
     public ResolutionResult resolve(DamageEvent event, Combatant character) {
@@ -61,6 +67,13 @@ public class DamageResolutionPipeline {
         }
         if (!event.isHalted()) {
             triggeredEffectsRule.apply(event, character, result);
+        }
+        // Erratic Presence (talent): any HP loss throws the character 1d4 × 10 ft in a random
+        // direction. Positions live on the map, so the roll is printed for the table to move.
+        if (event.isHpReduced() && StatDerivationEngine.hasTalent(character, "erratic-presence")) {
+            int feet = (1 + random.nextInt(4)) * 10;
+            result.addStep("erratic-presence", "Erratic Presence — teleported " + feet + " ft "
+                    + DIRECTIONS[random.nextInt(DIRECTIONS.length)] + " (move the token; not through walls)", 0, feet);
         }
         return result;
     }

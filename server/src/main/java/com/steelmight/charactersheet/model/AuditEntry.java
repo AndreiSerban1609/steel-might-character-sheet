@@ -32,12 +32,18 @@ public class AuditEntry {
     @jakarta.persistence.Column(length = 300) // must fit AuditService.MAX_SUMMARY
     private String summary;
 
+    /** The action's resolution steps, one per line — the "how" behind the summary
+     *  (attack and damage formulas, what reduced a hit). Null for actions without steps. */
+    @jakarta.persistence.Column(length = 2000) // must fit AuditService.MAX_DETAIL
+    private String detail;
+
     private Instant createdAt;
 
     protected AuditEntry() {}
 
     public AuditEntry(String roomName, String playerId, String characterName,
-                      String action, String summary) {
+                      String action, String summary, String detail) {
+        this.detail = detail;
         this.roomName = roomName;
         this.playerId = playerId;
         this.characterName = characterName;
@@ -52,5 +58,6 @@ public class AuditEntry {
     public String getCharacterName() { return characterName; }
     public String getAction() { return action; }
     public String getSummary() { return summary; }
+    public String getDetail() { return detail; }
     public Instant getCreatedAt() { return createdAt; }
 }

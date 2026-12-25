@@ -413,6 +413,13 @@ public class GameDataProvider {
         }
     }
 
+    /** A talent's own tracked counter (change-fate, luck-crafter: once per rest); null for most. */
+    public PoolDefinition getTalentPool(String talentId) {
+        var talent = getTalent(talentId);
+        return talent != null && talent.has("pool")
+                ? objectMapper.convertValue(talent.get("pool"), PoolDefinition.class) : null;
+    }
+
     /** Parsed mechanics for a talent id; empty for free-text talents. */
     public List<EffectMechanic> getTalentMechanics(String talentId) {
         var mechanics = talentMechanicsById.get(talentId);

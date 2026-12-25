@@ -458,7 +458,8 @@ public class MonsterService {
 
     private ActionResponse<MonsterView> finish(MonsterInstance m, String action, CombatActionService.Outcome out) {
         persist(m);
-        audit.log(m.getRoomName(), m.getCombatantId(), m.getDisplayName(), action, out.auditSummary());
+        audit.log(m.getRoomName(), m.getCombatantId(), m.getDisplayName(), action, out.auditSummary(),
+                out.auditDetail());
         return new ActionResponse<>(out.resolution(), toView(m));
     }
 

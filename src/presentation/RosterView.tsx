@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useCharacterStore } from '../application/characterStore';
 import { fetchAudit } from '../platform/http';
+import { AuditList } from './AuditList';
 import type { AuditView } from '../platform/types';
 import { liveVitalsFromSlice } from '../domain/partyMirror';
 import { titleCase } from '../domain/stats';
@@ -112,6 +113,7 @@ export function RosterView() {
  */
 function ActivityLog({ room }: { room: string }) {
   const [open, setOpen] = useState(false);
+  const [details, setDetails] = useState(true);
   const [entries, setEntries] = useState<AuditView[] | null>(null);
   const [failed, setFailed] = useState(false);
 
@@ -142,23 +144,16 @@ function ActivityLog({ room }: { room: string }) {
             Refresh
           </button>
         )}
+        {open && (
+          <label className="audit-toggle">
+            <input type="checkbox" checked={details} onChange={(e) => setDetails(e.target.checked)} />
+            Formulas &amp; steps
+          </label>
+        )}
       </div>
       {open && failed && <p className="inline-error">Could not load the activity log.</p>}
       {open && entries && entries.length === 0 && <p className="deck-empty">Nothing yet.</p>}
-      {open && entries && entries.length > 0 && (
-        <div className="audit-list">
-          {entries.map((e, i) => (
-            <div className="audit-row" key={i}>
-              <span className="audit-time">
-                {new Date(e.time).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
-              </span>
-              <span className="audit-name">{e.characterName}</span>
-              <span className="audit-summary">{e.summary}</span>
-              <span className="audit-action">{e.action}</span>
-            </div>
-          ))}
-        </div>
-      )}
+      {open && entries && entries.length > 0 && <AuditList entries={entries} details={details} showName />}
     </div>
   );
 }

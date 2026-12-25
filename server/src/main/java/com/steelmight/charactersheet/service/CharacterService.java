@@ -454,7 +454,7 @@ public class CharacterService {
         var c = getCharacter(playerId);
 
         var inputs = req.items() != null ? req.items() : List.<UpdateInventoryRequest.ItemInput>of();
-        double totalSpace = 0;
+        var quantities = new java.util.LinkedHashMap<String, Integer>();
         for (var in : inputs) {
             if (in.itemId() == null || in.itemId().isBlank()) {
                 throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "item is missing an id");
@@ -480,12 +480,13 @@ public class CharacterService {
                 }
                 ShopService.validateScrollSpell(gameData, item, in.spellId());
             }
-            totalSpace += statEngine.itemSpace(c, in.itemId()) * qty;
+            quantities.merge(in.itemId(), qty, Integer::sum);
         }
 
         // Q33: hard-prevent carrying more than capacity.
+        double totalSpace = statEngine.spaceOf(c, quantities);
         int capacity = statEngine.computeCarryCapacity(c);
-        if (Math.round(totalSpace * 100.0) / 100.0 > capacity) {
+        if (totalSpace > capacity) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
                     String.format("over carrying capacity: %.1f / %d slots", totalSpace, capacity));
         }
@@ -561,7 +562,7 @@ public class CharacterService {
 
     private ActionResponse<CombatSnapshot> finish(GameCharacter c, String action, CombatActionService.Outcome out) {
         repo.save(c);
-        audit.log(c, action, out.auditSummary());
+        audit.log(c, action, out.auditSummary(), out.resolution());
         return new ActionResponse<>(out.resolution(), buildCombatSnapshot(c));
     }
 
@@ -699,7 +700,7 @@ public class CharacterService {
         if (pool == null) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Unknown resource: " + poolId);
         }
-        var def = gameData.getPoolsForClass(c.getClassId()).stream()
+        var def = poolDefs(c).stream()
                 .filter(d -> d.id().equals(poolId)).findFirst().orElse(null);
         boolean mayGoNegative = def != null && def.min() != null;
         int before = pool.getCurrent();
@@ -719,14 +720,24 @@ public class CharacterService {
      * wait for their rulings (S1/S7).
      */
     private void ensurePools(GameCharacter c) {
-        if (c.getClassId() == null) return;
-        for (var def : gameData.getPoolsForClass(c.getClassId())) {
+        for (var def : poolDefs(c)) {
             if (def.initial() == null || def.maxFormula() != null) continue;
             if (def.unlockLevel() != null && c.getLevel() < def.unlockLevel()) continue;
             if (c.findPool(def.id()) == null) {
                 c.getPools().add(new CharacterPool(def.id(), def.initial(), def.max()));
             }
         }
+    }
+
+    /** Sub-resource pools this character has: the class's, plus the counters talents bring
+     *  (change-fate, luck-crafter: one use per rest). */
+    private List<com.steelmight.charactersheet.gamedata.PoolDefinition> poolDefs(GameCharacter c) {
+        var defs = new ArrayList<>(gameData.getPoolsForClass(c.getClassId()));
+        for (var talentId : c.getTalents()) {
+            var pool = gameData.getTalentPool(talentId);
+            if (pool != null) defs.add(pool);
+        }
+        return defs;
     }
 
     private static void requireSufficient(String resource, int have, int need) {
@@ -1134,7 +1145,7 @@ public class CharacterService {
                     throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
                             ability.name() + " needs the " + line.resource() + " pool, which this character does not have");
                 }
-                var def = gameData.getPoolsForClass(c.getClassId()).stream()
+                var def = poolDefs(c).stream()
                         .filter(d -> d.id().equals(line.resource())).findFirst().orElse(null);
                 if (def == null || def.min() == null) { // min-bearing pools (fury) may go negative
                     requireSufficient(line.resource(), pool.getCurrent(), line.total());
@@ -1205,7 +1216,8 @@ public class CharacterService {
         }
 
         repo.save(c);
-        audit.log(c, "use-ability", "Used " + ability.name());
+        audit.log(c, "use-ability", "Used " + ability.name()
+                + (abilityTarget != null ? " on " + abilityTarget.getName() : ""), result);
         return new ActionResponse<>(result, buildCombatSnapshot(c));
     }
 
@@ -1309,7 +1321,8 @@ public class CharacterService {
                 CombatActionService.mergeSteps(result, target.getName(), landed.resolution());
                 if (target != c) {
                     audit.log(target.getRoomName(), target.getCombatantId(), target.getName(), "apply-effect",
-                            landed.auditSummary() + " — from " + c.getName() + " (" + ability.name() + ")");
+                            landed.auditSummary() + " — from " + c.getName() + " (" + ability.name() + ")",
+                            landed.auditDetail());
                     combatants.save(target);
                 }
                 result.putPayload("effectsAppliedTo", target.getCombatantId());
@@ -1596,6 +1609,7 @@ public class CharacterService {
         Combatant combatTarget = effectsTarget != null && effectsTarget != c ? effectsTarget : null;
         boolean landed = true;   // false after a miss against a combat target
         boolean saved = false;   // true after a successful save against a combat target
+        var outcome = new ArrayList<String>(); // the log headline: "HIT, 17 force"
 
         // Attack-type spells roll their d20 as part of the cast (Guide 1.3/4.1:
         // 1d20 + proficiency + spell stat). Nat 20 = crit, nat 1 = fumble ("cannot
@@ -1607,12 +1621,25 @@ public class CharacterService {
             int roll = 1 + randomSource.nextInt(20);
             int critPercent = statEngine.resolveModifiedStat(c, ModifiableStat.CRIT_RANGE, 5);
             int critFrom = Math.max(2, 21 - Math.max(1, critPercent / 5));
-            criticalHit = roll >= critFrom;
             boolean fumble = roll == 1;
+            // Predator (talent): single-target spells against a stunned or prone target always crit.
+            boolean predator = combatTarget != null && !fumble
+                    && (spell.tags() == null || !spell.tags().contains("aoe"))
+                    && StatDerivationEngine.hasTalent(c, "predator") && isStunnedOrProne(combatTarget);
+            criticalHit = roll >= critFrom || predator;
+
+            int proficiency = statEngine.computeProficiencyBonus(c);
+            var attackAttr = statEngine.getSpellcastingAttribute(c);
+            int attackMod = attackAttr != null ? c.getStats().modifier(attackAttr) : 0;
+            int otherBonus = attackBonus - proficiency - attackMod; // effects + staff accuracy
+            String bonusText = signed(proficiency) + " (proficiency)"
+                    + signed(attackMod) + " (" + (attackAttr != null ? attackAttr.name() : "spell stat") + ")"
+                    + (otherBonus != 0 ? signed(otherBonus) + " (bonuses)" : "");
 
             var attackRoll = new java.util.LinkedHashMap<String, Object>();
             attackRoll.put("roll", roll);
             attackRoll.put("bonus", attackBonus);
+            attackRoll.put("formula", "d20" + bonusText);
             attackRoll.put("total", roll + attackBonus);
             if (criticalHit) attackRoll.put("critical", true);
             if (fumble) attackRoll.put("criticalFailure", true);
@@ -1626,11 +1653,14 @@ public class CharacterService {
             }
             result.putPayload("attackRoll", attackRoll);
             result.addStep("attack-roll",
-                    "Spell attack: d20 " + roll + " + " + attackBonus + " = " + (roll + attackBonus)
+                    spell.name() + " attack: d20 " + roll + bonusText + " = " + (roll + attackBonus)
                             + (criticalHit ? " — CRITICAL" : "")
+                            + (predator && roll < critFrom ? " (Predator: the target is stunned or prone)" : "")
                             + (fumble ? " — natural 1, automatic miss" : "")
                             + versus,
                     roll, roll + attackBonus);
+            outcome.add(combatTarget == null ? (roll + attackBonus) + " to hit"
+                    : criticalHit ? "CRIT" : landed ? "HIT" : "MISS");
         }
 
         // Save-type spells roll the target's save against the DC (E6: monsters save like
@@ -1641,6 +1671,7 @@ public class CharacterService {
             saved = combatActions.rollSave(combatTarget, stat, saveDC, result);
             result.putPayload("save", Map.of("stat", stat.name(), "dc", saveDC, "success", saved,
                     "halfDamage", spell.halfDamageOnSave()));
+            outcome.add(stat.name() + (saved ? " save made" : " save failed"));
         }
 
         // Self/party effects (M4-C): the target's own protections resolve in apply().
@@ -1691,13 +1722,18 @@ public class CharacterService {
             var increase = spell.scaling() != null ? spell.scaling().damageIncrease() : null;
             int damageMod = spellMod + (casterWeapon != null ? casterWeapon.spellModifier() : 0);
             int weaponFlat = casterWeapon != null ? casterWeapon.spellDamage() : 0;
-            var damage = rollFormula(spell.damage(), increase, upcastSteps, damageMod, weaponFlat,
-                    criticalHit, result, "damage");
+            var damage = rollFormula(spell.damage(), increase, upcastSteps,
+                    new RollMods(damageMod, spellAttr != null ? spellAttr.name() : "mod", weaponFlat,
+                            criticalHit, overpowers(c, combatTarget, "", result)), result, "damage");
             result.putPayload("damage", damage);
-            if (combatTarget != null) {
+            String damageText = damage.get("total") + (spell.damageType() != null ? " " + spell.damageType() : "") + " damage";
+            if (combatTarget == null) {
+                outcome.add(damageText);
+            } else {
                 if (!landed) {
                     result.addStep("target", combatTarget.getName() + " is unharmed — the spell missed", 0, 0);
                 } else if (saved && !spell.halfDamageOnSave()) {
+                    outcome.add("no damage");
                     // Ruled 2026-08-27: a successful save means no damage unless the spell
                     // says half — nothing enters the target's pipeline (no triggers, no audit).
                     int amount = (Integer) damage.get("total");
@@ -1711,6 +1747,7 @@ public class CharacterService {
                                 amount, halved);
                         amount = halved;
                     }
+                    outcome.add(saved ? amount + " damage (halved)" : damageText);
                     landDamage(c, combatTarget, amount,
                             CombatActionService.damageTypeOf(spell.damageType()), List.of("spell"), result);
                 }
@@ -1718,62 +1755,120 @@ public class CharacterService {
         }
         if (spell.healing() != null) {
             var increase = spell.scaling() != null ? spell.scaling().healingIncrease() : null;
-            var healing = rollFormula(spell.healing(), increase, upcastSteps, spellMod, 0,
-                    false, result, "healing");
+            var healing = rollFormula(spell.healing(), increase, upcastSteps,
+                    new RollMods(spellMod, spellAttr != null ? spellAttr.name() : "mod", 0, false, false),
+                    result, "healing");
             result.putPayload("healing", healing);
+            outcome.add("heals " + healing.get("total"));
             // Healing lands on a named target (or the caster when the effects target is self);
             // untargeted healing rolls stay numbers for the DM.
             Combatant healTarget = combatTarget != null ? combatTarget : (effectsTarget == c ? c : null);
             if (healTarget != null) landHealing(c, healTarget, (Integer) healing.get("total"), result);
         }
 
+        // Arcane Reprise (talent): a spell that missed its target entirely — the attack missed,
+        // or the save negated damage and effects alike — refunds half the mana it cost.
+        if (combatTarget != null && manaCost > 0 && (!landed || (saved && !spell.halfDamageOnSave()))
+                && StatDerivationEngine.hasTalent(c, "arcane-reprise")) {
+            result.addStep("talent", "Arcane Reprise — " + spell.name() + " missed entirely: half its mana returns", 0, 0);
+            gainInto(result, "mana", manaCost / 2, c.getMana().getCurrent(), statEngine.computeMaxMana(c),
+                    v -> c.getMana().setCurrent(v));
+        }
+
         repo.save(c);
         audit.log(c, "cast", "Cast " + spell.name()
-                + (combatTarget != null ? " at " + combatTarget.getName() : ""));
+                + (upcastSteps > 0 ? " (level " + castAtLevel + ")" : "")
+                + (combatTarget != null ? " → " + combatTarget.getName() : "")
+                + (outcome.isEmpty() ? "" : ": " + String.join(", ", outcome)), result);
         return new ActionResponse<>(result, buildCombatSnapshot(c));
     }
+
+    /** Overpower (talent): damage dice roll their maximum against a named target with less
+     *  current HP than the attacker. Adds the explaining step when it applies. */
+    private boolean overpowers(GameCharacter c, Combatant target, String label, ResolutionResult result) {
+        if (target == null || !StatDerivationEngine.hasTalent(c, "overpower")
+                || c.getHp().getCurrent() <= target.getHp().getCurrent()) return false;
+        result.addStep("talent", label + "Overpower — your HP (" + c.getHp().getCurrent() + ") is above "
+                + target.getName() + "'s (" + target.getHp().getCurrent() + "): damage dice roll their maximum", 0, 0);
+        return true;
+    }
+
+    /** Predator's trigger: the target is prone, or stunned with the stun active (threshold reached). */
+    private boolean isStunnedOrProne(Combatant target) {
+        int threshold = statEngine.computeStackThreshold(target);
+        return target.getActiveEffects().stream().anyMatch(e ->
+                ("stunned".equals(e.getEffectId()) || "prone".equals(e.getEffectId()))
+                        && EffectActivity.isActive(gameData.getEffect(e.getEffectId()), e, threshold));
+    }
+
+    /** " + 3" / " − 2" — one term of a printed formula. */
+    private static String signed(int value) {
+        return (value < 0 ? " − " : " + ") + Math.abs(value);
+    }
+
+    /** What shapes one damage/healing roll beyond its dice formula: the stat modifier (and the
+     *  stat's name for the printed formula), a caster weapon's flat spell damage, a critical
+     *  hit (doubles the total) and Overpower (dice land on their maximum). */
+    private record RollMods(int mod, String modLabel, int weaponFlat, boolean critical, boolean maxDice) {}
 
     /** Base dice + flat + modMultiplier × spell-stat mod; each upcast step adds the
      *  scaling block's dice + flat + mod on top (M4-B). weaponFlat is the equipped
      *  caster weapon's spellDamage, kept as its own breakdown entry (M4-D).
      *  A critical hit doubles the damage (Game Owner 2026-07-07). */
-    private Map<String, Object> rollFormula(DiceFormula base, DiceFormula increase,
-                                            int upcastSteps, int spellMod, int weaponFlat,
-                                            boolean critical, ResolutionResult result, String kind) {
+    private Map<String, Object> rollFormula(DiceFormula base, DiceFormula increase, int upcastSteps,
+                                            RollMods mods, ResolutionResult result, String kind) {
         var rolls = new java.util.ArrayList<Integer>();
-        rollDice(base.dice(), rolls);
+        var diceBySides = new java.util.LinkedHashMap<Integer, Integer>(); // for the printed formula
+        rollDice(base.dice(), rolls, diceBySides, mods.maxDice());
         int flat = base.flat();
         double multiplier = base.modMultiplier();
         if (upcastSteps > 0 && increase != null) {
             for (int i = 0; i < upcastSteps; i++) {
-                rollDice(increase.dice(), rolls);
+                rollDice(increase.dice(), rolls, diceBySides, mods.maxDice());
             }
             flat += upcastSteps * increase.flat();
             multiplier += upcastSteps * increase.modMultiplier();
         }
-        int modifierPart = (int) Math.floor(multiplier * spellMod);
+        int modifierPart = (int) Math.floor(multiplier * mods.mod());
         int diceTotal = rolls.stream().mapToInt(Integer::intValue).sum();
-        int total = (diceTotal + flat + modifierPart + weaponFlat) * (critical ? 2 : 1);
+        int total = (diceTotal + flat + modifierPart + mods.weaponFlat()) * (mods.critical() ? 2 : 1);
+
+        // The formula as written ("2d6 + 2 + 3 (STR)") and as rolled ("2d6 [3, 5] + 2 + 3 (STR) = 13").
+        String dice = diceBySides.entrySet().stream().map(e -> e.getValue() + "d" + e.getKey())
+                .collect(java.util.stream.Collectors.joining(" + "));
+        String times = multiplier == Math.rint(multiplier) ? String.valueOf((int) multiplier) : String.valueOf(multiplier);
+        String tail = (flat != 0 ? signed(flat) : "")
+                + (modifierPart != 0 ? signed(modifierPart) + " (" + (multiplier == 1 ? "" : times + "×") + mods.modLabel() + ")" : "")
+                + (mods.weaponFlat() != 0 ? signed(mods.weaponFlat()) + " (weapon)" : "");
+        String formula = leading(dice + tail);
+        String rolled = leading((dice.isEmpty() ? "" : dice + " " + rolls + (mods.maxDice() ? " maxed" : "")) + tail);
+        String text = (mods.critical() ? "(" + rolled + ") ×2 critical" : rolled) + " = " + total;
 
         var breakdown = new java.util.LinkedHashMap<String, Object>();
         breakdown.put("rolls", rolls);
         breakdown.put("flat", flat);
         breakdown.put("modifier", modifierPart);
-        if (weaponFlat != 0) breakdown.put("weaponDamage", weaponFlat);
-        if (critical) breakdown.put("critMultiplier", 2);
+        if (mods.weaponFlat() != 0) breakdown.put("weaponDamage", mods.weaponFlat());
+        if (mods.critical()) breakdown.put("critMultiplier", 2);
+        breakdown.put("formula", formula.isEmpty() ? "0" : formula);
         breakdown.put("total", total);
         result.addStep("roll-" + kind,
-                "Rolled " + kind + ": " + diceTotal + " (dice) + " + flat + " (flat) + "
-                        + modifierPart + " (modifier)"
-                        + (weaponFlat != 0 ? " + " + weaponFlat + " (weapon)" : "")
-                        + (critical ? ", DOUBLED (critical)" : ""), 0, total);
+                Character.toUpperCase(kind.charAt(0)) + kind.substring(1) + ": " + (rolled.isEmpty() ? "0 = 0" : text),
+                0, total);
         return breakdown;
     }
 
-    private void rollDice(Dice dice, List<Integer> into) {
-        if (dice == null) return;
+    /** A formula that starts with its flat part has no leading operator ("+ 10" → "10"). */
+    private static String leading(String formula) {
+        return formula.startsWith(" + ") ? formula.substring(3)
+                : formula.startsWith(" − ") ? "−" + formula.substring(3) : formula;
+    }
+
+    private void rollDice(Dice dice, List<Integer> into, Map<Integer, Integer> bySides, boolean max) {
+        if (dice == null || dice.count() <= 0) return;
+        bySides.merge(dice.sides(), dice.count(), Integer::sum);
         for (int i = 0; i < dice.count(); i++) {
-            into.add(1 + randomSource.nextInt(dice.sides()));
+            into.add(max ? dice.sides() : 1 + randomSource.nextInt(dice.sides()));
         }
     }
 
@@ -1940,7 +2035,9 @@ public class CharacterService {
         result.addStep("spend-ap", "Spent " + apCost + " AP attacking with " + attackName,
                 apBefore, apBefore - apCost);
 
-        result.getPayload().putAll(swing(c, mainHand, target, advantage, disadvantage, true, "", result));
+        var mainSwing = swing(c, mainHand, target, advantage, disadvantage, true, "", result);
+        result.getPayload().putAll(mainSwing);
+        String headline = swingHeadline(mainSwing);
         if (offHand != null) {
             // The off-hand strike rolls its own attack and adds no stat modifier to damage,
             // unless the Agile combat style is known (full modifier).
@@ -1948,8 +2045,9 @@ public class CharacterService {
             if (target != null && target.getLifeStatus() != LifeStatus.ALIVE) {
                 result.addStep("off-hand", "Off-hand strike skipped — " + target.getName() + " is already down", 0, 0);
             } else {
-                result.putPayload("offHand",
-                        swing(c, offHand, target, advantage, disadvantage, agile, "Off-hand: ", result));
+                var offSwing = swing(c, offHand, target, advantage, disadvantage, agile, "Off-hand: ", result);
+                result.putPayload("offHand", offSwing);
+                headline += "; off-hand " + swingHeadline(offSwing);
             }
         }
 
@@ -1965,8 +2063,25 @@ public class CharacterService {
         }
 
         repo.save(c);
-        audit.log(c, "weapon-attack", "Attacked with " + attackName);
+        audit.log(c, "weapon-attack", attackName + (target != null ? " → " + target.getName() : "")
+                + ": " + headline, result);
         return new ActionResponse<>(result, buildCombatSnapshot(c));
+    }
+
+    /** One swing as a log headline: "HIT for 13 slashing", "MISS (9 vs AC 15)", "19 to hit, 13 slashing". */
+    @SuppressWarnings("unchecked")
+    private static String swingHeadline(Map<String, Object> swing) {
+        var roll = (Map<String, Object>) swing.get("attackRoll");
+        if (roll.containsKey("autoMiss")) return "automatic miss";
+        var damage = (Map<String, Object>) swing.get("damage");
+        String dealt = damage.get("total") + (swing.get("damageType") != null ? " " + swing.get("damageType") : "");
+        boolean critical = roll.containsKey("critical");
+        if (!roll.containsKey("hit")) { // no named target — the table compares to AC
+            return roll.get("total") + " to hit"
+                    + (critical ? " (CRIT)" : roll.containsKey("criticalFailure") ? " (natural 1)" : "") + ", " + dealt;
+        }
+        return Boolean.TRUE.equals(roll.get("hit")) ? (critical ? "CRIT" : "HIT") + " for " + dealt
+                : "MISS (" + roll.get("total") + " vs AC " + roll.get("targetAC") + ")";
     }
 
     /** A downed or dead character cannot attack, cast, or use abilities. */
@@ -2004,10 +2119,14 @@ public class CharacterService {
         boolean proficient = statEngine.isProficientWith(c, item);
         // finesse weapons list several stats — the best modifier applies
         int statMod = 0;
+        String statLabel = "stat";
         boolean first = true;
         for (var s : node.path("stat")) {
             int mod = c.getStats().modifier(parseAbility(s.asText()));
-            if (first || mod > statMod) statMod = mod;
+            if (first || mod > statMod) {
+                statMod = mod;
+                statLabel = s.asText().toUpperCase();
+            }
             first = false;
         }
 
@@ -2024,7 +2143,10 @@ public class CharacterService {
         }
 
         var attackRoll = new java.util.LinkedHashMap<String, Object>();
-        int attackBonus = proficient ? statEngine.computeProficiencyBonus(c) + statMod : 0;
+        int proficiency = proficient ? statEngine.computeProficiencyBonus(c) : 0;
+        int attackBonus = proficient ? proficiency + statMod : 0;
+        String bonusText = proficient
+                ? signed(proficiency) + " (proficiency)" + signed(statMod) + " (" + statLabel + ")" : "";
 
         if (disadvantage >= 2) {
             // Guide 4.3: an attack that already has disadvantage while wearing
@@ -2043,14 +2165,18 @@ public class CharacterService {
             }
             int critPercent = statEngine.resolveModifiedStat(c, ModifiableStat.CRIT_RANGE, 5);
             int critFrom = Math.max(2, 21 - Math.max(1, critPercent / 5));
-            boolean critical = natural >= critFrom;
             boolean fumble = natural == 1;
+            // Predator (talent): attacks against a stunned or prone target always crit.
+            boolean predator = target != null && !fumble
+                    && StatDerivationEngine.hasTalent(c, "predator") && isStunnedOrProne(target);
+            boolean critical = natural >= critFrom || predator;
 
             attackRoll.put("roll", natural);
             if (rolls.size() > 1) attackRoll.put("rolls", rolls);
             if (advantage > 0) attackRoll.put("advantage", true);
             if (disadvantage > 0) attackRoll.put("disadvantage", true);
             attackRoll.put("bonus", attackBonus);
+            attackRoll.put("formula", "d20" + bonusText);
             attackRoll.put("total", natural + attackBonus);
             if (critical) attackRoll.put("critical", true);
             if (fumble) attackRoll.put("criticalFailure", true);
@@ -2070,8 +2196,9 @@ public class CharacterService {
             result.addStep("attack-roll",
                     label + item.name() + ": d20 " + natural
                             + (rolls.size() > 1 ? " (rolled " + rolls + (advantage > 0 ? ", advantage" : ", disadvantage") + ")" : "")
-                            + " + " + attackBonus + " = " + (natural + attackBonus)
+                            + bonusText + " = " + (natural + attackBonus)
                             + (critical ? " — CRITICAL" : "")
+                            + (predator && natural < critFrom ? " (Predator: the target is stunned or prone)" : "")
                             + (fumble ? " — natural 1, automatic miss" : "")
                             + versus,
                     natural, natural + attackBonus);
@@ -2088,7 +2215,8 @@ public class CharacterService {
             var damage = rollFormula(formula,
                     new DiceFormula(formula.modMultiplier(), 0, formula.dice()),
                     statEngine.damageIncreasesTaken(c),
-                    proficient && damageMod ? statMod : 0, 0, critical, result, "damage");
+                    new RollMods(proficient && damageMod ? statMod : 0, statLabel, 0, critical,
+                            overpowers(c, target, label, result)), result, "damage");
             payload.put("damage", damage);
 
             // A hit lands through the target's own pipeline (resistance → armor → shields →
@@ -2357,7 +2485,7 @@ public class CharacterService {
         // 8. Sub-resource pools (Story 1.2, ruling 2026-07-13): on-rest pools regain
         //    ceil(tier% × max), additive and capped. Manual pools (fury) are untouched.
         ensurePools(c);
-        for (var poolDef : gameData.getPoolsForClass(c.getClassId())) {
+        for (var poolDef : poolDefs(c)) {
             if (!"on-rest".equals(poolDef.restore()) || poolDef.max() == null) continue;
             var pool = c.findPool(poolDef.id());
             if (pool == null) continue;
@@ -2410,7 +2538,7 @@ public class CharacterService {
         }
 
         repo.save(c);
-        audit.log(c, "rest", "Rested (" + tier + "%)");
+        audit.log(c, "rest", "Rested (" + tier + "%)", result);
         return new ActionResponse<>(result, buildCombatSnapshot(c));
     }
 
@@ -2475,12 +2603,26 @@ public class CharacterService {
             return;
         }
         if (amount > 0) {
+            boolean wasAlive = target.getLifeStatus() != LifeStatus.DEAD;
             var landed = combatActions.damage(target, new DamageRequest(amount, type, tags, false,
                     attacker.getCombatantId(), false, null, null));
             CombatActionService.mergeSteps(result, target.getName(), landed.resolution());
             audit.log(target.getRoomName(), target.getCombatantId(), target.getName(), "damage",
-                    landed.auditSummary() + " — from " + attacker.getName());
+                    landed.auditSummary() + " — from " + attacker.getName(), landed.auditDetail());
             combatants.save(target);
+            // Executioner (talent): a kill refunds AP equal to the AP recovery, once per turn
+            // (the per-turn budget rides on the ability-use counters, which reset at turn start).
+            if (wasAlive && target.getLifeStatus() == LifeStatus.DEAD
+                    && StatDerivationEngine.hasTalent(attacker, "executioner")) {
+                var use = attacker.abilityUse("talent:executioner");
+                if (use.getUsedThisTurn() == 0) {
+                    use.setUsedThisTurn(1);
+                    result.addStep("talent", "Executioner — " + target.getName()
+                            + " is slain: regain AP equal to your AP recovery", 0, 0);
+                    gainInto(result, "ap", statEngine.computeAPRecovery(attacker), attacker.getAp().getCurrent(),
+                            statEngine.computeMaxAP(attacker), v -> attacker.getAp().setCurrent(v));
+                }
+            }
         }
         outcome.put("hpAfter", target.getHp().getCurrent());
         outcome.put("hpMax", statEngine.computeMaxHP(target));
@@ -2494,7 +2636,7 @@ public class CharacterService {
         var landed = combatActions.heal(target, new HealRequest(amount));
         CombatActionService.mergeSteps(result, target.getName(), landed.resolution());
         audit.log(target.getRoomName(), target.getCombatantId(), target.getName(), "heal",
-                landed.auditSummary() + " — from " + healer.getName());
+                landed.auditSummary() + " — from " + healer.getName(), landed.auditDetail());
         combatants.save(target);
         var outcome = new java.util.LinkedHashMap<String, Object>();
         outcome.put("combatantId", target.getCombatantId());
@@ -2797,7 +2939,7 @@ public class CharacterService {
         ensurePools(c); // materialize sub-resource pools on first sight (Story 1.2)
         var poolViews = c.getPools().stream()
                 .map(pool -> {
-                    var def = gameData.getPoolsForClass(c.getClassId()).stream()
+                    var def = poolDefs(c).stream()
                             .filter(d -> d.id().equals(pool.getPoolId())).findFirst().orElse(null);
                     return new CombatSnapshot.PoolView(pool.getPoolId(),
                             def != null && def.name() != null ? def.name() : pool.getPoolId(),
@@ -2842,7 +2984,7 @@ public class CharacterService {
                 c.isPendingDeathFight(),
                 c.getDownsThisCombat(),
                 List.copyOf(c.getSavingThrowProficiencies()),
-                List.copyOf(c.getProficiencies()),
+                List.copyOf(statEngine.effectiveProficiencies(c)),
                 effectViews,
                 statEngine.findEquippedWeaponId(c),
                 equippedWeaponsMainFirst(c).stream().map(InventoryEntry::getItemId).toList(),

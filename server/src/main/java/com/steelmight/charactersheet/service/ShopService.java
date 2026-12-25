@@ -107,9 +107,9 @@ public class ShopService {
         }
 
         // Q33: purchases respect carrying capacity like every other inventory write.
-        double projected = statEngine.computeCarriedSpace(c) + gameData.getItemSpace(item.id()) * quantity;
+        double projected = statEngine.computeCarriedSpace(c, java.util.Map.of(item.id(), quantity));
         int capacity = statEngine.computeCarryCapacity(c);
-        if (Math.round(projected * 100.0) / 100.0 > capacity) {
+        if (projected > capacity) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
                     String.format("over carrying capacity: %.1f / %d slots", projected, capacity));
         }

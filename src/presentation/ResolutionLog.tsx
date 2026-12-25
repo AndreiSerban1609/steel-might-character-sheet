@@ -58,6 +58,7 @@ export function ResolutionLog({
               <span className="cast-roll-label">
                 {payload.weapon ? payload.weapon.name : 'Attack'}
                 {payload.attackRoll.targetAC != null ? ` vs AC ${payload.attackRoll.targetAC}` : ' vs AC'}
+                {payload.attackRoll.formula && <span className="cast-formula">{payload.attackRoll.formula}</span>}
               </span>
               {payload.attackRoll.autoMiss ? (
                 <span className="cast-warn">stacked disadvantage — automatic miss</span>
@@ -111,7 +112,12 @@ export function ResolutionLog({
           {payload.healing && <RollCard label="Healing" roll={payload.healing} />}
           {payload.offHand && (
             <div className="cast-roll">
-              <span className="cast-roll-label">Off-hand: {payload.offHand.weapon.name}</span>
+              <span className="cast-roll-label">
+                Off-hand: {payload.offHand.weapon.name}
+                {payload.offHand.attackRoll?.formula && (
+                  <span className="cast-formula">{payload.offHand.attackRoll.formula}</span>
+                )}
+              </span>
               {payload.offHand.attackRoll?.autoMiss ? (
                 <span className="cast-warn">automatic miss</span>
               ) : (
@@ -250,7 +256,10 @@ function triggeredLabel(entry: string): string {
 function RollCard({ label, roll }: { label: string; roll: RollBreakdown }) {
   return (
     <div className="cast-roll">
-      <span className="cast-roll-label">{label}</span>
+      <span className="cast-roll-label">
+        {label}
+        {roll.formula && <span className="cast-formula">{roll.formula}</span>}
+      </span>
       <span className="cast-roll-dice">
         {roll.rolls.map((r, i) => (
           <span className="cast-die" key={i}>

@@ -116,7 +116,7 @@ public class SkillCheckService {
                 : "advantage".equals(mode)
                         ? Math.max(rolls.get(0), rolls.get(1))
                         : Math.min(rolls.get(0), rolls.get(1));
-        boolean proficient = c.getProficiencies().contains(skillId);
+        boolean proficient = engine.effectiveProficiencies(c).contains(skillId);
         int redraws = proficient ? engine.computeProficiencyBonus(c) : 0;
 
         DrawSession session = new DrawSession(skillId, ability, d10, List.copyOf(rolls), mode,

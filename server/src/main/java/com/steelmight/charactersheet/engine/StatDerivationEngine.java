@@ -109,11 +109,51 @@ public class StatDerivationEngine {
         if (combatant instanceof GameCharacter character) {
             for (var talentId : character.getTalents()) {
                 for (var mechanic : gameData.getTalentMechanics(talentId)) {
-                    if (mechanic.type() == MechanicType.STAT_MODIFIER && mechanic.stat() == stat) {
+                    if (mechanic.type() == MechanicType.STAT_MODIFIER && mechanic.stat() == stat
+                            && talentConditionHolds(character, mechanic.condition())) {
                         result.add(new StatModEntry(mechanic, TALENT_SOURCE));
                     }
                 }
             }
+        }
+        return result;
+    }
+
+    /** Talents are players-only (monsters have none) — the one check every talent rule shares. */
+    public static boolean hasTalent(Combatant combatant, String talentId) {
+        return combatant instanceof GameCharacter character && character.getTalents().contains(talentId);
+    }
+
+    /** When a conditional talent modifier applies (blood-rush, protection). An unknown
+     *  condition is a data typo — fail loudly rather than silently never apply. */
+    private boolean talentConditionHolds(GameCharacter character, String condition) {
+        if (condition == null) return true;
+        return switch (condition) {
+            case "belowHalfHp" -> character.getHp().getCurrent() * 2 < computeMaxHP(character);
+            case "dualWieldingOrShield" -> findEquippedShield(character) != null
+                    || character.getInventory().stream().filter(e -> {
+                        if (!e.isEquipped()) return false;
+                        var item = resolveItem(character, e.getItemId());
+                        return item != null && item.kind() == ItemKind.WEAPON;
+                    }).count() >= 2;
+            default -> throw new IllegalStateException("Unknown talent condition in talents.json: " + condition);
+        };
+    }
+
+    /** DEX modifier for AC and initiative — All Brawn swaps in STR when it is higher. */
+    public static int agilityModifier(Combatant combatant) {
+        int dex = combatant.getStats().modifier(AbilityScore.DEX);
+        return hasTalent(combatant, "all-brawn")
+                ? Math.max(dex, combatant.getStats().modifier(AbilityScore.STR)) : dex;
+    }
+
+    /** Stored skill proficiencies plus the ones talents grant (alert → perception, athlete → athletics). */
+    public List<String> effectiveProficiencies(GameCharacter character) {
+        var result = new ArrayList<>(character.getProficiencies());
+        for (var talentId : character.getTalents()) {
+            var talent = gameData.getTalent(talentId);
+            String granted = talent != null ? talent.path("grantsProficiency").asText(null) : null;
+            if (granted != null && !result.contains(granted)) result.add(granted);
         }
         return result;
     }
@@ -301,7 +341,7 @@ public class StatDerivationEngine {
     }
 
     private int deriveAC(GameCharacter character) {
-        int dexMod = character.getStats().modifier(AbilityScore.DEX);
+        int dexMod = agilityModifier(character);
         int baseAC;
 
         var bodyArmor = findEquippedBodyArmor(character);
@@ -572,9 +612,33 @@ public class StatDerivationEngine {
 
     /** Sum of inventorySpace * quantity across every carried item (rounded to 2 dp). */
     public double computeCarriedSpace(GameCharacter character) {
-        double total = 0;
+        return computeCarriedSpace(character, java.util.Map.of());
+    }
+
+    /** Carried space with extra quantities (a purchase being validated) merged in. */
+    public double computeCarriedSpace(GameCharacter character, java.util.Map<String, Integer> extra) {
+        var quantities = new java.util.LinkedHashMap<>(extra);
         for (var item : character.getInventory()) {
-            total += itemSpace(character, item.getItemId()) * item.getQuantity();
+            quantities.merge(item.getItemId(), item.getQuantity(), Integer::sum);
+        }
+        return spaceOf(character, quantities);
+    }
+
+    /** Space a set of item quantities takes. Battle Hoarder: every 10 identical weapons or
+     *  potions take the space of one. */
+    public double spaceOf(GameCharacter character, java.util.Map<String, Integer> quantities) {
+        boolean hoarder = hasTalent(character, "battle-hoarder");
+        double total = 0;
+        for (var e : quantities.entrySet()) {
+            int quantity = e.getValue();
+            if (hoarder) {
+                var item = resolveItem(character, e.getKey());
+                if (item != null && (item.kind() == ItemKind.WEAPON || item.kind() == ItemKind.POTION
+                        || item.id().contains("potion"))) {
+                    quantity = (quantity + 9) / 10;
+                }
+            }
+            total += itemSpace(character, e.getKey()) * quantity;
         }
         return Math.round(total * 100.0) / 100.0;
     }

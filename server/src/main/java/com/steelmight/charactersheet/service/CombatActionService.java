@@ -45,8 +45,11 @@ import java.util.List;
 @Service
 public class CombatActionService {
 
-    /** What one action did: the step-by-step resolution and the one-line audit summary. */
-    public record Outcome(ResolutionResult resolution, String auditSummary) {}
+    /** What one action did: the step-by-step resolution and the one-line audit summary
+     *  (the steps themselves become the log entry's detail). */
+    public record Outcome(ResolutionResult resolution, String auditSummary) {
+        public String auditDetail() { return AuditService.detailOf(resolution); }
+    }
 
     private final DamageResolutionPipeline damagePipeline;
     private final HealingResolutionPipeline healingPipeline;
