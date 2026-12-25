@@ -69,7 +69,8 @@ public record AbilityDefinition(
     /**
      * Stack count formulas: base flat | perLevel (level × N) | levelDivisor
      * (level / N, round up/down) | levelOffset ((level + offset) / divisor) |
-     * levelMultiplier (level × M / divisor).
+     * levelMultiplier (level × M / divisor). Multiplier and offset combine:
+     * (level × M + offset) / divisor — Debilitating Force is floor((3 × level − 2) / 2).
      */
     @JsonIgnoreProperties(ignoreUnknown = true)
     public record StacksFormula(Integer base, Integer perLevel, Integer levelDivisor,

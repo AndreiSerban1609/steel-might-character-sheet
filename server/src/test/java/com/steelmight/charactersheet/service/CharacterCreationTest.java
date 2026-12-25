@@ -70,9 +70,9 @@ class CharacterCreationTest {
         var created = service.createCharacter(validSorcerer());
         var snapshot = created.snapshot();
 
-        // CON 13 + 2 = 15 (+2) -> HP = (20 + 6) * 1 = 26; sorcerer manaPerLevel 50
+        // CON 13 + 2 = 15 (+2) -> HP = (20 + 6) * 1 = 26; sorcerer manaPerLevel 90
         assertThat(snapshot.hp().max()).isEqualTo(26);
-        assertThat(snapshot.mana().max()).isEqualTo(50);
+        assertThat(snapshot.mana().max()).isEqualTo(90);
         assertThat(snapshot.stats().get(AbilityScore.INT)).isEqualTo(17);
         assertThat(snapshot.ap().current()).isEqualTo(6);
         assertThat(snapshot.ap().max()).isEqualTo(10);
@@ -145,7 +145,7 @@ class CharacterCreationTest {
         assertThatThrownBy(() -> service.createCharacter(sorcerer(
                 statArray(9, 12, 13, 15, 11, 10, 8),
                 Map.of(AbilityScore.INT, 2, AbilityScore.CON, 2, AbilityScore.WIS, 1),
-                List.of("magic-bolt", "nether-zone"))))
+                List.of("magic-bolt", "arcane-beam"))))
                 .hasMessageContaining("exactly 1");
 
         // non-caster with a spell

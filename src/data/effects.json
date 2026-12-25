@@ -303,7 +303,7 @@
           "event": "sourceLeavesVision"
         }
       ],
-      "description": "Must move away from the source. If unable, does nothing. Ends if the source is no longer visible."
+      "description": "Must move away from the source. If unable, does nothing. Ends if the source is no longer visible. Movement performed as a result of Terrified does not provoke Attacks of Opportunity. This does not count as taking the Disengage action."
     },
     {
       "id": "petrified",
@@ -492,7 +492,7 @@
           "convertToDamage": true
         }
       ],
-      "description": "Healing effects deal damage instead."
+      "description": "Healing effects deal damage instead (applied as true damage)."
     },
     {
       "id": "ethereal",
@@ -898,7 +898,7 @@
           "consumeStacks": true
         }
       ],
-      "description": "Negates incoming negative effects, consuming 1 stack per negation."
+      "description": "Whenever you would receive stacks of a negative effect, you may consume 1 Warded stack to prevent that application entirely, regardless of the number of stacks it would apply. Whenever a negative effect would be applied to you or activated on you, 1 Warded stack is automatically consumed to prevent it. If an ability applies multiple distinct negative effects, each is considered a separate application. Warded does not remove existing negative effects or stacks."
     },
     {
       "id": "death-resist",
@@ -912,6 +912,22 @@
         }
       ],
       "description": "Damage cannot reduce HP below 1 during your turn."
+    },
+    {
+      "id": "immune",
+      "name": "Immune",
+      "hasValue": false,
+      "mechanics": [
+        {
+          "type": "immunity",
+          "to": "allDamage"
+        },
+        {
+          "type": "immunity",
+          "to": "negativeEffects"
+        }
+      ],
+      "description": "Cannot take damage or receive new negative effects or additional stacks of existing negative effects."
     },
     {
       "id": "haste",

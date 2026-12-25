@@ -22,7 +22,7 @@
   {
     "id": "blood-rush",
     "name": "Blood Rush",
-    "description": "You are hasted while below half HP (hasted = +1 AP each round and MS increased by 10)."
+    "description": "You are hasted while below half HP (hasted = +1 AP each round and MS increased by 5)."
   },
   {
     "id": "relentless-march",

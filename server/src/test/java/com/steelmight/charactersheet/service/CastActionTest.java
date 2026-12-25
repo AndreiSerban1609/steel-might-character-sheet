@@ -238,9 +238,9 @@ class CastActionTest {
             @SuppressWarnings("unchecked")
             var damage = (java.util.Map<String, Object>) payload.get("damage");
             assertThat(damage.get("rolls")).isEqualTo(List.of(5, 5));
-            assertThat(damage.get("flat")).isEqualTo(9);
+            assertThat(damage.get("flat")).isEqualTo(10);
             assertThat(damage.get("modifier")).isEqualTo(3);
-            assertThat(damage.get("total")).isEqualTo(22);
+            assertThat(damage.get("total")).isEqualTo(23);
         }
 
         @SuppressWarnings("unchecked")
@@ -263,9 +263,9 @@ class CastActionTest {
             assertThat(attack.get("critical")).isEqualTo(true);
             @SuppressWarnings("unchecked")
             var damage = (java.util.Map<String, Object>) payload.get("damage");
-            // (2×10 dice + 9 flat + 3 mod) × 2 = 64
+            // (2×10 dice + 10 flat + 3 mod) × 2 = 66
             assertThat(damage.get("critMultiplier")).isEqualTo(2);
-            assertThat(damage.get("total")).isEqualTo(64);
+            assertThat(damage.get("total")).isEqualTo(66);
 
             FixedRandom.next = 0; // d20 = 1
             var fumble = attackRollOf("magic-bolt");
@@ -282,7 +282,7 @@ class CastActionTest {
             var damage = (java.util.Map<String, Object>) response.resolution()
                     .getPayload().get("damage");
             assertThat(damage).doesNotContainKey("critMultiplier");
-            assertThat(damage.get("total")).isEqualTo(22);
+            assertThat(damage.get("total")).isEqualTo(23);
         }
 
         /** Crit talents feed the range: glass-cannon (+20% = 4 faces) crits at 16-20
@@ -308,27 +308,27 @@ class CastActionTest {
         /** Saving-throw spells present the DC instead of rolling an attack. */
         @Test
         void saveSpellsHaveNoAttackRoll() {
-            sorcerer(1, "nether-zone");
-            var response = service.cast("sorcerer", new CastRequest("nether-zone", null));
+            sorcerer(1, "arcane-beam");
+            var response = service.cast("sorcerer", new CastRequest("arcane-beam", null));
             var payload = response.resolution().getPayload();
             assertThat(payload).doesNotContainKey("attackRoll");
             assertThat(payload.get("saveDC")).isEqualTo(13);
         }
 
-        /** M4-B criterion 2: 2 upcast steps add +50 mana and +2×(2d10+8+mod).
-         *  Dice 6×5=30, flat 9+16=25, modifier 3×3=9 → 64. */
+        /** M4-B criterion 2: 2 upcast steps add +30 mana and +2×(2d10+7+mod).
+         *  Dice 6×5=30, flat 10+14=24, modifier 3×3=9 → 63. */
         @Test
         void upcastRollsAddScalingDiceFlatAndMod() {
             sorcerer(5, "magic-bolt");
             var response = service.cast("sorcerer", new CastRequest("magic-bolt", 3));
 
-            assertThat(response.snapshot().mana().current()).isEqualTo(45);
+            assertThat(response.snapshot().mana().current()).isEqualTo(65);
             @SuppressWarnings("unchecked")
             var damage = (java.util.Map<String, Object>) response.resolution().getPayload().get("damage");
             assertThat(damage.get("rolls")).isEqualTo(List.of(5, 5, 5, 5, 5, 5));
-            assertThat(damage.get("flat")).isEqualTo(25);
+            assertThat(damage.get("flat")).isEqualTo(24);
             assertThat(damage.get("modifier")).isEqualTo(9);
-            assertThat(damage.get("total")).isEqualTo(64);
+            assertThat(damage.get("total")).isEqualTo(63);
         }
 
         /** M4-B criterion 3: a cursed/decaying caster still gets a normal healing
@@ -353,17 +353,17 @@ class CastActionTest {
             @SuppressWarnings("unchecked")
             var healing = (java.util.Map<String, Object>) response.resolution().getPayload().get("healing");
             assertThat(healing.get("rolls")).isEqualTo(List.of(5, 5)); // 2d6 at fixed 5s
-            assertThat(healing.get("flat")).isEqualTo(4);
+            assertThat(healing.get("flat")).isEqualTo(2);
             assertThat(healing.get("modifier")).isEqualTo(3);
-            assertThat(healing.get("total")).isEqualTo(17);
+            assertThat(healing.get("total")).isEqualTo(15);
         }
 
-        /** Upcast mana math: base 5 + 2 steps × 25 = 55 (level-5 major accesses level 3). */
+        /** Upcast mana math: base 5 + 2 steps × 15 = 35 (level-5 major accesses level 3). */
         @Test
         void upcastAddsScaledManaCost() {
             sorcerer(5, "magic-bolt");
             var response = service.cast("sorcerer", new CastRequest("magic-bolt", 3));
-            assertThat(response.snapshot().mana().current()).isEqualTo(45);
+            assertThat(response.snapshot().mana().current()).isEqualTo(65);
         }
 
         /** Q23: flat mana-cost reduction applies before the floor at 0. */
@@ -614,10 +614,10 @@ class CastActionTest {
             @SuppressWarnings("unchecked")
             var damage = (java.util.Map<String, Object>) payload.get("damage");
             assertThat(damage.get("rolls")).isEqualTo(List.of(5, 5));
-            assertThat(damage.get("flat")).isEqualTo(9);
+            assertThat(damage.get("flat")).isEqualTo(10);
             assertThat(damage.get("modifier")).isEqualTo(6);      // (INT 3 + staff 3) × 1
             assertThat(damage.get("weaponDamage")).isEqualTo(5);
-            assertThat(damage.get("total")).isEqualTo(30);
+            assertThat(damage.get("total")).isEqualTo(31);
         }
 
         /** componentsAvailable narrows what the caster can provide. */
@@ -654,14 +654,14 @@ class CastActionTest {
         void countIsCappedAtIntModifierAndValidListReplaces() {
             sorcerer(1);
             var e = prepareError("sorcerer",
-                    List.of("magic-bolt", "nether-zone", "magic-flame", "minor-burst"));
+                    List.of("magic-bolt", "arcane-beam", "magic-bomb", "minor-burst"));
             assertThat(e.getStatusCode().value()).isEqualTo(400);
             assertThat(e.getReason()).contains("at most 3");
 
             service.prepareSpells("sorcerer", new com.steelmight.charactersheet.dto.PrepareSpellsRequest(
-                    List.of("magic-bolt", "nether-zone", "magic-flame")));
+                    List.of("magic-bolt", "arcane-beam", "magic-bomb")));
             assertThat(service.getSpellbookSnapshot("sorcerer").preparedSpells())
-                    .containsExactly("magic-bolt", "nether-zone", "magic-flame");
+                    .containsExactly("magic-bolt", "arcane-beam", "magic-bomb");
 
             // re-preparing replaces wholesale
             service.prepareSpells("sorcerer", new com.steelmight.charactersheet.dto.PrepareSpellsRequest(

@@ -480,7 +480,7 @@ class InventoryActionsTest {
                     .contains("consume", "spend-ap", "roll-damage");
             @SuppressWarnings("unchecked")
             var damage = (java.util.Map<String, Object>) r.resolution().getPayload().get("damage");
-            assertThat(damage.get("total")).isEqualTo(19); // 2×5 + 9 + spell mod 0 (non-caster)
+            assertThat(damage.get("total")).isEqualTo(20); // 2×5 + 10 + spell mod 0 (non-caster)
 
             // one of the two scrolls consumed
             assertThat(service.getInventorySnapshot("buyer").items().get(0).quantity()).isEqualTo(1);
@@ -515,16 +515,16 @@ class InventoryActionsTest {
         void differentSpellsStackSeparatelyAndDisambiguate() {
             buyer(100);
             buyScroll("major-scroll-1", 1, "magic-bolt");
-            buyScroll("major-scroll-1", 1, "nether-zone");
+            buyScroll("major-scroll-1", 1, "arcane-beam");
             assertThat(service.getInventorySnapshot("buyer").items()).hasSize(2);
 
             assertThatThrownBy(() -> shop.castScroll("buyer", read("major-scroll-1", null)))
                     .hasMessageContaining("specify spellId");
 
-            var r = shop.castScroll("buyer", read("major-scroll-1", "nether-zone"));
+            var r = shop.castScroll("buyer", read("major-scroll-1", "arcane-beam"));
             assertThat(r.resolution().getSteps())
-                    .anyMatch(s -> s.note().contains("nether-zone")
-                            || s.note().contains("Nether zone"));
+                    .anyMatch(s -> s.note().contains("arcane-beam")
+                            || s.note().contains("Arcane beam"));
             // the magic-bolt scroll is untouched
             var left = service.getInventorySnapshot("buyer").items();
             assertThat(left).hasSize(1);

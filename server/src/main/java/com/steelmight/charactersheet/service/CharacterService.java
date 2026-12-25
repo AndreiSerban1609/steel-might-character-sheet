@@ -1329,7 +1329,7 @@ public class CharacterService {
         if (formula.perLevel() != null) return formula.perLevel() * level;
         double value = level;
         if (formula.levelMultiplier() != null) value = level * formula.levelMultiplier();
-        if (formula.levelOffset() != null) value = level + formula.levelOffset();
+        if (formula.levelOffset() != null) value = value + formula.levelOffset();
         if (formula.levelDivisor() != null) value = value / formula.levelDivisor();
         return (int) ("down".equals(formula.round()) ? Math.floor(value) : Math.ceil(value));
     }

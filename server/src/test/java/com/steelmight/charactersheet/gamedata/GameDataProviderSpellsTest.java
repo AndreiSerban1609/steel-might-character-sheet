@@ -22,8 +22,8 @@ class GameDataProviderSpellsTest {
     private GameDataProvider gameData;
 
     @Test
-    void all817SpellsLoad() {
-        assertThat(gameData.getAllSpells()).hasSize(817);
+    void all813SpellsLoad() {
+        assertThat(gameData.getAllSpells()).hasSize(813);
     }
 
     @Test
@@ -74,11 +74,11 @@ class GameDataProviderSpellsTest {
         assertThat(spell.damageType()).isEqualTo("pure");
         assertThat(spell.attackType()).isEqualTo("rangedSpellAttack");
         assertThat(spell.damage().dice()).isEqualTo(new Dice(2, 10));
-        assertThat(spell.damage().flat()).isEqualTo(9);
+        assertThat(spell.damage().flat()).isEqualTo(10);
         assertThat(spell.damage().modMultiplier()).isEqualTo(1.0);
-        assertThat(spell.scaling().manaCostIncrease()).isEqualTo(25);
+        assertThat(spell.scaling().manaCostIncrease()).isEqualTo(15);
         assertThat(spell.scaling().damageIncrease().dice()).isEqualTo(new Dice(2, 10));
-        assertThat(spell.scaling().damageIncrease().flat()).isEqualTo(8);
+        assertThat(spell.scaling().damageIncrease().flat()).isEqualTo(7);
 
         // spells-disciple.json spells the same dice as {count, sides} objects.
         assertThat(gameData.getSpell("sacred-bolt").damage().dice()).isEqualTo(new Dice(2, 8));

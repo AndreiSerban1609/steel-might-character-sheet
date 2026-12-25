@@ -88,7 +88,7 @@ class ResolveOntoTargetTest {
         return characterRepo.save(c);
     }
 
-    /** Level-5 sorcerer, INT 16 (+3): magic-bolt (attack, pure), nether-zone (DEX save, shadow). */
+    /** Level-5 sorcerer, INT 16 (+3): magic-bolt (attack, pure), arcane-beam (DEX save, pure). */
     private GameCharacter sorcerer() {
         var c = new GameCharacter("sorc");
         c.setName("Sorc");
@@ -100,7 +100,7 @@ class ResolveOntoTargetTest {
         c.setHp(new HitPoints(100, 100, 0));
         c.setMana(new ManaPool(100, 100));
         c.setAp(new ActionPoints(6, 6, 10));
-        c.getKnownSpells().addAll(List.of("magic-bolt", "nether-zone"));
+        c.getKnownSpells().addAll(List.of("magic-bolt", "arcane-beam"));
         return characterRepo.save(c);
     }
 
@@ -231,10 +231,10 @@ class ResolveOntoTargetTest {
 
         var r = service.cast("sorc", new CastRequest("magic-bolt", null, null, null, g.combatantId(), null));
         assertThat(map(r.resolution().getPayload().get("attackRoll")).get("hit")).isEqualTo(true);
-        // 20 (dice) + 9 (flat) + 3 (INT) = 32 pure → MA 0 → 32 HP lost.
-        assertThat(map(r.resolution().getPayload().get("damage")).get("total")).isEqualTo(32);
-        assertThat(map(r.resolution().getPayload().get("target")).get("hpAfter")).isEqualTo(8);
-        assertThat(monsters.get(ROOM, g.id()).hp().current()).isEqualTo(8);
+        // 20 (dice) + 10 (flat) + 3 (INT) = 33 pure → MA 0 → 33 HP lost.
+        assertThat(map(r.resolution().getPayload().get("damage")).get("total")).isEqualTo(33);
+        assertThat(map(r.resolution().getPayload().get("target")).get("hpAfter")).isEqualTo(7);
+        assertThat(monsters.get(ROOM, g.id()).hp().current()).isEqualTo(7);
     }
 
     @Test
@@ -255,15 +255,15 @@ class ResolveOntoTargetTest {
     void saveSpellRollsTheTargetsSaveAndNegatesDamageOnSuccess() {
         sorcerer();
         var g = goblin(30); // DEX +10: d10 10 + 10 = 20 beats any level-5 DC
-        FixedRandom.next = 9; // d10 → 10; 3d8 → 8 + 8 + 8
+        FixedRandom.next = 9; // d10 → 10; 4d8 → 8 × 4
 
-        var r = service.cast("sorc", new CastRequest("nether-zone", null, null, null, g.combatantId(), null));
+        var r = service.cast("sorc", new CastRequest("arcane-beam", null, null, null, g.combatantId(), null));
         var save = map(r.resolution().getPayload().get("save"));
         assertThat(save.get("stat")).isEqualTo("DEX");
         assertThat(save.get("success")).isEqualTo(true);
-        assertThat(save.get("halfDamage")).isEqualTo(false); // nether-zone: "…or take X damage" — no half clause
-        // 24 (dice) + 8 (flat) + 3 (INT) = 35 rolled, none of it lands.
-        assertThat(map(r.resolution().getPayload().get("damage")).get("total")).isEqualTo(35);
+        assertThat(save.get("halfDamage")).isEqualTo(false); // arcane-beam: "On a failure, they take X" — no half clause
+        // 32 (dice) + 14 (flat) + 3 (INT) = 49 rolled, none of it lands.
+        assertThat(map(r.resolution().getPayload().get("damage")).get("total")).isEqualTo(49);
         assertThat(r.resolution().getSteps()).anySatisfy(s -> {
             assertThat(s.rule()).isEqualTo("save");
             assertThat(s.note()).contains("Goblin DEX save").contains("SAVED");
@@ -298,10 +298,11 @@ class ResolveOntoTargetTest {
         var g = goblin(1); // DEX −5: d10 10 − 5 = 5 fails DC 14
         FixedRandom.next = 9;
 
-        var r = service.cast("sorc", new CastRequest("nether-zone", null, null, null, g.combatantId(), null));
+        var r = service.cast("sorc", new CastRequest("arcane-beam", null, null, null, g.combatantId(), null));
         assertThat(map(r.resolution().getPayload().get("save")).get("success")).isEqualTo(false);
-        // 35 shadow → MA 0 → 40 − 35.
-        assertThat(map(r.resolution().getPayload().get("target")).get("hpAfter")).isEqualTo(5);
+        // 49 pure → MA 0 → more than the goblin's 40 HP.
+        assertThat(map(r.resolution().getPayload().get("damage")).get("total")).isEqualTo(49);
+        assertThat(map(r.resolution().getPayload().get("target")).get("hpAfter")).isEqualTo(0);
     }
 
     // ---- Abilities ----
@@ -325,5 +326,17 @@ class ResolveOntoTargetTest {
 
         assertThatThrownBy(() -> service.useAbility("sassin", new UseAbilityRequest("unseen-blade-scar", "monster:999")))
                 .isInstanceOf(ResponseStatusException.class).hasMessageContaining("404");
+    }
+
+    /** Debilitating Force: 2 prone at level 2, +1 per odd / +2 per even level after =
+     *  floor((3 × level − 2) / 2) — the stacks formula combines multiplier and offset. */
+    @Test
+    void debilitatingForceStacksCombineMultiplierAndOffset() {
+        barbarian(); // level 5 → floor(13 / 2) = 6
+        var g = goblin(14);
+
+        service.useAbility("barb", new UseAbilityRequest("fury-debilitating-force", g.combatantId()));
+        assertThat(monsters.get(ROOM, g.id()).activeEffects().stream()
+                .filter(e -> e.id().equals("prone")).findFirst().orElseThrow().stacks()).isEqualTo(6);
     }
 }

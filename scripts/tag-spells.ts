@@ -77,7 +77,7 @@ const MOVEMENT = [
 // NOT a bare "create a" — S&M writes zones, walls and auras as "you create a 15 ft radius
 // …", which is an area effect, not a summon. Only conjuring something that ACTS is a summon.
 const SUMMON = [
-  'summon', 'conjure', 'call forth', 'familiar', 'minion', 'servant', 'construct',
+  'summon', 'conjure', 'call forth', 'familiar', '\\bminion', 'servant', 'construct',
   'animate', 'spirit appears', 'raise a', 'raise the dead', 'under your control',
   'obeys your', 'acts on your turn', 'creature appears', 'beast appears',
 ];

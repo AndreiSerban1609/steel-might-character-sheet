@@ -19,67 +19,27 @@
     "saveStat": null,
     "damage": {
       "modMultiplier": 1,
-      "flat": 9,
+      "flat": 10,
       "dice": "2d10"
     },
     "healing": null,
     "scaling": {
-      "manaCostIncrease": 25,
+      "manaCostIncrease": 15,
       "damageIncrease": {
         "modMultiplier": 1,
-        "flat": 8,
+        "flat": 7,
         "dice": "2d10"
       }
     },
-    "description": "Make a ranged spell attack on a target within range. On a hit the target takes [spell modifier + 9 + 2d10] pure damage.",
+    "description": "Make a ranged spell attack against a creature within range. On a hit, the target takes [spell modifier + 10 + 2d10] pure damage. This spell may be cast multiple times during the same turn. Arcana slots: manifestation, source, corpus, anima.",
     "tags": [
       "damage",
       "pure"
     ]
   },
   {
-    "id": "nether-zone",
-    "name": "Nether zone",
-    "classId": "sorcerer",
-    "level": 1,
-    "apCost": 5,
-    "manaCost": 15,
-    "range": "60 ft",
-    "components": [
-      "V",
-      "S"
-    ],
-    "duration": "1 min",
-    "concentration": true,
-    "channeling": false,
-    "damageType": "shadow",
-    "attackType": null,
-    "saveStat": "dex",
-    "damage": {
-      "modMultiplier": 1,
-      "flat": 8,
-      "dice": "3d8"
-    },
-    "healing": null,
-    "scaling": {
-      "manaCostIncrease": 75,
-      "damageIncrease": {
-        "modMultiplier": 1,
-        "flat": 9,
-        "dice": "6d8"
-      }
-    },
-    "description": "You create a 15 ft radius zone of magic on the ground, centered on a point within range. All creatures that start their turn in the area must succeed on a Dex saving throw or take [spell modifier + 8 + 3d8] shadow damage that ignores armor. On a failed Dex save, the creature also has its MS reduced by [10]. The zone remains there as long as you are able to maintain concentration on the spell (up to the duration).",
-    "tags": [
-      "damage",
-      "debuff",
-      "aoe",
-      "shadow"
-    ]
-  },
-  {
-    "id": "magic-flame",
-    "name": "Magic flame",
+    "id": "arcane-beam",
+    "name": "Arcane beam",
     "classId": "sorcerer",
     "level": 1,
     "apCost": 4,
@@ -93,22 +53,25 @@
     "concentration": false,
     "channeling": false,
     "damageType": "pure",
-    "attackType": "rangedSpellAttack",
-    "saveStat": null,
+    "attackType": null,
+    "saveStat": "dex",
     "damage": {
       "modMultiplier": 1,
-      "flat": 6,
-      "dice": "2d6"
+      "flat": 14,
+      "dice": "4d8"
     },
     "healing": null,
     "scaling": {
-      "manaCostIncrease": 60,
-      "description": "+60 mana + [spell modifier + 15 + 2d6] initial damage + [spell \nmodifier + 9 + 2d6] explosion damage"
+      "manaCostIncrease": 35,
+      "damageIncrease": {
+        "modMultiplier": 1,
+        "flat": 22,
+        "dice": "5d8"
+      }
     },
-    "description": "You throw a bolt at a creature within range. Make a ranged spell attack. On a hit, the target takes [spell modifier + 6 + 2d6] pure damage. The bolt explodes on contact, forcing all creatures (including the target) within 5 ft of the target to take [spell modifier + 3 + 2d6] fire damage (reduced by armor too). The explosion occurs even if the initial attack misses",
+    "description": "Release a beam in a 60 ft long, 5 ft wide line originating from you. All creatures within the line must make a Dex saving throw. On a failure, they take [spell modifier + 14 + 4d8] pure damage. Arcana slots: manifestation, source, dominion, corpus, anima.",
     "tags": [
       "damage",
-      "debuff",
       "aoe",
       "pure"
     ]
@@ -132,19 +95,19 @@
     "saveStat": null,
     "damage": {
       "modMultiplier": 1,
-      "flat": 1,
+      "flat": 2,
       "dice": "1d8"
     },
     "healing": null,
     "scaling": {
-      "manaCostIncrease": 45,
+      "manaCostIncrease": 25,
       "damageIncrease": {
         "modMultiplier": 1,
-        "flat": 7,
+        "flat": 5,
         "dice": "1d8"
       }
     },
-    "description": "Make a ranged spell attack against a target within range. On a hit the target takes [spell modifier + 1 + 1d8] pure damage. Repeatable on the same turn with no mana cast. If this spell crits or kills an opponent you gain 2 ap (which expire at the end of the turn and don’t transfer over) and 30 mana. You cannot gain more than 6 ap and 90 mana back with this ability in a round.",
+    "description": "Make a ranged spell attack against a creature within range. On a hit, the target takes [spell modifier + 2 + 1d8] pure damage. This spell may be cast repeatedly during the same turn without paying its mana cost again. Whenever Minor burst critically hits or kills a creature, you regain 2 AP and 20 mana (recovered AP expire at the end of your turn and cannot be carried over). You may regain a maximum of 6 AP and 90 mana through Minor burst per round. You may maintain one Arcana Slot modification from the first casting across all subsequent castings during that turn, at a tier no higher than the spell's level; those castings apply only the Arcane Symbol's effect and deal no damage from Minor burst itself. Arcana slots: manifestation, source, corpus, anima.",
     "tags": [
       "damage",
       "pure"
@@ -152,11 +115,11 @@
   },
   {
     "id": "magic-bomb",
-    "name": "Magic bomb",
+    "name": "Arcane bomb",
     "classId": "sorcerer",
     "level": 1,
     "apCost": 3,
-    "manaCost": 15,
+    "manaCost": 5,
     "range": "60 ft",
     "components": [
       "V",
@@ -170,19 +133,20 @@
     "saveStat": null,
     "damage": {
       "modMultiplier": 1,
-      "flat": 16,
-      "dice": "2d12"
+      "flat": 4,
+      "dice": "7d8"
     },
     "healing": null,
     "scaling": {
-      "manaCostIncrease": 45,
+      "manaCostIncrease": 25,
       "damageIncrease": {
         "modMultiplier": 1,
-        "flat": 16,
-        "dice": "4d12"
-      }
+        "flat": 10,
+        "dice": "10d8"
+      },
+      "description": "The damage reduction for concealment increases by [5d8]"
     },
-    "description": "You place a magic bomb in a creature. The bomb detonates at the end of the target’s second turn after casting, dealing [spell modifier + 16 + 2d12] pure damage to all creatures (including the target) within 10 ft of the target (is considered direct damage and is reduced by armor).",
+    "description": "Choose a creature within range and implant an Arcane bomb within it. At the start of the target's second turn after the spell is cast, the bomb detonates, dealing [spell modifier + 4 + 7d8] pure damage to all creatures within 10 ft of the target, including the target itself (direct damage, reduced by armor). The affected creature is aware of the bomb and may act accordingly. You may instead conceal the bomb, making the target unaware of its presence; doing so reduces its damage by [3d8]. If the affected creature dies before the bomb detonates, the spell ends without detonating. Arcana slots: manifestation, source, dominion, corpus.",
     "tags": [
       "damage",
       "debuff",
@@ -191,34 +155,78 @@
     ]
   },
   {
-    "id": "piercing-magic",
-    "name": "Piercing magic",
+    "id": "expose-essence",
+    "name": "Expose essence",
     "classId": "sorcerer",
     "level": 1,
-    "apCost": 1,
-    "manaCost": 2,
-    "range": "self",
-    "components": [],
-    "duration": "3 turns",
+    "apCost": 6,
+    "manaCost": 10,
+    "range": "90 ft",
+    "components": [
+      "V",
+      "S"
+    ],
+    "duration": null,
     "concentration": false,
     "channeling": false,
+    "damageType": "pure",
+    "attackType": null,
+    "saveStat": "int",
+    "halfDamageOnSave": true,
+    "damage": {
+      "modMultiplier": 2,
+      "flat": 18,
+      "dice": "4d12"
+    },
+    "healing": null,
+    "scaling": {
+      "manaCostIncrease": 50,
+      "damageIncrease": {
+        "modMultiplier": 2,
+        "flat": 29,
+        "dice": "6d12"
+      },
+      "description": "+[2] Exposed stacks on a failed save, +[1] Exposed stack on a successful save"
+    },
+    "description": "Choose a creature within range. The target must make an Int saving throw. If the target is not affected by Exposed: on a failed save, apply [4] Exposed stacks; on a successful save, apply [2] Exposed stacks. If the target is already affected by Exposed: on a failed save, deal [2 x spell modifier + 18 + 4d12] pure damage, or half as much on a successful save. Arcana slots: manifestation, anima.",
+    "tags": [
+      "damage",
+      "debuff",
+      "pure"
+    ]
+  },
+  {
+    "id": "arcane-evasion",
+    "name": "Arcane evasion",
+    "classId": "sorcerer",
+    "level": 1,
+    "apCost": 2,
+    "manaCost": 5,
+    "range": "self",
+    "components": [
+      "V",
+      "S"
+    ],
+    "duration": "up to 1 minute",
+    "concentration": true,
+    "channeling": false,
     "damageType": null,
-    "attackType": "rangedSpellAttack",
+    "attackType": null,
     "saveStat": null,
     "damage": null,
     "healing": null,
     "scaling": {
       "manaCostIncrease": 10,
-      "description": "+10 mana + [1 turn] duration"
+      "description": "+[1] AC"
     },
-    "description": "Spells that require a ranged spell attack and target a single creature can now hit a second creature in a straight line behind it, if both are in range. In case of spells like magic flame the explosion (or any additional effect) procks on the second target. Additionally, spells can break fragile surfaces such as windows, rotten wood, etc. without having their trajectory altered.",
+    "description": "Set your AC to [15] for the duration. At higher levels: +[1] AC per additional spell level. Arcana slots: idem.",
     "tags": [
       "utility"
     ]
   },
   {
     "id": "create-minor-illusion",
-    "name": "Create minor illusion",
+    "name": "Minor illusion",
     "classId": "sorcerer",
     "level": 1,
     "apCost": 1,
@@ -228,7 +236,7 @@
       "V",
       "S"
     ],
-    "duration": "1 min",
+    "duration": "up to 1 minute",
     "concentration": true,
     "channeling": false,
     "damageType": null,
@@ -237,7 +245,7 @@
     "damage": null,
     "healing": null,
     "scaling": null,
-    "description": "You create a small object (cube with 3 ft side at most). The object looks as you wish, but has no other capability than visual (it does not produce sounds, smell, and objects pass through it). An investigation check reveals it to be an illusion.",
+    "description": "Create a visual illusion of an object within range, occupying no more than a 3 ft sided cube. The illusion produces no sound, smell, or other sensory effects, and objects and creatures can pass through it. A successful Investigation check against your spell save DC reveals the illusion's true nature.",
     "tags": [
       "utility"
     ]
@@ -263,8 +271,9 @@
     "damage": null,
     "healing": null,
     "scaling": null,
-    "description": "You lock a door for the duration. The lock cannot be bypassed with keys. It may be dispelled, lockpicked or broken physically as normal for the door’s material.",
+    "description": "Place a magical seal on a door or similar structure within range, preventing it from being opened normally. You may dispel the seal at will. The seal has no additional effects and can be detected and disabled according to the normal rules for magical seals. Ordinary tools cannot disable the seal directly, but the structure it protects can still be damaged or destroyed.",
     "tags": [
+      "defense",
       "ritual"
     ]
   },
@@ -274,7 +283,7 @@
     "classId": "sorcerer",
     "level": 2,
     "apCost": 3,
-    "manaCost": 50,
+    "manaCost": 30,
     "range": "90 ft",
     "components": [
       "V",
@@ -288,22 +297,21 @@
     "saveStat": "dex",
     "damage": {
       "modMultiplier": 2,
-      "flat": 30,
-      "dice": "3d10"
+      "flat": 24,
+      "dice": "4d8"
     },
     "healing": null,
     "scaling": {
-      "manaCostIncrease": 40,
+      "manaCostIncrease": 25,
       "damageIncrease": {
         "modMultiplier": 1,
-        "flat": 26,
-        "dice": "1d10"
+        "flat": 15,
+        "dice": "2d8"
       }
     },
-    "description": "You throw a bolt in a direction. The first target in the path must roll a dex saving throw. On a fail, the target takes [2 x spell modifier + 30 + 3d10] pure damage. At the start of your next turn, another bolt is fired from your previous position in the same direction. It automatically hits the first creature in its path unless blocked by obstacles.",
+    "description": "Fire an arcane bolt in a direction of your choice. The first creature in its path must make a Dex saving throw. On a failure, it takes [2 x spell modifier + 24 + 4d8] pure damage. At the start of your next turn, a second bolt is fired from your previous position, following the same direction; it automatically hits the first creature in its path, dealing the same damage, unless obstructed. When casting, you may spend 1 additional AP to retain control over the second bolt: at any time before the start of your next turn you may use your reaction to change the direction in which it will fire. Arcana slots: manifestation, source, corpus, anima.",
     "tags": [
       "damage",
-      "defense",
       "pure"
     ]
   },
@@ -312,7 +320,7 @@
     "name": "Rooting magic",
     "classId": "sorcerer",
     "level": 2,
-    "apCost": 1,
+    "apCost": 3,
     "manaCost": 30,
     "range": "15 ft",
     "components": [
@@ -327,8 +335,11 @@
     "saveStat": "const",
     "damage": null,
     "healing": null,
-    "scaling": null,
-    "description": "You let out a wave of magic that freezes the limbs of all creatures. All creatures within range must succeed on a Const saving throw or be rooted until the end of your next turn.",
+    "scaling": {
+      "manaCostIncrease": 25,
+      "description": "+[2] Rooted stacks"
+    },
+    "description": "All creatures within 15 ft of you must make a Const saving throw. On a failure, they receive [4] Rooted stacks. Before casting, you may choose to double the AP and mana costs to apply the Rooted stacks automatically, without allowing a saving throw. At higher levels: +[2] Rooted stacks per additional spell level. Arcana slots: dominion, corpus.",
     "tags": [
       "control",
       "aoe"
@@ -339,38 +350,39 @@
     "name": "Veil crevasse",
     "classId": "sorcerer",
     "level": 2,
-    "apCost": 4,
-    "manaCost": 70,
-    "range": "120 ft",
+    "apCost": 3,
+    "manaCost": 30,
+    "range": "90 ft",
     "components": [
       "V",
       "S"
     ],
-    "duration": "1 minute",
+    "duration": "up to 1 minute",
     "concentration": true,
     "channeling": false,
-    "damageType": "force",
+    "damageType": "pure",
     "attackType": null,
     "saveStat": "dex",
     "damage": {
       "modMultiplier": 2,
-      "flat": 32,
-      "dice": "4d8"
+      "flat": 26,
+      "dice": "3d10"
     },
     "healing": null,
     "scaling": {
-      "manaCostIncrease": 45,
+      "manaCostIncrease": 25,
       "damageIncrease": {
         "modMultiplier": 1,
-        "flat": 15,
-        "dice": "3d8"
+        "flat": 14,
+        "dice": "2d10"
       }
     },
-    "description": "You create a [range] long 5 ft wide crevasse starting from you in a direction of your choice. The crevasse is filled with magic essence (is considered surface) and beams with a pale blue light that lasts for the duration or until your concentration breaks.. Not only is the area within 5 ft of the crevasse considered dim light, but ALL attacks against ALL creatures in this light have advantage. All creatures that were on the surface of the crevasse when created must roll a dex saving throw, taking [2 x spell modifier + 32 + 4d8] force damage on a fail.",
+    "description": "Create a 90 ft long cone of magical cracks extending from you in a direction of your choice. All creatures within the cone when it is created must make a Dex saving throw. On a failure, they take [2 x spell modifier + 26 + 3d10] pure damage. The cracks remain for the duration or until your concentration ends. Their faint glow does not provide illumination or overcome darkness, but creatures standing on the affected surface have disadvantage on Stealth checks. Arcana slots: manifestation, source, dominion, corpus.",
     "tags": [
       "damage",
+      "debuff",
       "aoe",
-      "force"
+      "pure"
     ]
   },
   {
@@ -379,7 +391,7 @@
     "classId": "sorcerer",
     "level": 2,
     "apCost": 0,
-    "manaCost": 70,
+    "manaCost": 40,
     "range": "60 ft",
     "components": [
       "V",
@@ -393,19 +405,19 @@
     "saveStat": "dex",
     "damage": {
       "modMultiplier": 2,
-      "flat": 32,
+      "flat": 23,
       "dice": "6d4"
     },
     "healing": null,
     "scaling": {
-      "manaCostIncrease": 50,
+      "manaCostIncrease": 20,
       "damageIncrease": {
         "modMultiplier": 1,
-        "flat": 18,
+        "flat": 13,
         "dice": "4d4"
       }
     },
-    "description": "You mark a creature that has been attacked by a ranged weapon attack, unbeknownst to any other creature. If they get attacked by another ranged weapon until the start of your turn, irregardless of whether it hits or misses, you can choose to explode the projectile. You choose the moment on the projectile’s trajectory that it explodes, but it must be after it has travelled at least 20 ft. All targets within 10 ft of the explosion must succeed on a dex saving throw or take [2 x spell modifier + 32 + 6d4] pure damage. (the attack is obviously nullified)",
+    "description": "Reaction. When a creature within range is targeted by a ranged weapon attack for the second time during the current round, you may intercept the second projectile, regardless of whether the attack would hit or miss. Choose a point along the projectile's trajectory, at least 20 ft from where it was fired, where the projectile explodes. The intercepted attack is nullified. All creatures within 10 ft of the explosion must make a Dex saving throw. On a failure, they take [2 x spell modifier + 23 + 6d4] pure damage. Arcana slots: manifestation, source, dominion.",
     "isReaction": true,
     "tags": [
       "damage",
@@ -419,7 +431,7 @@
     "classId": "sorcerer",
     "level": 2,
     "apCost": 1,
-    "manaCost": 15,
+    "manaCost": 10,
     "range": "self",
     "components": [
       "V",
@@ -433,8 +445,11 @@
     "saveStat": "dex",
     "damage": null,
     "healing": null,
-    "scaling": null,
-    "description": "You enhance the next single-target spell that requires an attack roll you cast. It instead affects all creatures within 20 ft of the target/aimed point and all targets must succeed on a dex saving throw or get hit by the spell (instead of the attack roll).",
+    "scaling": {
+      "manaCostIncrease": 10,
+      "description": "+[1] to the maximum spell level that may be enhanced"
+    },
+    "description": "Enhance the next single-target spell you cast that requires an attack roll. The enhanced spell must be level [2] or lower. Instead of affecting one target, the spell affects all creatures within 20 ft of the intended target or point; each must succeed on a Dex saving throw or suffer the spell's effects, replacing the original attack roll. The enhanced spell also gains access to the Dominion Arcana Slot for that casting. At higher levels: +[1] to the maximum spell level that may be enhanced. Arcana slots: idem.",
     "tags": [
       "buff",
       "debuff",
@@ -447,13 +462,13 @@
     "classId": "sorcerer",
     "level": 2,
     "apCost": 1,
-    "manaCost": 30,
+    "manaCost": 20,
     "range": "self",
     "components": [
       "V",
       "S"
     ],
-    "duration": "1 min",
+    "duration": "1 minute",
     "concentration": false,
     "channeling": false,
     "damageType": null,
@@ -462,8 +477,9 @@
     "damage": null,
     "healing": null,
     "scaling": null,
-    "description": "You learn how to defend against a spell that you have seen cast last turn. Choose one spell, everytime the spell is cast on you (or you would be affected by the aoe) you have advantage on the saving throw/the enemy has disadvantage on the attack roll against you. You cannot use this to defend against different spells, casting this spell again overwrites the effect with a new spell. Furthermore, if the spell would deal half damage when you save yourself, you take no damage instead.",
+    "description": "Choose a spell you have witnessed being cast during the previous round. For the duration, whenever that spell is cast against you or you would be affected by its area of effect, you gain advantage on any saving throw required against it, or its caster has disadvantage on the attack roll against you. If the spell would normally still deal half damage when saved against, you instead take no damage. You may adapt to only one spell at a time; casting Adapt magic again replaces the previous adaptation. Arcana slots: idem.",
     "tags": [
+      "buff",
       "debuff",
       "aoe"
     ]
@@ -474,13 +490,13 @@
     "classId": "sorcerer",
     "level": 2,
     "apCost": 1,
-    "manaCost": 50,
+    "manaCost": 30,
     "range": "100 ft",
     "components": [
       "V",
       "S"
     ],
-    "duration": "up to 1 min",
+    "duration": "up to 1 minute",
     "concentration": false,
     "channeling": true,
     "damageType": null,
@@ -489,10 +505,9 @@
     "damage": null,
     "healing": null,
     "scaling": null,
-    "description": "You channel a beam of magic toward one creature within range, granting them enhanced mobility. The creature can walk on any surface—vertical, inverted, or uneven—and may also levitate slowly through the air at up to one-third of their MS. If the creature is unwilling, the spell has no effect. The creature may end the effect at any time; however, if they are suspended in midair or on a surface too steep to stand on, they immediately fall.",
+    "description": "Channel a beam of magic at a willing creature within range, granting it enhanced mobility. The creature can walk on any surface, including vertical, inverted, or uneven surfaces. It may also levitate slowly through the air at up to one-third of its MS. The spell has no effect on unwilling creatures. The target may end the effect at any time; if it does so while suspended in midair or standing on a surface too steep to support it normally, it immediately falls.",
     "tags": [
-      "buff",
-      "defense"
+      "buff"
     ]
   },
   {
@@ -501,7 +516,7 @@
     "classId": "sorcerer",
     "level": 2,
     "apCost": 1,
-    "manaCost": 30,
+    "manaCost": 20,
     "range": "300 ft",
     "components": [
       "V",
@@ -515,12 +530,15 @@
     "saveStat": null,
     "damage": null,
     "healing": null,
-    "scaling": null,
-    "description": "You can sense all creatures and objects capable of casting spells or using magic abilities within range, even through solid obstacles - unless there is MATERIAL between you and the source. Additionally, you gain advantage on Arcana checks to identify magical objects, runes, or seals and to determine their properties.",
+    "scaling": {
+      "manaCostIncrease": 15,
+      "description": "+[1] hour of duration"
+    },
+    "description": "You can sense creatures and objects capable of casting spells or using magical abilities within range, including through solid obstacles, unless blocked by Eclipse Stone. Additionally, you gain advantage on Arcana checks made to identify magical objects, runes, or seals and determine their properties, as well as Arcana checks to dispel magic seals. At higher levels: +[1] hour of duration per additional spell level.",
     "tags": [
       "buff",
-      "ritual",
-      "aoe"
+      "defense",
+      "ritual"
     ]
   },
   {
@@ -529,8 +547,8 @@
     "classId": "sorcerer",
     "level": 2,
     "apCost": 3,
-    "manaCost": 50,
-    "range": null,
+    "manaCost": 30,
+    "range": "5 ft",
     "components": [
       "V",
       "S"
@@ -542,13 +560,21 @@
     "attackType": null,
     "saveStat": "const",
     "damage": {
-      "modMultiplier": 2,
-      "flat": 33,
-      "dice": "4d12"
+      "modMultiplier": 4,
+      "flat": 58,
+      "dice": "8d12"
     },
     "healing": null,
-    "scaling": null,
-    "description": "After channeling for 1 minute, you place an arcane seal on a surface, door, or any object that isn’t currently held or used by anyone. The seal is visible to anyone who approaches. The seal remains in place until dispelled (requires an arcana check against 5 * your spell save DC). The seal will have a certain effect when touched (including any person attempting to interact with the object if applicable). You choose one of the following effects of your choice for each seal you place: -a phrase or drawing you make will appear -the interaction is stopped and object can no longer be interacted with for [1 day] -the person interacting with the seal must succeed on a const saving throw or be rooted for up to [1 hour]; they cannot repeat the saving throw, but the effect ends early if they take damage from other sources (other than themselves) -the person interacting with the seal takes [2 x spell modifier + 33 + 4d12] force damage and is pushed back [1d4 * 5] feet",
+    "scaling": {
+      "manaCostIncrease": 25,
+      "damageIncrease": {
+        "modMultiplier": 2,
+        "flat": 39,
+        "dice": "4d12"
+      },
+      "description": "+[0.5] day to the interaction-blocking duration, +[30 minutes] to the Rooted duration"
+    },
+    "description": "After channeling for 1 minute, place a visible arcane seal upon a surface, door, or object that is not currently held or used by another creature. The seal remains until triggered or dispelled; dispelling it requires an Arcana check against [your spell save DC / 2, rounded up]. The seal activates when touched, including when a creature attempts to interact with the sealed object. Choose one effect when creating the seal: Inscription - a phrase or drawing of your choice appears; Sealing - the triggering interaction is prevented and the object cannot be interacted with for [1 day]; Binding - the triggering creature must succeed on a Const saving throw or become Rooted for up to [1 hour] (it cannot repeat the saving throw, but the effect ends early if it takes damage from a source other than itself); Arcane Detonation - the triggering creature takes [4 x spell modifier + 58 + 8d12] force damage and is pushed back [1d4 x 5] ft.",
     "tags": [
       "damage",
       "control",
@@ -560,9 +586,9 @@
     "name": "Orb of Zari",
     "classId": "sorcerer",
     "level": 3,
-    "apCost": 3,
-    "manaCost": 120,
-    "range": "60 ft",
+    "apCost": 4,
+    "manaCost": 75,
+    "range": "90 ft",
     "components": [
       "V",
       "S"
@@ -575,19 +601,19 @@
     "saveStat": "dex",
     "damage": {
       "modMultiplier": 3,
-      "flat": 32,
-      "dice": "4d10"
+      "flat": 49,
+      "dice": "6d12"
     },
     "healing": null,
     "scaling": {
-      "manaCostIncrease": 50,
+      "manaCostIncrease": 35,
       "damageIncrease": {
         "modMultiplier": 1,
-        "flat": 4,
-        "dice": "1d10"
+        "flat": 7,
+        "dice": "3d12"
       }
     },
-    "description": "You create an orb of magic that you cast upon a creature. The target must succeed on a dex saving throw or take [3 x spell modifier + 32 + 4d10] pure damage. The target also takes double damage from the next spell you cast on them (of a level lower than the one you casted this with).",
+    "description": "Launch an orb of magic at a creature within range. The target must make a Dex saving throw. On a failure, it takes [3 x spell modifier + 49 + 6d12] pure damage. If the orb hits, the target takes double damage from the next spell you cast against it, provided that spell is of a lower level than the cast level of Orb of Zari. This effect persists until triggered or until the end of combat; if the triggering spell deals multiple damage instances, the amplification applies to all of them. Arcana slots: manifestation, source, corpus, anima.",
     "tags": [
       "damage",
       "pure"
@@ -599,8 +625,8 @@
     "classId": "sorcerer",
     "level": 3,
     "apCost": 3,
-    "manaCost": 110,
-    "range": "60 ft",
+    "manaCost": 65,
+    "range": "90 ft",
     "components": [
       "V",
       "S"
@@ -613,19 +639,19 @@
     "saveStat": null,
     "damage": {
       "modMultiplier": 1,
-      "flat": 15,
+      "flat": 22,
       "dice": "2d12"
     },
     "healing": null,
     "scaling": {
-      "manaCostIncrease": 50,
+      "manaCostIncrease": 30,
       "damageIncrease": {
         "modMultiplier": 1,
-        "flat": 0,
+        "flat": 5,
         "dice": "1d12"
       }
     },
-    "description": "You create 3 magic missiles that you throw at 3 foes (not necessarily different). Make a ranged spell attack for each missile. On a hit, a missile deals [spell modifier + 15 + 2d12] pure damage. If all 3 missiles hit, the ap cost is refunded. If all 3 of them miss, the mana is refunded. (the refunds cannot trigger more than once per turn)",
+    "description": "Create three magic missiles, aiming each at a creature within range (you may target the same creature with multiple missiles). Make a separate ranged spell attack for each missile. On a hit, that missile deals [spell modifier + 22 + 2d12] pure damage. If all three missiles hit, the AP spent casting this spell is refunded. If all three missiles miss, the mana spent casting this spell is refunded. Arcana slots: source, corpus, anima.",
     "tags": [
       "damage",
       "pure"
@@ -637,32 +663,24 @@
     "classId": "sorcerer",
     "level": 3,
     "apCost": 2,
-    "manaCost": 70,
-    "range": "60 ft",
+    "manaCost": 50,
+    "range": "30 ft",
     "components": [
       "V",
       "S"
     ],
-    "duration": null,
-    "concentration": false,
+    "duration": "up to 1 minute",
+    "concentration": true,
     "channeling": false,
     "damageType": null,
     "attackType": null,
     "saveStat": null,
     "damage": null,
     "healing": null,
-    "scaling": {
-      "manaCostIncrease": 30,
-      "damageIncrease": {
-        "modMultiplier": 1,
-        "flat": 0,
-        "dice": null
-      }
-    },
-    "description": "You create a gate (a floating circle of magic, marked with glyphs), that stands vertically, being 6 ft in diameter. All spells you cast that travel through the gate gain the following benefits: -their range is increased by 30 ft; -their aoe range is increased by 10 ft (if they were aoe to begin with); -enemies subtract [spell modifier] from their saving throws; -you add [3 x spell modifier] damage to each spell;",
+    "scaling": null,
+    "description": "Create a vertical magical gate within range, a floating circle 6 ft in diameter. Spells you cast that travel through the gate are temporarily disassembled and modified. Choose one modification: Saving Throw - a creature that passes its saving throw against the spell still suffers half of the spell's effect; Armor Penetration - the spell gains the Ignore Armor property; Repulsion - the spell pushes affected targets back 20 ft; Extended Reach - double the spell's range; Arcane Transference - the spell additionally applies the Arcane Symbol placed in Gate of the sorcerer's Arcana Slot when the gate was created, without spending additional Empowerment stacks. The gate remains for the duration or until your concentration ends. Arcana slots: anima.",
     "tags": [
-      "buff",
-      "aoe"
+      "buff"
     ]
   },
   {
@@ -671,7 +689,7 @@
     "classId": "sorcerer",
     "level": 3,
     "apCost": 0,
-    "manaCost": 100,
+    "manaCost": 55,
     "range": "90 ft",
     "components": [
       "V",
@@ -685,76 +703,42 @@
     "saveStat": null,
     "damage": null,
     "healing": null,
-    "scaling": null,
-    "description": "You attempt to prevent the casting of a spell a foe is trying to cast. You contest your foe on a spell check ([1d20 + spell modifier + 5*spell level], spell level for you is the level of the counterspell spell, and for your foe the level of the spell they were casting). On a win or tie the spell fails (but the ap and mana are consumed from your opponent).",
+    "scaling": {
+      "manaCostIncrease": 25
+    },
+    "description": "Reaction. When a creature within range attempts to cast a spell, you may interrupt it before the spell resolves. Make a contested spell check against the caster; both creatures roll [1d20 + spell modifier + 5 x spell level]. For your check, use the level at which you cast Counterspell (casting it at a higher level raises it); for the opposing caster's check, use the level of the spell being interrupted. If your result equals or exceeds the opposing caster's result, the spell fails. The opposing caster still consumes the AP and mana required for the attempted casting.",
     "isReaction": true,
     "tags": [
       "utility"
     ]
   },
   {
-    "id": "wave-of-magic",
-    "name": "Wave of magic",
+    "id": "shield-of-will",
+    "name": "Shield of will",
     "classId": "sorcerer",
     "level": 3,
-    "apCost": 4,
-    "manaCost": 140,
+    "apCost": 6,
+    "manaCost": 110,
     "range": "self",
     "components": [
       "V",
       "S"
     ],
-    "duration": null,
+    "duration": "up to 3 rounds",
     "concentration": false,
-    "channeling": false,
-    "damageType": "pure",
-    "attackType": null,
-    "saveStat": "dex",
-    "damage": {
-      "modMultiplier": 3,
-      "flat": 44,
-      "dice": "6d12"
-    },
-    "healing": null,
-    "scaling": {
-      "manaCostIncrease": 70,
-      "damageIncrease": {
-        "modMultiplier": 1,
-        "flat": 6,
-        "dice": "2d12"
-      }
-    },
-    "description": "You cast forth (from you in a direction) a wave of magic energy. The wave is 20 ft wide and travels for 100 ft. All creatures in its path must succeed on a dex saving throw or take [3 x spell modifier + 44 + 6d12] pure damage.",
-    "tags": [
-      "damage",
-      "aoe",
-      "pure"
-    ]
-  },
-  {
-    "id": "swift-portal",
-    "name": "Swift portal",
-    "classId": "sorcerer",
-    "level": 3,
-    "apCost": 1,
-    "manaCost": 150,
-    "range": "60 ft",
-    "components": [
-      "V",
-      "S"
-    ],
-    "duration": null,
-    "concentration": false,
-    "channeling": false,
+    "channeling": true,
     "damageType": null,
     "attackType": null,
     "saveStat": null,
     "damage": null,
     "healing": null,
-    "scaling": null,
-    "description": "You create a portal for a second, so you can pass through it and reach an unoccupied space within range.",
+    "scaling": {
+      "manaCostIncrease": 50,
+      "description": "+[2 x spell modifier + 53 + 4d4] temporary HP"
+    },
+    "description": "While channeling this spell, gain [6 x spell modifier + 137 + 12d4] temporary HP. The shield remains active only while you continue channeling; when the channel ends, any temporary HP granted by this spell immediately disappear. At higher levels: +[2 x spell modifier + 53 + 4d4] temporary HP per additional spell level. Arcana slots: idem.",
     "tags": [
-      "utility"
+      "defense"
     ]
   },
   {
@@ -763,13 +747,13 @@
     "classId": "sorcerer",
     "level": 3,
     "apCost": 2,
-    "manaCost": 100,
+    "manaCost": 50,
     "range": "60 ft",
     "components": [
       "V",
       "S"
     ],
-    "duration": "10 min(10 years if stored)",
+    "duration": "10 minutes (10 years if stored)",
     "concentration": false,
     "channeling": false,
     "damageType": null,
@@ -778,7 +762,7 @@
     "damage": null,
     "healing": null,
     "scaling": null,
-    "description": "7)Hologram Cost: 2 ap Range: 60 ft Requirements:V, S Duration:10 min(10 years if stored) Mana: 100 You can create a hologram (or store one, see below) originating from a point or object within range. The hologram looks like an object or being of your choice, that can fit in a 10 ft size cube. The hologram can make sounds. If the hologram is of a humanoid, it can speak what you telepathically commend it (whilst you are in range). You can store a hologram into an object, and name a trigger that will activate it (can be activated multiple times). The hologram can speak a predetermined speech. You can also train it to answer questions (by manually stating that to a certain question that you speak, the answer that should be given is one that you speak; the hologram can detect similar questions that have the same meaning).",
+    "description": "Create a hologram originating from a point or object within range. It can resemble an object or creature of your choice, provided it fits within a 10 ft sided cube. The hologram can produce sounds. If it resembles a humanoid, it can speak words you communicate to it telepathically while you remain within range. You may instead store the hologram within an object, specifying a condition that causes it to activate; a stored hologram can remain for up to 10 years and may be activated multiple times. You can program the hologram to deliver a predetermined speech or to respond to questions: provide a spoken question and the answer it should give, and it can recognize questions with similar meanings and respond accordingly.",
     "tags": [
       "utility"
     ]
@@ -789,7 +773,7 @@
     "classId": "sorcerer",
     "level": 3,
     "apCost": 4,
-    "manaCost": 100,
+    "manaCost": 50,
     "range": "30 ft",
     "components": [
       "V",
@@ -804,35 +788,9 @@
     "damage": null,
     "healing": null,
     "scaling": null,
-    "description": "You can move an object considering Int as your carrying stat, and you double your modifier for it. You don't have to physically move the object, you can move it with a translucent, but visible link from a point within range to another point within range.",
+    "description": "Move an object within 30 ft of you, using Int as your carrying attribute and doubling its modifier for determining carrying capacity. The object moves at your movement speed and may be moved in any direction, including vertically, provided it remains within 30 ft of you; you may move alongside it to transport it farther. This spell generally follows the same restrictions as physically moving an object; whether you can manipulate an object being held or carried by another creature is determined by the DM. A translucent magical connection remains visible between you and the object while it moves.",
     "tags": [
       "movement"
-    ]
-  },
-  {
-    "id": "magic-exposure",
-    "name": "Magic exposure",
-    "classId": "sorcerer",
-    "level": 4,
-    "apCost": 0,
-    "manaCost": 100,
-    "range": "self",
-    "components": [
-      "V",
-      "S"
-    ],
-    "duration": null,
-    "concentration": false,
-    "channeling": false,
-    "damageType": null,
-    "attackType": null,
-    "saveStat": null,
-    "damage": null,
-    "healing": null,
-    "scaling": null,
-    "description": "The next spell you cast will ignore resistance of the target (resistance, not immune etc.).",
-    "tags": [
-      "defense"
     ]
   },
   {
@@ -840,38 +798,157 @@
     "name": "Portals of silence",
     "classId": "sorcerer",
     "level": 4,
-    "apCost": 3,
-    "manaCost": 150,
+    "apCost": 6,
+    "manaCost": 160,
     "range": "60 ft",
     "components": [
       "V",
       "S"
     ],
-    "duration": "1 min",
+    "duration": "up to 1 minute",
     "concentration": true,
     "channeling": false,
     "damageType": "pure",
     "attackType": null,
     "saveStat": "const",
-    "halfDamageOnSave": true,
     "damage": {
       "modMultiplier": 4,
-      "flat": 21,
-      "dice": "4d8"
+      "flat": 34,
+      "dice": "7d8"
     },
     "healing": null,
     "scaling": {
-      "manaCostIncrease": 30,
+      "manaCostIncrease": 35,
       "damageIncrease": {
         "modMultiplier": 1,
-        "flat": 5,
-        "dice": "1d8"
-      }
+        "flat": 9,
+        "dice": "2d8"
+      },
+      "description": "+[1] Silenced stack"
     },
-    "description": "You open two portals (so that they are both in range and that they are 20 ft apart). A ray of magic is launched from one and into the other. All creatures hit by the ray must succeed roll a const saving throw. On a fail, a creature takes [4 x spell modifier + 21 + 4d8] pure damage and is silenced until the start of your next turn. On a success they only take half damage. The portals (and ray) remain there for the duration. All creatures that start their turn in the ray must repeat the saving throw or be silenced for 1 turn. While a creature stands in the ray they are silenced, but the silence ends when they exit the area if they succeeded the saving throw that turn.",
+    "description": "Create two magical portals within range, positioned 20 ft apart. A continuous ray of magic travels from one portal into the other. All creatures caught in the ray when it appears must make a Const saving throw. On a failure, they take [4 x spell modifier + 34 + 7d8] pure damage and receive [4] Silenced stacks. The portals and their connecting ray remain for the duration; any creature that ends its turn within the ray must repeat the saving throw or suffer the effect again. While standing in the ray, a creature is considered Silenced, independently of any Silenced stacks it has accumulated. At higher levels: also +[1] Silenced stack per additional spell level. Arcana slots: manifestation, source, dominion, anima.",
     "tags": [
       "damage",
       "control",
+      "aoe",
+      "pure"
+    ]
+  },
+  {
+    "id": "ray-of-zari",
+    "name": "Ray of Zari",
+    "classId": "sorcerer",
+    "level": 4,
+    "apCost": 3,
+    "manaCost": 80,
+    "range": "90 ft",
+    "components": [
+      "V",
+      "S"
+    ],
+    "duration": null,
+    "concentration": false,
+    "channeling": false,
+    "damageType": "pure",
+    "attackType": null,
+    "saveStat": "dex",
+    "damage": {
+      "modMultiplier": 4,
+      "flat": 67,
+      "dice": "8d12"
+    },
+    "healing": null,
+    "scaling": {
+      "manaCostIncrease": 25,
+      "damageIncrease": {
+        "modMultiplier": 1,
+        "flat": 13,
+        "dice": "3d12"
+      }
+    },
+    "description": "Choose a creature within range. It must make a Dex saving throw. On a failure, it takes [4 x spell modifier + 67 + 8d12] pure damage. When casting this spell, you may spend 1 additional AP or 40 additional mana to choose a different type of saving throw for the target. Arcana slots: manifestation, source, corpus, anima.",
+    "tags": [
+      "damage",
+      "pure"
+    ]
+  },
+  {
+    "id": "energy-blast",
+    "name": "Energy blast",
+    "classId": "sorcerer",
+    "level": 4,
+    "apCost": 3,
+    "manaCost": 80,
+    "range": "20 ft",
+    "components": [
+      "V",
+      "S"
+    ],
+    "duration": null,
+    "concentration": false,
+    "channeling": false,
+    "damageType": "pure",
+    "attackType": null,
+    "saveStat": "const",
+    "damage": {
+      "modMultiplier": 4,
+      "flat": 31,
+      "dice": "3d10"
+    },
+    "healing": null,
+    "scaling": {
+      "manaCostIncrease": 25,
+      "damageIncrease": {
+        "modMultiplier": 1,
+        "flat": 8,
+        "dice": "1d10"
+      }
+    },
+    "description": "All enemies within 20 ft of you must make a Const saving throw. On a failure, they take [4 x spell modifier + 31 + 3d10] pure damage. For the remainder of your turn, the damage of your abilities is increased by the damage dealt through Energy blast. This enhancement counts as an Empowered effect for stacking and dispelling purposes. Arcana slots: corpus, anima, idem.",
+    "tags": [
+      "damage",
+      "buff",
+      "aoe",
+      "pure"
+    ]
+  },
+  {
+    "id": "magic-flame",
+    "name": "Magic flame",
+    "classId": "sorcerer",
+    "level": 4,
+    "apCost": 4,
+    "manaCost": 105,
+    "range": "60 ft",
+    "components": [
+      "V",
+      "S"
+    ],
+    "duration": null,
+    "concentration": false,
+    "channeling": false,
+    "damageType": "pure",
+    "attackType": "rangedSpellAttack",
+    "saveStat": null,
+    "damage": {
+      "modMultiplier": 4,
+      "flat": 65,
+      "dice": "5d8"
+    },
+    "healing": null,
+    "scaling": {
+      "manaCostIncrease": 35,
+      "damageIncrease": {
+        "modMultiplier": 1,
+        "flat": 17,
+        "dice": "2d8"
+      },
+      "description": "+[spell modifier + 4 + 2d6] explosion damage"
+    },
+    "description": "Choose a creature within range and make a ranged spell attack. On a hit, the target takes [4 x spell modifier + 65 + 5d8] pure damage. The bolt then explodes, affecting all creatures within 5 ft of the target, including the target itself: each takes [4 x spell modifier + 24 + 4d6] fire damage, reduced by armor as normal. The explosion occurs even if the initial attack misses. Manifestation and Source Arcana Slots apply only to the initial attack, while Dominion applies only to the explosion. At higher levels: also +[spell modifier + 4 + 2d6] explosion damage per additional spell level. Arcana slots: manifestation, source, dominion.",
+    "tags": [
+      "damage",
+      "debuff",
       "aoe",
       "pure"
     ]
@@ -888,7 +965,7 @@
       "V",
       "S"
     ],
-    "duration": null,
+    "duration": "1 hour",
     "concentration": false,
     "channeling": true,
     "damageType": null,
@@ -897,20 +974,21 @@
     "damage": null,
     "healing": null,
     "scaling": null,
-    "description": "After 1 hour of channeling you can mark a place or building as your obelisk. As long as you have an obelisk marked, after 1 hour of channeling you and up to [spell modifier] other willing creatures within 30 ft of you can be teleported to the currently marked obelisk.",
+    "description": "After channeling for 1 hour, mark a place or building as your Obelisk of safety. You may have only one marked location at a time; marking a new location replaces the previous one. While you have a marked obelisk, you may channel this spell for 1 hour to teleport yourself and up to [spell modifier] additional willing creatures within 30 ft of you to the marked location.",
     "tags": [
       "movement",
+      "ritual",
       "aoe"
     ]
   },
   {
-    "id": "ray-of-zari",
-    "name": "Ray of Zari",
+    "id": "swift-portal",
+    "name": "Swift portal",
     "classId": "sorcerer",
     "level": 4,
-    "apCost": 3,
-    "manaCost": 155,
-    "range": "90 ft",
+    "apCost": 2,
+    "manaCost": 120,
+    "range": "60 ft",
     "components": [
       "V",
       "S"
@@ -918,106 +996,15 @@
     "duration": null,
     "concentration": false,
     "channeling": false,
-    "damageType": "pure",
+    "damageType": null,
     "attackType": null,
     "saveStat": null,
-    "damage": {
-      "modMultiplier": 4,
-      "flat": 61,
-      "dice": "4d12"
-    },
+    "damage": null,
     "healing": null,
-    "scaling": {
-      "manaCostIncrease": 50,
-      "damageIncrease": {
-        "modMultiplier": 1,
-        "flat": 9,
-        "dice": "1d12"
-      }
-    },
-    "description": "You cast a ray of magic energy from the sky to hit a foe within range. The target must succeed on a [X] saving throw or take [4 x spell modifier + 61 + 4d12] pure damage. You can consume 1 more ap or 50 more mana to choose the type of saving throw required (standard is Dex).",
+    "scaling": null,
+    "description": "Create a portal that lasts for a brief moment, allowing you to pass through it and emerge in an unoccupied space within 60 ft of you.",
     "tags": [
-      "damage",
-      "pure"
-    ]
-  },
-  {
-    "id": "energy-blast",
-    "name": "Energy blast",
-    "classId": "sorcerer",
-    "level": 4,
-    "apCost": 3,
-    "manaCost": 160,
-    "range": "30 ft",
-    "components": [
-      "V",
-      "S"
-    ],
-    "duration": null,
-    "concentration": false,
-    "channeling": false,
-    "damageType": "force",
-    "attackType": null,
-    "saveStat": "const",
-    "halfDamageOnSave": true,
-    "damage": {
-      "modMultiplier": 4,
-      "flat": 22,
-      "dice": "4d10"
-    },
-    "healing": null,
-    "scaling": {
-      "manaCostIncrease": 50,
-      "damageIncrease": {
-        "modMultiplier": 1,
-        "flat": 3,
-        "dice": "1d10"
-      }
-    },
-    "description": "You unleash a wave of magical energy from you. All enemies within range must roll a Const saving throw, taking [4 x spell modifier + 22 + 4d10] force damage on a fail, or half as much on a success.",
-    "tags": [
-      "damage",
-      "aoe",
-      "force"
-    ]
-  },
-  {
-    "id": "splitting-death",
-    "name": "Splitting death",
-    "classId": "sorcerer",
-    "level": 4,
-    "apCost": 4,
-    "manaCost": 165,
-    "range": "30 ft",
-    "components": [
-      "V",
-      "S"
-    ],
-    "duration": null,
-    "concentration": false,
-    "channeling": false,
-    "damageType": "pure",
-    "attackType": null,
-    "saveStat": "dex",
-    "halfDamageOnSave": true,
-    "damage": {
-      "modMultiplier": 4,
-      "flat": 46,
-      "dice": "8d10"
-    },
-    "healing": null,
-    "scaling": {
-      "manaCostIncrease": 70,
-      "damageIncrease": {
-        "modMultiplier": 1,
-        "flat": 6,
-        "dice": "2d10"
-      }
-    },
-    "description": "You cast a bolt on a target within range. The target must roll a Dex saving throw, taking [4 x spell modifier + 46 + 8d10] pure damage on a fail, or half as much on a success. The bolt then splits into 2, one going left, one right, making 90 degrees angles from the original (doar uitativa drq la vel’koz Q din lol). The 2 splitted bolts can travel at most 15 feet. If the bolt hits 3 targets roll 1d20. On a 11 and above the mana cost is refunded. If all 3 of the targets also fail the saving throw half the ap cost is refunded.",
-    "tags": [
-      "damage",
-      "pure"
+      "utility"
     ]
   },
   {
@@ -1041,7 +1028,7 @@
     "damage": null,
     "healing": null,
     "scaling": null,
-    "description": "You can create an object that fits in a 5 ft-side cube. The object must be a general, common use (it cannot be magic, currency, chemical components etc). If you create a weapon with this spell it is always a level 1 weapon.",
+    "description": "Create an ordinary, nonmagical object that fits within a cube measuring 5 ft on each side. The object must serve a common, practical purpose. You cannot create currency, magical objects, chemical components, or other restricted materials. Weapons created through this spell are always level 1 weapons.",
     "tags": [
       "utility"
     ]
@@ -1052,13 +1039,13 @@
     "classId": "sorcerer",
     "level": 5,
     "apCost": 1,
-    "manaCost": 200,
+    "manaCost": 100,
     "range": "self",
     "components": [
       "V",
       "S"
     ],
-    "duration": "1 min",
+    "duration": "1 minute",
     "concentration": false,
     "channeling": false,
     "damageType": null,
@@ -1067,62 +1054,9 @@
     "damage": null,
     "healing": null,
     "scaling": null,
-    "description": "You learn the ins and outs of the last spell cast on you (or that you got damaged/affected by). This spell is added to your known and prepared spells for the duration (in place of Fathom magic). You can at any point give up the spell and have Fathom magic return to your spell pool. You can cast the spell with your spell modifier. The spell must be of a level of magic you have already unlocked, but you can cast it with any suitable spell slot (if you can cast spells of 6th level and below, and you steal a 4th level spell, you can cast it as a 4,5 or 6th level spell).",
+    "description": "Choose the most recent spell that targeted you or whose effects damaged or otherwise affected you. You temporarily learn and prepare that spell, replacing Fathom magic in your known and prepared spells for the duration. The copied spell must be of a spell level you have already unlocked. You cast it using your own spell modifier and may cast it at any spell level available to you, provided it is not below the spell's original level. You may relinquish the copied spell at any time, immediately returning Fathom magic to your spell repertoire. When the duration ends, the copied spell is lost and Fathom magic returns.",
     "tags": [
       "utility"
-    ]
-  },
-  {
-    "id": "identify",
-    "name": "Identify",
-    "classId": "sorcerer",
-    "level": 5,
-    "apCost": 2,
-    "manaCost": 200,
-    "range": "15 ft",
-    "components": [
-      "V",
-      "S"
-    ],
-    "duration": null,
-    "concentration": false,
-    "channeling": false,
-    "damageType": null,
-    "attackType": null,
-    "saveStat": null,
-    "damage": null,
-    "healing": null,
-    "scaling": null,
-    "description": "You detect the origins and general knowledge about a magic object or spell that are not hidden by a spell of a higher level.",
-    "tags": [
-      "utility"
-    ]
-  },
-  {
-    "id": "circle-of-focus",
-    "name": "Circle of focus",
-    "classId": "sorcerer",
-    "level": 5,
-    "apCost": 2,
-    "manaCost": 220,
-    "range": "self",
-    "components": [
-      "V",
-      "S"
-    ],
-    "duration": "3 turns",
-    "concentration": true,
-    "channeling": false,
-    "damageType": null,
-    "attackType": null,
-    "saveStat": null,
-    "damage": null,
-    "healing": null,
-    "scaling": null,
-    "description": "You create a circle of magic power centered on you, having a 30 ft radius. All creatures (including enemies) standing in the area have their mana/energy/etc. resource costs reduced by half.",
-    "tags": [
-      "debuff",
-      "aoe"
     ]
   },
   {
@@ -1131,7 +1065,7 @@
     "classId": "sorcerer",
     "level": 5,
     "apCost": 4,
-    "manaCost": 275,
+    "manaCost": 140,
     "range": "90 ft",
     "components": [
       "V",
@@ -1145,19 +1079,19 @@
     "saveStat": null,
     "damage": {
       "modMultiplier": 5,
-      "flat": 98,
-      "dice": "5d12"
+      "flat": 64,
+      "dice": "10d12"
     },
     "healing": null,
     "scaling": {
-      "manaCostIncrease": 65,
+      "manaCostIncrease": 35,
       "damageIncrease": {
         "modMultiplier": 1,
-        "flat": 15,
-        "dice": "1d12"
+        "flat": 17,
+        "dice": "2d12"
       }
     },
-    "description": "You throw a bolt of magic energy at a target within range. Make a ranged spell attack on a target within range. On a hit the target takes [5 x spell modifier + 98 + 5d12] pure damage. If your Int is higher than your foe’s the attack automatically hits and deals true damage.",
+    "description": "Make a ranged spell attack against a creature within range. On a hit, the target takes [5 x spell modifier + 64 + 10d12] pure damage. If your Int score is higher than the target's, the attack automatically hits and deals true damage instead. Arcana slots: manifestation, source, anima.",
     "tags": [
       "damage",
       "pure"
@@ -1168,8 +1102,8 @@
     "name": "Arcana blast",
     "classId": "sorcerer",
     "level": 5,
-    "apCost": 3,
-    "manaCost": 215,
+    "apCost": 5,
+    "manaCost": 175,
     "range": "60 ft",
     "components": [
       "V",
@@ -1184,19 +1118,19 @@
     "halfDamageOnSave": true,
     "damage": {
       "modMultiplier": 5,
-      "flat": 37,
-      "dice": "5d8"
+      "flat": 85,
+      "dice": "15d8"
     },
     "healing": null,
     "scaling": {
       "manaCostIncrease": 50,
       "damageIncrease": {
         "modMultiplier": 1,
-        "flat": 5,
-        "dice": "1d8"
+        "flat": 23,
+        "dice": "2d8"
       }
     },
-    "description": "You create a blast of magic centered on a point within range. All creatures within 20 ft must roll a dex saving throw, taking [5 x spell modifier + 37 + 5d8] pure damage on a fail, or half as much on a success. Targets with int lower then your have disadvantage on the saving throw, but those with higher int have advantage.",
+    "description": "Choose a point within range. All creatures within a 20 ft radius of that point must make a Dex saving throw, taking [5 x spell modifier + 85 + 15d8] pure damage on a failed save, or half as much on a successful save. Creatures with an Int score lower than yours have disadvantage on this saving throw; creatures with a higher Int score have advantage; equal Int saves normally. Arcana slots: manifestation, source, dominion, anima.",
     "tags": [
       "damage",
       "debuff",
@@ -1205,18 +1139,74 @@
     ]
   },
   {
-    "id": "gate-of-teleportation",
-    "name": "Gate of teleportation",
+    "id": "arcane-interference",
+    "name": "Arcane interference",
     "classId": "sorcerer",
     "level": 5,
     "apCost": 1,
-    "manaCost": 220,
-    "range": "30 ft",
+    "manaCost": 50,
+    "range": "90 ft",
     "components": [
       "V",
       "S"
     ],
-    "duration": "24 hours",
+    "duration": "up to 1 minute",
+    "concentration": true,
+    "channeling": false,
+    "damageType": null,
+    "attackType": null,
+    "saveStat": null,
+    "damage": null,
+    "healing": null,
+    "scaling": {
+      "manaCostIncrease": 10,
+      "description": "The maximum possible reduction increases naturally with the spell level"
+    },
+    "description": "When you cast this spell, roll 1d4 and add the spell's level; choose a reduction value between 1 and the result. All spellcasters within 90 ft of you at the moment of casting, including yourself, have their spell modifier, spell attack modifier, and spell save DC reduced by the chosen amount. Affected creatures remain under this effect for the entire duration, regardless of how far they subsequently move from you; creatures entering the original range after the spell is cast are unaffected. The reductions apply directly to each value (not multiple times through recalculation of derived statistics), and none of these values can be reduced below 0. The effect ends when the duration expires or your concentration ends.",
+    "tags": [
+      "debuff"
+    ]
+  },
+  {
+    "id": "circle-of-focus",
+    "name": "Circle of focus",
+    "classId": "sorcerer",
+    "level": 5,
+    "apCost": 2,
+    "manaCost": 110,
+    "range": "self",
+    "components": [
+      "V",
+      "S"
+    ],
+    "duration": "up to 3 rounds",
+    "concentration": true,
+    "channeling": false,
+    "damageType": null,
+    "attackType": null,
+    "saveStat": null,
+    "damage": null,
+    "healing": null,
+    "scaling": null,
+    "description": "Create a magical circle centered on your position, extending 30 ft in every direction. The circle remains fixed at its original location and does not move with you. For the duration, all creatures within the circle, including enemies, have their mana costs halved, rounded up; this reduction applies before effects considering mana cost trigger, such as Mana Burst. It applies to the mana costs of spells and abilities, but does not reduce Energy, Curses, limited uses, or other resources.",
+    "tags": [
+      "debuff",
+      "aoe"
+    ]
+  },
+  {
+    "id": "identify",
+    "name": "Identify",
+    "classId": "sorcerer",
+    "level": 5,
+    "apCost": 2,
+    "manaCost": 150,
+    "range": "15 ft",
+    "components": [
+      "V",
+      "S"
+    ],
+    "duration": null,
     "concentration": false,
     "channeling": false,
     "damageType": null,
@@ -1225,11 +1215,36 @@
     "damage": null,
     "healing": null,
     "scaling": null,
-    "description": "6)Gate of teleportation Cost: 1 ap Range: 30 ft Requirements:V, S Duration:24 hours Mana: 220 After 1 minute of channelling you create a gate that can teleport WILLING creatures to another plane (that you choose when you cast the spell) that borders the mortal plane. You and other creatures using this spell are only teleported to the other planes as spectres. You can move and talk,but are unable to deal damage, cast spells, and any damage taken will teleport you back to the original plane. If this happens to you the portal instantly closes, and all creatures still roaming there remain trapped as spectres (unless you cast the spell again, go to the plane, find them and bring them back). You must return by the end of the duration (alongside all other creatures) or be trapped in the plane. RETURNING: a “second” gate is created at your point of arrival on the other plane. You must pass through it to return to the original plane unharmed.",
+    "description": "Choose a magical object or spell within range. You learn its magical origins, general nature, and relevant information about its properties or effects. This spell cannot reveal information concealed by a spell of a higher level than the level at which Identify was cast.",
     "tags": [
-      "movement",
-      "ritual",
-      "aoe"
+      "utility"
+    ]
+  },
+  {
+    "id": "arcane-denial",
+    "name": "Arcane denial",
+    "classId": "sorcerer",
+    "level": 5,
+    "apCost": 0,
+    "manaCost": 150,
+    "range": "self",
+    "components": [
+      "V",
+      "S"
+    ],
+    "duration": null,
+    "concentration": false,
+    "channeling": false,
+    "damageType": null,
+    "attackType": null,
+    "saveStat": null,
+    "damage": null,
+    "healing": null,
+    "scaling": null,
+    "description": "Reaction. Whenever you are targeted by an ability, or would be affected by one, you may cast Arcane denial before its effects are resolved. Choose one of the following positive effects: Warded (1) or Block (1). The chosen effect may protect you against the triggering ability and expires immediately after that ability has finished resolving. Arcana slots: idem.",
+    "isReaction": true,
+    "tags": [
+      "defense"
     ]
   },
   {
@@ -1238,7 +1253,7 @@
     "classId": "sorcerer",
     "level": 5,
     "apCost": 3,
-    "manaCost": 220,
+    "manaCost": 200,
     "range": "20 ft",
     "components": [
       "V",
@@ -1253,7 +1268,7 @@
     "damage": null,
     "healing": null,
     "scaling": null,
-    "description": "You attempt to create or dispell a magic seal on an object, area, surface, etc. The area is protected/cannot be opened/is immune to harm etc. as you choose when creating the seal (if it makes sense). Only a spell of a bigger level can dispel this. If you want to dispel the seal this spell’s cast level must be higher than the seal’s level. You must succeed on an Int check against the seal spell DC. If you know the origins, caster, etc. (details) of the seal you automatically succeed. If this spell failed once on a seal, it cannot succeed on further attempts.",
+    "description": "When casting this spell, choose to either create or dispel a magical seal. Creating: choose an object, surface, or area within range and place a magical seal upon it, determining its protective purpose (preventing something from being opened, protecting it from damage, rendering it immune to harm, or another appropriate protection, subject to the GM's judgment). The seal remains active indefinitely, until dispelled. Dispelling: attempt to dispel an existing magical seal within range. The level at which you cast Magic seal must be higher than the level of the seal. Make one Arcana check and multiply the result by 2; if it equals or exceeds the seal's spell save DC, the seal is dispelled. If you know sufficient information about the seal (its origin, creator, or magical structure), you automatically succeed, provided you meet the spell-level requirement. If your attempt to dispel a particular seal fails, further attempts by you to dispel that seal automatically fail.",
     "tags": [
       "defense"
     ]

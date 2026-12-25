@@ -163,8 +163,12 @@ public class EffectApplicationEngine {
             return true;
         }
 
-        // 2. Warded — negates one incoming negative application per stack (Guide p.14).
+        // 2. Warded — one stack prevents one whole negative application, however many stacks
+        //    it carries; each distinct effect is its own application; effects and stacks the
+        //    target already has stay (Guide "Warded (X)", 2026-12-25 text).
         //    Checked after hard immunities so an immune target doesn't waste a ward stack.
+        //    ponytail: the ward is always spent. The Guide lets the player choose when the
+        //    incoming stacks would stay dormant — add a per-character choice if that is wanted.
         if (def.isNegative()) {
             var warded = findFirst(target, "warded");
             if (warded != null && warded.getStacks() >= 1) {

@@ -48,7 +48,7 @@ class LevelUpTest {
         c.setRaceId("human");
         c.setStats(new Stats(9, 12, 15, 17, 12, 10, 8));
         c.setHp(new HitPoints(100, 100, 0));
-        c.setMana(new ManaPool(200, 200));
+        c.setMana(new ManaPool(360, 360)); // 90 per level × 4
         c.setAp(new ActionPoints(6, 6, 10));
         c.getKnownSpells().add("magic-bolt");
         c.getTalents().add("luck-crafter");
@@ -83,9 +83,9 @@ class LevelUpTest {
                     null, List.of("veil-crevasse"), null, "active", true))); // level-2 spell, learnable at 5
 
             assertThat(response.snapshot().level()).isEqualTo(5);
-            // sorcerer: manaPerLevel (50 + 25) per level × 5 = 375 (was 200 at level 4)
-            assertThat(response.snapshot().mana().max()).isEqualTo(375);
-            assertThat(response.snapshot().mana().current()).isEqualTo(375); // current rises too
+            // sorcerer: manaPerLevel (90 + 25) per level × 5 = 575 (was 360 at level 4)
+            assertThat(response.snapshot().mana().max()).isEqualTo(575);
+            assertThat(response.snapshot().mana().current()).isEqualTo(575); // current rises too
 
             // a level-3 spell is learnable at 5 (access = 3): re-check the validator accepts it
             var again = repo.findById("sorc").orElseThrow();
@@ -102,7 +102,7 @@ class LevelUpTest {
 
             var damage = progression.levelUp("sorc", new LevelUpRequest(new LevelUpRequest.Choices(
                     null, List.of("veil-crevasse"), null, "active", false)));
-            assertThat(damage.snapshot().mana().max()).isEqualTo(250); // 50 × 5, no mana pick
+            assertThat(damage.snapshot().mana().max()).isEqualTo(450); // 90 × 5, no mana pick
 
             barbarian(4);
             assertThatThrownBy(() -> progression.levelUp("barb", new LevelUpRequest(

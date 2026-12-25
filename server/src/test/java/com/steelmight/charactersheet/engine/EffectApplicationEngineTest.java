@@ -302,6 +302,19 @@ class EffectApplicationEngineTest {
             assertThat(instances("taunted")).hasSize(1); // fourth negative lands
         }
 
+        /** Guide "Warded (X)": one stack stops a whole application; what is already there stays. */
+        @Test
+        void wardedStopsAnActivationButLeavesExistingStacksAlone() {
+            engine.apply(character, app("poisoned", 2)); // dormant, below the threshold of 3
+            engine.apply(character, new EffectApplication("warded", "cleric", 1, 1, null));
+
+            var blocked = engine.apply(character, app("poisoned", 5)); // would activate
+
+            assertThat(blocked.getSteps()).anyMatch(s -> s.rule().equals("warded"));
+            assertThat(instances("poisoned").get(0).getStacks()).isEqualTo(2);
+            assertThat(instances("warded")).isEmpty(); // one stack for the whole application
+        }
+
         @Test
         void wardedIgnoresPositiveApplications() {
             engine.apply(character, new EffectApplication("warded", "cleric", 2, 1, null));

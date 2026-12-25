@@ -398,6 +398,13 @@
       },
       {
         "level": 2,
+        "name": "Divine Intervention - Burden of Weakness",
+        "type": "active",
+        "apCost": 0,
+        "description": "Free on your turn, or as a reaction when an enemy uses an ability to attack an ally: apply up to [your stack threshold] weakened stacks to yourself and twice that many to the triggering (or a chosen) enemy. You cannot use any Divine Intervention while still affected by a negative effect you inflicted on yourself this way."
+      },
+      {
+        "level": 2,
         "name": "Might of the Faithful",
         "type": "system",
         "description": "Charges equal to proficiency. Restored on rest. Can use feats multiple times per turn."
@@ -406,7 +413,14 @@
         "level": 4,
         "name": "Healing Grace",
         "type": "passive",
-        "description": "First heal per turn increased by [4d6], +2d6 per level. Can split among AoE targets or focus on one."
+        "description": "Once per turn, the first time you heal one or more creatures, increase the healing by [6d6], +3d6 for each level beyond 4. If the heal affects several creatures, split the bonus evenly or give it all to one."
+      },
+      {
+        "level": 8,
+        "name": "Divine Intervention - Burden of Decay",
+        "type": "active",
+        "apCost": 0,
+        "description": "Free on your turn, or as a reaction when an enemy uses a healing ability: apply up to [your stack threshold] decaying stacks to yourself and twice that many to the triggering (or a chosen) enemy. Same restriction as every Divine Intervention."
       },
       {
         "level": 8,
@@ -424,7 +438,7 @@
         "level": 10,
         "name": "Requital of the Devoted",
         "type": "active",
-        "description": "If all AP spent healing below-max-HP allies: gain free effect (Escape/Retaliate/Defend). 2 effects at 14, 3 at 17."
+        "description": "If you spend all your AP in a turn on healing abilities that restore HP to creatures below max HP, choose one free effect at the end of that turn: Escape (teleport up to 80 ft, no attacks of opportunity), Retaliate (cast 3 Sacred Bolts for free, at the average level of the healing spells you cast this turn, rounded up), or Defend (until the start of your next turn, halve all damage you take after armor and resistances, rounded up)."
       },
       {
         "level": 14,
@@ -795,15 +809,7 @@
     ],
     "rageScaling": {
       "acBonus": [
-        1,
-        1,
-        1,
-        1,
         2,
-        2,
-        2,
-        2,
-        3,
         3,
         3,
         3,
@@ -814,7 +820,15 @@
         5,
         5,
         5,
-        5
+        5,
+        6,
+        6,
+        6,
+        6,
+        7,
+        7,
+        7,
+        7
       ],
       "damageBonus": [
         1,
@@ -844,14 +858,14 @@
         "level": 1,
         "name": "Natural Defense",
         "type": "passive",
-        "description": "AC = 10 + DEX mod + CONST mod. PA and MA are 0."
+        "description": "While not wearing armor: AC = 10 + DEX mod + CONST mod. PA and MA are 0."
       },
       {
         "level": 1,
         "name": "Rage",
         "type": "active",
         "apCost": 0,
-        "description": "Advantage on STR saves/lifting. Resist physical damage. AC +X, STR weapon +Y damage (halved dual wield). 3 turns."
+        "description": "Expend 1 rage use (0 AP) to rage for 3 turns: advantage on STR saves and STR-based lifting checks, resistance to physical damage. Permanent level-1 choice - Ferocious Rage: Natural Defense AC +X and STR weapon attacks +[2 x level] damage; Unyielding Rage: AC +[X + 2] and STR weapon attacks +[level] damage. Dual wielding halves the bonus damage (rounded up). X = the Rage AC Increase table column."
       },
       {
         "level": 2,
@@ -875,7 +889,7 @@
         "level": 4,
         "name": "Frenzy Instincts (Minor)",
         "type": "choice",
-        "description": "Choose 1 per rage: Savage Accuracy, Hardened Rage, Provoking Presence, Mutilating Wrath."
+        "description": "Choose 1 per rage: Savage Accuracy (+3 to weapon attack rolls), Hardened Rage (+3 to the rage AC bonus), Provoking Presence ([3 x stack threshold] taunted stacks to enemies within 10 ft at the end of each of your turns), Mutilating Wrath (weapon attacks apply [3 x stack threshold] maimed stacks on hit)."
       },
       {
         "level": 5,
@@ -1016,25 +1030,25 @@
     "resourceType": "energy",
     "resourcePerLevel": [
       0,
-      10,
-      20,
-      20,
-      30,
-      40,
-      40,
-      50,
-      50,
-      60,
-      70,
-      70,
-      80,
-      80,
-      90,
-      100,
-      100,
-      110,
-      120,
-      120
+      150,
+      150,
+      150,
+      150,
+      150,
+      150,
+      150,
+      150,
+      150,
+      150,
+      150,
+      150,
+      150,
+      150,
+      150,
+      150,
+      150,
+      150,
+      150
     ],
     "maxEnergy": 150,
     "abilities": [
@@ -1060,7 +1074,7 @@
         "level": 2,
         "name": "Combat Maneuvers (Minor)",
         "type": "choice",
-        "description": "Choose 1 defensive (Parry/Block/Counterattack/Dodge) and 1 offensive (Whirlwind/Crippling Strike/Cull the Meek/Breaching Blow). Costs energy."
+        "description": "Choose 1 defensive (Parry/Block/Counterattack/Dodge) and 1 offensive (Whirlwind/Crippling Strike/Cull the Meek/Breaching Blow). Maneuvers cost energy: maximum 150, restored like mana on rests."
       },
       {
         "level": 4,
@@ -1091,13 +1105,13 @@
         "level": 14,
         "name": "Combat Maneuvers (Major Def)",
         "type": "choice",
-        "description": "Choose 1: Unfaltering Resolve, Impervious, Thrive on Pain. Cost 80 energy."
+        "description": "Choose 1: Unfaltering Resolve (death resist 3 rounds, 0 AP, 100 energy), Impervious (no new negative effects or stacks for 1 minute, 0 AP, 70 energy), Thrive on Pain (reaction: until your next turn all damage heals you instead, 85 energy)."
       },
       {
-        "level": 16,
+        "level": 14,
         "name": "Combat Maneuvers (Major Off)",
         "type": "choice",
-        "description": "Choose 1: Overwhelming Power, Overpower, Steel Hurricane. Cost 80 energy."
+        "description": "Choose 1: Overwhelming Power (on hit: stunned stacks = your level, 80 energy), Overpower (0 AP, 100 energy: for 3 rounds you have Empowered (0) against a creature within 60 ft and all damage you deal to it is true damage; add the Empowered value to each hit, then raise it by the damage dealt, cap 50 x level), Steel Hurricane (0 AP, 90 energy: auto-hit all enemies within 20 ft, closest first, for 1x / 2x / 3x... weapon damage; armor applies once per target)."
       },
       {
         "level": 20,
@@ -1735,7 +1749,7 @@
     "pathId": "rogue",
     "classId": "burglar",
     "name": "Burglar",
-    "hpPerLevel": 30,
+    "hpPerLevel": 25,
     "casterType": "none",
     "spellStat": null,
     "resourceType": null,
@@ -1756,13 +1770,19 @@
           "17": "9d8",
           "19": "10d8"
         },
-        "description": "Damaging a target from behind deals bonus damage. Can only trigger once per attack."
+        "description": "Hitting a creature with a weapon attack from behind (by its facing on the 8 grid directions; melee or ranged) deals bonus damage of the weapon's damage type. When dual wielding, once per pair of attacks (if the first misses, the second may carry it)."
       },
       {
         "level": 1,
         "name": "Experienced Thief",
         "type": "passive",
         "description": "Proficient in thievery (if already proficient, gain additional proficiency). Add proficiency value to thievery checks."
+      },
+      {
+        "level": 2,
+        "name": "Sabotage - Minor",
+        "type": "system",
+        "description": "Once per turn, when you hit with a weapon attack that benefits from Backstab and your off-hand is free: roll Thievery - the result is your Sabotage points (critical success doubles the dice, critical failure leaves 1 point; unspent points are lost). Spend them on: Vandalize (5: wounded [2d4] for 1 round, +1d4 at level 3 and every 2 levels after; extra purchases raise the value), Subversion (3: the next targeted ability it uses on its next turn hits a random eligible target), Scuttle (4: it cannot Disengage on its next turn), Cripple (2: -5 ft MS on its next turn)."
       },
       {
         "level": 2,
@@ -1778,9 +1798,21 @@
       },
       {
         "level": 4,
+        "name": "Grand Escape - Sidestep",
+        "type": "passive",
+        "description": "At the end of a turn in which you performed Sabotage, until the start of your next turn: +3 AC, +1 more if you kept unspent Sabotage points after applying at least one effect."
+      },
+      {
+        "level": 4,
         "name": "Evasion",
         "type": "active",
         "description": "Reaction: increase AC by proficiency for 1 attack. Requires medium or no armor. Uses: DEX modifier per short rest."
+      },
+      {
+        "level": 8,
+        "name": "Sabotage - Advanced",
+        "type": "system",
+        "description": "New Sabotage effects: Obstruction (6: the target's next ability fails but still consumes its AP and resources; the target is unaware), Undercut (8: [level / 2, rounded up] silenced stacks), Obfuscate (3: no reactions and no active searching for hidden creatures on its next turn)."
       },
       {
         "level": 8,
@@ -1790,16 +1822,9 @@
       },
       {
         "level": 10,
-        "name": "Elusive",
-        "type": "passive",
-        "description": "Successful saving throws against spells or attacks have no effect on you, even if the spell states otherwise."
-      },
-      {
-        "level": 13,
-        "name": "Sabotage",
-        "type": "active",
-        "apCost": 3,
-        "description": "Sleight of hand vs passive perception from backstab position. On success, target's next attack/spell has randomized outcome (d10: 1-4 fizzles, 5-7 hits ally, 8-9 backfires, 10 normal). Uses: DEX modifier per target."
+        "name": "Grand Escape - Elusive",
+        "type": "choice",
+        "description": "Whenever Grand Escape activates, also choose one until the start of your next turn: Warded (1), or Evasion (whenever you would take physical damage roll 1d4; on 3+ you take none of it)."
       },
       {
         "level": 14,
@@ -2186,7 +2211,7 @@
     "casterType": "major",
     "spellStat": "int",
     "resourceType": "mana",
-    "manaPerLevel": 50,
+    "manaPerLevel": 90,
     "manaIncreases": [
       25,
       25,
@@ -2210,49 +2235,43 @@
         "level": 2,
         "name": "Empower Magic - Apprentice",
         "type": "system",
-        "description": "Gain 1 Empowerment stack per 20 mana spent (after spell resolves). Persist between combats, lost on long rest. Spend stacks to empower spells: Intensify (+2d4 dmg), Safeguard (protect 1 creature), Prolong (+1 turn duration), Expand (+5ft diameter), Echo (duplicate targeted spell to extra target). All stack."
+        "description": "Gain 1 Empowerment stack per 5 mana spent (after the spell finishes casting); stacks persist between combats and are lost after a rest. Each sorcerer spell lists its Arcana Slots (Manifestation, Source, Dominion, Corpus, Anima, Idem): when casting, spend stacks to place one Arcane Symbol per slot; most can be raised in tier. Apprentice symbols: Intensify (Manifestation; +3d4 to one numerical value per tier; 2 stacks/tier), Mortal Plane (Source; damage becomes piercing; 1 stack per spell level), Safeguard (Dominion; chosen creatures are unaffected; tier 1 covers 1st-level spells, +1 spell level per tier; 3 stacks, +5 per extra tier), Reshape (Dominion; line -> cone, cone -> area, area +10 ft radius; tiers and cost as Safeguard), Pollute (Corpus; 1 poisoned stack/tier; 6/tier), Restrain (Corpus; 1 rooted stack/tier; 10/tier), Projection (Anima; 1 ethereal stack/tier; 10/tier), Haste (Idem; +10 ft MS until the end of your next round; 4 stacks, no stacking)."
       },
       {
         "level": 4,
         "name": "Mana Burst",
         "type": "passive",
-        "description": "When casting a spell, add half the mana spent (rounded up) as bonus damage to one damage instance of that spell."
-      },
-      {
-        "level": 4,
-        "name": "Meditation",
-        "type": "active",
-        "description": "During short rest, regain 1/4 total mana. Does not regenerate HP."
+        "description": "When casting a spell, add the mana spent on that casting as bonus damage to one damage instance of the spell (every creature hit by that instance benefits; a spell with several separate instances boosts only one)."
       },
       {
         "level": 8,
         "name": "Empower Magic - Adept",
         "type": "system",
-        "description": "Infuse spells with debuffs (cost doubled for multi-target spells). Options: Cursed (4 stacks, 7 emp), Ethereal (2 stacks, 5 emp), Silenced (2 stacks, 7 emp), Prone (2 stacks, 5 emp), Suffocating (3 stacks, 4 emp), Blinded (1 stack, 4 emp). All stack."
+        "description": "Adept Arcane Symbols: Echo (Manifestation; [2 x spell AP cost x spell level] stacks; cast the spell a second time for free with no other symbols - creatures affected by the first casting are immune), Elemental Plane (Source; [2 x spell level]; damage becomes fire, ice, lightning or poison), Shadow Plane (Source; [2 x spell level]; shadow, spectral or fire), Earthslide (Dominion; 10; the area permanently becomes difficult terrain), Blind (Corpus; 15 per blinded stack), Mute (Anima; 13 per silenced stack), Fright (Anima; 17 per terrified stack), Nullify (Idem; 20; Warded (1) for 3 rounds, no stacking)."
       },
       {
         "level": 10,
         "name": "Arcane Overflow",
         "type": "system",
-        "description": "After casting 7 different named spells, roll 1d4: Block(1) for 1 round, next damage ability deals double, Warded(1) for 1 round, or Hasted(2 AP, 20 MS) for 2 rounds. Required spell count decreases by 1 at level 11, then by 1 every 2 levels."
+        "description": "After casting 6 different spells, choose one: Immunity (you are Immune until the start of your next turn) or Empowerment (Empowered (x2) during your next turn). The count then resets."
       },
       {
         "level": 14,
         "name": "Empower Magic - Master",
         "type": "system",
-        "description": "Costs 100 mana. Options: Wild Spell (cast random d12 spell), Ethereal Spell (WILL save or halved physical/doubled magic dmg), Banishing Spell (WIS save or banished 1 min), Transport Spell (CHA save or teleported 30ft), Combusting Spell (targets explode for 6d10 fire in 5ft)."
+        "description": "Costs 100 mana. Options: Wild Spell (cast random d12 spell), Ethereal Spell (WILL save or halved physical/doubled magic dmg), Banishing Spell (WIS save or banished 1 min), Transport Spell (CHA save or teleported 30ft), Combusting Spell (targets explode for 6d10 fire in 5ft). (Old text - the doc marks it outdated; rewrite pending.)"
       },
       {
         "level": 16,
         "name": "Mana Burst (80/160)",
         "type": "passive",
-        "description": "Mana Burst can now spend 80 or 160 mana, dealing full mana spent as bonus damage."
+        "description": "Mana Burst can now spend 80 or 160 mana, dealing full mana spent as bonus damage. (Old text - the doc marks it outdated; rewrite pending.)"
       },
       {
         "level": 20,
         "name": "Absolute Knowledge",
         "type": "passive",
-        "description": "Double total mana. Mana Burst deals damage equal to full mana spent (not half)."
+        "description": "Double total mana. (Old text - the doc marks it outdated; rewrite pending.)"
       }
     ]
   },
@@ -2528,24 +2547,24 @@
         "type": "scaling",
         "values": {
           "1": 2,
-          "10": 4,
-          "16": 6,
-          "20": 8
+          "5": 3,
+          "9": 4,
+          "13": 5,
+          "17": 6
         },
-        "description": "Choose one damage type (light, spectral, or pure). Weapon attacks deal +X damage of that type. Bonus increases by X for each unholy tribe first kill (demon, wraith, undead, abomination, cursed-one)."
+        "description": "Choose one damage type (light, spectral, or pure). Weapon attacks deal +[proficiency bonus] damage of that type, +[proficiency bonus] more for each unholy tribe (demons, wraiths, undead, abominations, cursed-ones) whose first creature you have slain. Recalculated whenever your proficiency bonus increases."
       },
       {
         "level": 2,
-        "name": "Marks of Torment (1)",
+        "name": "Marks of Torment - Minor Marks",
         "type": "system",
-        "description": "Cast curses (1 curse, 1 AP, 30ft range, max 2 active). Spell DC = 8 + prof + WIS. Options: Mark of the Tormentor (triple Essence Drain dmg 1 min), Exhaustion (all AP used = prone; unused AP lost, 1 min), Haste (regain 1 AP per hit, max 3/turn, 1 min), Pursuit (double MS, must hit chosen target or rooted, advantage on attacks vs target, 1 min), Challenger (if target dies next round: full HP heal + double Essence Drain 1 min; if survives: stunned 1 round + 2d8*level true dmg)."
+        "description": "Mark creatures within 30 ft: 1 curse + 1 AP each (2 AP if the target already bears one of your marks); max 2 active, a third ends the oldest. Save DC = 8 + prof + WIS. Mark of the Tormentor (2 rounds: your Essence Drain damage against it is tripled), Exhaustion (1 min: when it ends its turn with all AP spent it is weakened for 1 round; unused AP are lost), Haste (1 min: regain 1 AP per hit on it, max 3/turn), Pursuit (1 min: your MS is doubled and you have advantage against it; rooted next turn if you fail to damage it on your turn), Challenger (if it dies before the end of the next round: heal for its max HP and deal double Essence Drain for 1 min; if it survives: you are stunned 1 round and take [2d8 x level] true damage)."
       },
       {
         "level": 4,
         "name": "Power Absorption (1)",
         "type": "choice",
-        "apCost": 1,
-        "description": "Absorb power from one unholy tribe (1/short rest, 1 min). Wraith: pass through 15cm walls, attack lower armor. Cursed-One: +7 melee dmg (+16 at 5/9/13/17). Abomination: telepathy 60ft, advantage on attacks vs creatures damaged by them. Demon: 1d12 fire + 1d12 shadow aura 5ft (doubles at 5/9/13/17). Undead: CONST save vs death (DC 5, +5 each use, not vs light/silver/true)."
+        "description": "Permanently absorb one Lesser Power from an unholy tribe you have defeated (no AP unless stated). Wraith: spectral form for 1 round - pass through walls, objects and creatures, resistance to physical damage; 6 uses per rest. Cursed-Ones: melee weapon and unarmed attacks deal +7 damage, +2 per level beyond 4. Abominations: telepathy within 60 ft; at the end of each of your turns in combat one creature you can see gets [level / 4, rounded up] terrified stacks. Demons: 10 ft aura - enemies starting their turn in it take 2d10 fire + 2d10 shadow damage ignoring armor (+1d10 each at every odd level from 5). Undead: when you would fall unconscious from damage, DC 11 CON save to stay at 1 HP (not against light, silver or true damage); 20 attempts per rest."
       },
       {
         "level": 4,
@@ -2555,16 +2574,15 @@
       },
       {
         "level": 8,
-        "name": "Power Absorption (2)",
-        "type": "choice",
-        "apCost": 3,
-        "description": "Once per short rest. Wraith: [level]d10 psychic, WILL save or frightened 3 turns. Cursed-One: [level]d8 poison, WIS save or mad 3 turns. Abomination: CHA save or charmed 3 turns, or [level]d12 psychic on save. Demon: WIS save or [level]d6 fire/turn + silenced 1 min (repeat save). Undead: 30ft AoE CONST save or prone + weakened 1 round + decaying 1 min."
+        "name": "Marks of Torment - Medium Marks",
+        "type": "system",
+        "description": "2 curses + 1 AP each (2 AP on a target already bearing one of your marks); each Medium Mark can hit the same creature once per 24 hours. Thwarting (3 rounds: whenever it uses an ability that would apply a negative effect, roll 1d4 - the ability fails on 1 if it deals damage, on 1-2 if it does not; costs are still paid), Feebleness (1 min: it cannot deal more than one-third of a creature's max HP with a single attack or ability), Torpor (3 rounds: it takes [6d10] true damage per AP spent moving with its MS, +1d10 per level beyond 8), Perdition (3 rounds: the first 2 positive effects, heals or revivals it would receive are prevented), Unraveling (5 rounds: once it has used 3 distinct abilities your damage to it is doubled, tripled at 6; counts as Empowered)."
       },
       {
-        "level": 14,
-        "name": "Marks of Torment (2)",
-        "type": "system",
-        "description": "Cost 2 curses, 4 AP. Can have 3 marks active (max 2 from tier 2). Options: Confusion (WIS save or attack random creature 1 min), Betrayal (all within 30ft WIS save or attack the target 1 round), Astral Bind (prevent dashing/teleporting/plane shifting 1 min, 1d8 true/level if tried), Gluttony (1 AP movement/turn, excess movement = 6d8 true dmg, 1 min), Stalker (attack from 60ft, teleport to target, attacks can't miss using range, 1 min)."
+        "level": 10,
+        "name": "Power Absorption (2)",
+        "type": "choice",
+        "description": "Permanently absorb one Medium Power (a Lesser creature is no longer enough). Wraith: reaction when targeted by an attack roll - DEX save against the roll to make it miss; either way you then teleport up to 30 ft. Cursed-Ones: heal for the Essence Drain damage you actually deal. Abominations: sense hostility in nearby creatures; at the end of each of your turns in combat one creature within 30 ft gets [level / 6, rounded up] mad stacks. Demons: the first damage instance you deal each turn becomes the type its target is weakest to (true damage if none); secretly sense a creature's dominant emotion (limited use). Undead: once per rest, all enemies within 30 ft make a CON save against your DC - fail: [3 x level / 2, rounded down] stacks each of prone, decaying and weakened; success: [level / 2, rounded up] each."
       },
       {
         "level": 16,

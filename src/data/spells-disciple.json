@@ -1319,7 +1319,7 @@
     "saveStat": null,
     "damage": {
       "modMultiplier": 1,
-      "flat": 11,
+      "flat": 14,
       "dice": {
         "count": 2,
         "sides": 8
@@ -1327,17 +1327,17 @@
     },
     "healing": null,
     "scaling": {
-      "manaCostIncrease": 25,
+      "manaCostIncrease": 15,
       "damageIncrease": {
         "modMultiplier": 1,
-        "flat": 9,
+        "flat": 11,
         "dice": {
           "count": 2,
           "sides": 8
         }
       }
     },
-    "description": "Ranged spell attack dealing [spell modifier + 11 + 2d8] light damage. Recastable same turn.",
+    "description": "Ranged spell attack dealing [spell modifier + 14 + 2d8] light damage. Recastable same turn.",
     "tags": [
       "damage",
       "light"
@@ -1349,7 +1349,7 @@
     "classId": "cleric",
     "level": 1,
     "apCost": 2,
-    "manaCost": 3,
+    "manaCost": 5,
     "range": "90 ft",
     "components": [
       "V",
@@ -1364,24 +1364,24 @@
     "damage": null,
     "healing": {
       "modMultiplier": 1,
-      "flat": 4,
+      "flat": 2,
       "dice": {
         "count": 2,
         "sides": 6
       }
     },
     "scaling": {
-      "manaCostIncrease": 30,
+      "manaCostIncrease": 20,
       "healingIncrease": {
         "modMultiplier": 1,
-        "flat": 10,
+        "flat": 9,
         "dice": {
           "count": 3,
           "sides": 6
         }
       }
     },
-    "description": "Heal an ally within range for [spell modifier + 4 + 2d6]. Recastable same turn at double mana each subsequent cast.",
+    "description": "Heal an ally within range for [spell modifier + 2 + 2d6]. Recastable same turn at double mana each subsequent cast.",
     "tags": [
       "healing"
     ]
@@ -1407,7 +1407,7 @@
     "damage": null,
     "healing": null,
     "scaling": null,
-    "description": "Target must WILL save or cannot look at you until start of next turn, giving disadvantage on attacks against you. Recastable on different targets.",
+    "description": "Target must WILL save or has disadvantage on attack rolls against you until the start of your next turn. Recastable same turn, each cast on a different target.",
     "tags": [
       "debuff"
     ]
@@ -1433,14 +1433,14 @@
     "damage": null,
     "healing": null,
     "scaling": null,
-    "description": "Restore an unconscious creature within range to 1 HP without Medicine check. Placed last in initiative. Unavailable if campaign uses instant death.",
+    "description": "Restore an unconscious creature within range to 1 HP, as if by the Resuscitate action but without a Medicine check. Unavailable if the campaign uses instant death instead of the Unconscious rule.",
     "tags": [
       "control"
     ]
   },
   {
     "id": "healing-touch-withering-touch",
-    "name": "Healing Touch / Withering Touch",
+    "name": "Healing Touch",
     "classId": "cleric",
     "level": 1,
     "apCost": 3,
@@ -1453,59 +1453,41 @@
     "duration": null,
     "concentration": false,
     "channeling": false,
-    "damageType": "shadow",
-    "attackType": "meleeSpellAttack",
+    "damageType": null,
+    "attackType": null,
     "saveStat": null,
-    "damage": {
-      "modMultiplier": 1,
-      "flat": 12,
-      "dice": {
-        "count": 3,
-        "sides": 10
-      }
-    },
+    "damage": null,
     "healing": {
       "modMultiplier": 1,
-      "flat": 12,
+      "flat": 7,
       "dice": {
         "count": 3,
         "sides": 10
       }
     },
     "scaling": {
-      "manaCostIncrease": 45,
-      "damageIncrease": {
-        "modMultiplier": 1,
-        "flat": 22,
-        "dice": {
-          "count": 4,
-          "sides": 10
-        }
-      },
+      "manaCostIncrease": 30,
       "healingIncrease": {
         "modMultiplier": 1,
-        "flat": 22,
+        "flat": 11,
         "dice": {
           "count": 4,
           "sides": 10
         }
       }
     },
-    "description": "Healing: heal ally in melee for [spell mod + 12 + 3d10]. Necrotic: melee spell attack dealing [spell mod + 12 + 3d10] shadow damage.",
+    "description": "Heal an ally in melee range for [spell modifier + 7 + 3d10].",
     "tags": [
-      "damage",
-      "healing",
-      "debuff",
-      "shadow"
+      "healing"
     ]
   },
   {
     "id": "energy-sacrifice",
-    "name": "Energy Sacrifice",
+    "name": "Divine Offering",
     "classId": "cleric",
     "level": 1,
     "apCost": 3,
-    "manaCost": 10,
+    "manaCost": 5,
     "range": "90 ft",
     "components": [
       "V",
@@ -1520,7 +1502,7 @@
     "damage": null,
     "healing": null,
     "scaling": null,
-    "description": "Grant a creature within range 2 additional AP at the start of its next turn.",
+    "description": "Choose a creature within range: it gains 2 additional AP at the start of its next turn.",
     "tags": [
       "utility"
     ]
@@ -1546,16 +1528,44 @@
     "damage": null,
     "healing": null,
     "scaling": {
-      "manaCostIncrease": 45
+      "manaCostIncrease": 20
     },
-    "description": "Apply 1 weakened stack to a creature. Double stacks if you are severely injured. Scaling: +1 weakened stack per level.",
+    "description": "Apply 1 weakened stack to a creature within range. Double the stacks if you are severely injured. Scaling: +1 weakened stack per level.",
     "tags": [
       "debuff"
     ]
   },
   {
+    "id": "reckoning",
+    "name": "Reckoning",
+    "classId": "cleric",
+    "level": 1,
+    "apCost": 1,
+    "manaCost": 5,
+    "range": "self",
+    "components": [
+      "V",
+      "S"
+    ],
+    "duration": "1 turn",
+    "concentration": false,
+    "channeling": false,
+    "damageType": null,
+    "attackType": null,
+    "saveStat": null,
+    "damage": null,
+    "healing": null,
+    "scaling": {
+      "manaCostIncrease": 15
+    },
+    "description": "Until the spell ends, record the total HP you actually restore through your own healing abilities. When you deal damage, you may consume any amount of this stored healing to increase that damage instance by the same amount. Unused stored healing is lost when the spell ends. Scaling: +1 turn of duration per level.",
+    "tags": [
+      "healing"
+    ]
+  },
+  {
     "id": "illuminate-eclipse",
-    "name": "Illuminate / Eclipse",
+    "name": "Illuminate",
     "classId": "cleric",
     "level": 1,
     "apCost": 1,
@@ -1574,44 +1584,18 @@
     "damage": null,
     "healing": null,
     "scaling": null,
-    "description": "Illuminate: create 15 ft radius sphere of light. Eclipse: create 15 ft radius sphere of darkness. Can be placed on an object to follow it.",
+    "description": "Create a 15 ft radius sphere of light centered on a point within range or on an object (the sphere then follows that object). Does not override darkness created by spells.",
     "tags": [
       "aoe"
     ]
   },
   {
-    "id": "cleansed-vision",
-    "name": "Cleansed Vision",
-    "classId": "cleric",
-    "level": 2,
-    "apCost": 4,
-    "manaCost": 80,
-    "range": "30 ft",
-    "components": [
-      "V",
-      "S"
-    ],
-    "duration": "10 minutes",
-    "concentration": true,
-    "channeling": false,
-    "damageType": null,
-    "attackType": null,
-    "saveStat": null,
-    "damage": null,
-    "healing": null,
-    "scaling": null,
-    "description": "End blinded on a creature. For duration, creature gains 30 ft darkvision.",
-    "tags": [
-      "control"
-    ]
-  },
-  {
     "id": "lingering-light-lingering-darkness",
-    "name": "Lingering Light / Lingering Darkness",
+    "name": "Lingering Light",
     "classId": "cleric",
     "level": 2,
     "apCost": 4,
-    "manaCost": 70,
+    "manaCost": 40,
     "range": "60 ft",
     "components": [
       "V",
@@ -1625,54 +1609,39 @@
     "saveStat": "will",
     "damage": {
       "modMultiplier": 2,
-      "flat": 39,
+      "flat": 50,
       "dice": {
-        "count": 4,
+        "count": 6,
         "sides": 8
       }
     },
-    "healing": {
-      "modMultiplier": 2,
-      "flat": 39,
-      "dice": {
-        "count": 4,
-        "sides": 8
-      }
-    },
+    "healing": null,
     "scaling": {
-      "manaCostIncrease": 45,
+      "manaCostIncrease": 30,
       "damageIncrease": {
         "modMultiplier": 1,
-        "flat": 27,
+        "flat": 32,
         "dice": {
-          "count": 2,
-          "sides": 8
-        }
-      },
-      "healingIncrease": {
-        "modMultiplier": 1,
-        "flat": 27,
-        "dice": {
-          "count": 2,
+          "count": 3,
           "sides": 8
         }
       }
     },
-    "description": "Light: WILL save or [2x spell mod + 39 + 4d8] light damage, emits bright light 20 ft, auto-fails stealth. Darkness: heal [2x spell mod + 39 + 4d8], emits darkness 20 ft, advantage on stealth.",
+    "description": "WILL save or [2x spell mod + 50 + 6d8] light damage and the target emits bright light in a 20 ft radius for the duration. If it attempts Stealth, the attempt automatically fails and the spell ends; if it becomes invisible, the spell ends and the invisibility succeeds. At spell level 5+: also prevents attempts to become invisible (attempting still ends the spell).",
     "tags": [
       "damage",
-      "healing",
+      "aoe",
       "light"
     ]
   },
   {
-    "id": "godly-expertise",
-    "name": "Godly Expertise",
+    "id": "holy-revitalise-darkened-ruin",
+    "name": "Holy Revitalise",
     "classId": "cleric",
     "level": 2,
-    "apCost": 0,
-    "manaCost": 50,
-    "range": "self",
+    "apCost": 2,
+    "manaCost": 20,
+    "range": "60 ft",
     "components": [
       "V",
       "S"
@@ -1684,72 +1653,28 @@
     "attackType": null,
     "saveStat": null,
     "damage": null,
-    "healing": null,
-    "scaling": null,
-    "description": "Reaction. On Knowledge, Arcana, or Religion check to identify holy/unholy objects, blessings/curses, or removal methods: add [5x spell modifier] to the roll.",
-    "tags": [
-      "buff",
-      "debuff"
-    ]
-  },
-  {
-    "id": "holy-revitalise-darkened-ruin",
-    "name": "Holy Revitalise / Darkened Ruin",
-    "classId": "cleric",
-    "level": 2,
-    "apCost": 3,
-    "manaCost": 50,
-    "range": "60 ft",
-    "components": [
-      "V",
-      "S"
-    ],
-    "duration": null,
-    "concentration": false,
-    "channeling": false,
-    "damageType": "fire",
-    "attackType": "savingThrow",
-    "saveStat": "const",
-    "damage": {
-      "modMultiplier": 2,
-      "flat": 22,
-      "dice": {
-        "count": 4,
-        "sides": 6
-      }
-    },
     "healing": {
       "modMultiplier": 2,
-      "flat": 22,
+      "flat": 10,
       "dice": {
-        "count": 4,
+        "count": 3,
         "sides": 6
       }
     },
     "scaling": {
-      "manaCostIncrease": 30,
-      "damageIncrease": {
-        "modMultiplier": 1,
-        "flat": 16,
-        "dice": {
-          "count": 3,
-          "sides": 6
-        }
-      },
+      "manaCostIncrease": 15,
       "healingIncrease": {
         "modMultiplier": 1,
-        "flat": 16,
+        "flat": 8,
         "dice": {
-          "count": 3,
+          "count": 1,
           "sides": 6
         }
       }
     },
-    "description": "Revitalise: heal [2x spell mod + 22 + 4d6] and remove 1 burning/envenomed/bleeding/wounded. Ruin: CON save or [2x spell mod + 22 + 4d6] fire/poison damage + burning/envenomed effect.",
+    "description": "Heal a creature within range for [2x spell mod + 10 + 3d6]. You may spend 1 additional AP and 20 additional mana to remove 1 burning, envenomed, or wounded effect from the target. Scaling: per level, either the extra healing or the removal of 1 additional effect.",
     "tags": [
-      "damage",
-      "healing",
-      "fire"
+      "healing"
     ]
   },
   {
@@ -1758,7 +1683,7 @@
     "classId": "cleric",
     "level": 2,
     "apCost": 6,
-    "manaCost": 100,
+    "manaCost": 60,
     "range": "30 ft",
     "components": [
       "V",
@@ -1773,54 +1698,27 @@
     "damage": null,
     "healing": {
       "modMultiplier": 4,
-      "flat": 32,
+      "flat": 23,
       "dice": {
         "count": 8,
         "sides": 10
       }
     },
     "scaling": {
-      "manaCostIncrease": 90,
+      "manaCostIncrease": 50,
       "healingIncrease": {
         "modMultiplier": 2,
-        "flat": 26,
+        "flat": 17,
         "dice": {
           "count": 4,
           "sides": 10
         }
       }
     },
-    "description": "Heal all allies in range for [4x spell mod + 32 + 8d10]. In combat, can channel up to 3 rounds; healing doubles each turn of channeling.",
+    "description": "Heal all allies within range that can hear you for [4x spell mod + 23 + 8d10]. In combat you may instead channel for up to 3 rounds: at the start of each of your turns while channeling the healing value doubles; end the channel at the end of any turn to apply the accumulated healing.",
     "tags": [
       "healing",
       "aoe"
-    ]
-  },
-  {
-    "id": "light-ward",
-    "name": "Light Ward",
-    "classId": "cleric",
-    "level": 2,
-    "apCost": 2,
-    "manaCost": 50,
-    "range": "30 ft",
-    "components": [
-      "V",
-      "S"
-    ],
-    "duration": "1 turn",
-    "concentration": false,
-    "channeling": false,
-    "damageType": null,
-    "attackType": null,
-    "saveStat": null,
-    "damage": null,
-    "healing": null,
-    "scaling": null,
-    "description": "Ward a creature against harmful magic. Advantage on saving throws and spell attacks against it have disadvantage until start of your next turn.",
-    "tags": [
-      "debuff",
-      "defense"
     ]
   },
   {
@@ -1829,7 +1727,7 @@
     "classId": "cleric",
     "level": 2,
     "apCost": 3,
-    "manaCost": 50,
+    "manaCost": 40,
     "range": "60 ft",
     "components": [
       "V",
@@ -1844,9 +1742,9 @@
     "damage": null,
     "healing": null,
     "scaling": {
-      "manaCostIncrease": 45
+      "manaCostIncrease": 30
     },
-    "description": "First weapon attack against chosen creature gives attacker 2 disarmed stacks. Can be used as reaction for half stacks. Scaling: +1 disarmed stack.",
+    "description": "The first weapon attack made against the chosen creature during the duration gives the attacker 2 disarmed stacks. Can also be cast as a reaction after a creature is attacked, for half the stacks (rounded down). Scaling: +1 disarmed stack per level.",
     "tags": [
       "utility"
     ]
@@ -1857,7 +1755,7 @@
     "classId": "cleric",
     "level": 2,
     "apCost": 2,
-    "manaCost": 60,
+    "manaCost": 30,
     "range": "self",
     "components": [
       "V",
@@ -1872,39 +1770,10 @@
     "damage": null,
     "healing": null,
     "scaling": null,
-    "description": "Whenever you heal a creature, gain temporary HP equal to half the amount healed until start of next turn. Existing temp HP persists even if concentration breaks.",
+    "description": "Whenever you heal a creature, gain temporary HP equal to half the amount healed, lasting until the start of your next turn. If concentration breaks you gain no more temporary HP from this spell, but temporary HP already granted persists until the start of your next turn.",
     "tags": [
       "healing",
       "defense"
-    ]
-  },
-  {
-    "id": "prayer-of-silence",
-    "name": "Prayer of Silence",
-    "classId": "cleric",
-    "level": 2,
-    "apCost": 6,
-    "manaCost": 100,
-    "range": "60 ft",
-    "components": [
-      "V",
-      "S"
-    ],
-    "duration": "1 min",
-    "concentration": false,
-    "channeling": true,
-    "damageType": null,
-    "attackType": "savingThrow",
-    "saveStat": "will",
-    "damage": null,
-    "healing": null,
-    "scaling": {
-      "manaCostIncrease": 40
-    },
-    "description": "Channel. At end of each turn, all enemies in range that can hear you must WILL save or gain 3 silenced stacks. Scaling: +1 silenced stack.",
-    "tags": [
-      "control",
-      "aoe"
     ]
   },
   {
@@ -1913,13 +1782,13 @@
     "classId": "cleric",
     "level": 2,
     "apCost": 4,
-    "manaCost": 70,
+    "manaCost": 40,
     "range": "60 ft",
     "components": [
       "V",
       "S"
     ],
-    "duration": "1 turn",
+    "duration": null,
     "concentration": false,
     "channeling": false,
     "damageType": "light",
@@ -1927,7 +1796,7 @@
     "saveStat": "dex",
     "damage": {
       "modMultiplier": 2,
-      "flat": 27,
+      "flat": 33,
       "dice": {
         "count": 4,
         "sides": 12
@@ -1935,17 +1804,17 @@
     },
     "healing": null,
     "scaling": {
-      "manaCostIncrease": 60,
+      "manaCostIncrease": 35,
       "damageIncrease": {
         "modMultiplier": 1,
-        "flat": 20,
+        "flat": 24,
         "dice": {
           "count": 2,
           "sides": 12
         }
       }
     },
-    "description": "Choose a point. Holy light descends in 10 ft radius. DEX save or take [2x spell mod + 27 + 4d12] light damage.",
+    "description": "Choose a point within range. Holy light descends in a 10 ft radius. DEX save or take [2x spell mod + 33 + 4d12] light damage.",
     "tags": [
       "damage",
       "aoe",
@@ -1953,13 +1822,13 @@
     ]
   },
   {
-    "id": "healing-rays",
-    "name": "Healing Rays",
+    "id": "godly-expertise",
+    "name": "Godly Expertise",
     "classId": "cleric",
-    "level": 3,
-    "apCost": 3,
-    "manaCost": 95,
-    "range": "60 ft",
+    "level": 2,
+    "apCost": 0,
+    "manaCost": 40,
+    "range": "self",
     "components": [
       "V",
       "S"
@@ -1971,66 +1840,21 @@
     "attackType": null,
     "saveStat": null,
     "damage": null,
-    "healing": {
-      "modMultiplier": 3,
-      "flat": 39,
-      "dice": {
-        "count": 9,
-        "sides": 6
-      }
-    },
-    "scaling": {
-      "manaCostIncrease": 45,
-      "healingIncrease": {
-        "modMultiplier": 1,
-        "flat": 17,
-        "dice": {
-          "count": 3,
-          "sides": 6
-        }
-      }
-    },
-    "description": "Fire up to 3 healing rays. Each heals all creatures within 5 ft of impact for [3x spell mod + 39 + 9d6]. Each creature healed by only one ray.",
-    "tags": [
-      "healing",
-      "aoe"
-    ]
-  },
-  {
-    "id": "fountain-of-renewal",
-    "name": "Fountain of Renewal",
-    "classId": "cleric",
-    "level": 3,
-    "apCost": 1,
-    "manaCost": 30,
-    "range": "20 ft",
-    "components": [
-      "V",
-      "S"
-    ],
-    "duration": "1 minute",
-    "concentration": false,
-    "channeling": true,
-    "damageType": null,
-    "attackType": null,
-    "saveStat": null,
-    "damage": null,
     "healing": null,
-    "scaling": {
-      "manaCostIncrease": 15
-    },
-    "description": "After channeling for duration, create a fountain lasting 1 day. 5 uses, 1 AP to drink, restores 10% max HP. Max 120 total HP restored. Scaling: +45 total HP.",
+    "scaling": null,
+    "description": "Reaction. On a Knowledge, Arcana, or Religion check to identify or understand holy/unholy objects or spells, whether something is blessed or cursed, or how to remove blessings/curses from non-living entities: if you draw an encounter card for that check, its effect is treated as +3 instead of its original value.",
     "tags": [
-      "healing"
+      "buff",
+      "debuff"
     ]
   },
   {
     "id": "repentance-subjugation",
-    "name": "Repentance / Subjugation",
+    "name": "Repentance",
     "classId": "cleric",
     "level": 3,
     "apCost": 3,
-    "manaCost": 100,
+    "manaCost": 55,
     "range": "60 ft",
     "components": [
       "V",
@@ -2044,40 +1868,40 @@
     "saveStat": "cha",
     "damage": {
       "modMultiplier": 3,
-      "flat": 17,
+      "flat": 8,
       "dice": {
-        "count": 5,
-        "sides": 8
+        "count": 6,
+        "sides": 10
       }
     },
     "healing": {
       "modMultiplier": 3,
       "flat": 0,
       "dice": {
-        "count": 5,
-        "sides": 8
+        "count": 3,
+        "sides": 10
       }
     },
     "scaling": {
-      "manaCostIncrease": 50,
+      "manaCostIncrease": 25,
       "damageIncrease": {
         "modMultiplier": 1,
-        "flat": 7,
+        "flat": 10,
         "dice": {
-          "count": 2,
-          "sides": 8
+          "count": 1,
+          "sides": 10
         }
       },
       "healingIncrease": {
         "modMultiplier": 1,
         "flat": 0,
         "dice": {
-          "count": 2,
-          "sides": 8
+          "count": 1,
+          "sides": 10
         }
       }
     },
-    "description": "Repentance: CHA save or [3x spell mod + 17 + 5d8] light damage. Allies within 5 ft of target heal [3x spell mod + 5d8] per turn. Subjugation: shadow variant damages nearby enemies.",
+    "description": "CHA save or [3x spell mod + 8 + 6d10] light damage and the target is marked for the duration: at the start of each of its turns, all your allies within 5 ft of it heal for [3x spell mod + 3d10]. When casting you may instead choose Judgment (forgo the ongoing healing to double the initial damage) or Mercy (forgo the initial damage; the ongoing healing applies automatically, no save).",
     "tags": [
       "damage",
       "healing",
@@ -2087,11 +1911,11 @@
   },
   {
     "id": "radiant-nova-umbral-nova",
-    "name": "Radiant Nova / Umbral Nova",
+    "name": "Radiant Nova",
     "classId": "cleric",
     "level": 3,
     "apCost": 6,
-    "manaCost": 200,
+    "manaCost": 110,
     "range": "30 ft",
     "components": [
       "V",
@@ -2105,28 +1929,29 @@
     "saveStat": "wis",
     "damage": {
       "modMultiplier": 3,
-      "flat": 42,
+      "flat": 66,
       "dice": {
-        "count": 6,
+        "count": 7,
         "sides": 12
       }
     },
     "healing": null,
     "scaling": {
-      "manaCostIncrease": 90,
+      "manaCostIncrease": 50,
       "damageIncrease": {
         "modMultiplier": 1,
-        "flat": 19,
+        "flat": 29,
         "dice": {
           "count": 2,
           "sides": 12
         }
       }
     },
-    "description": "Radiant: WIS save or [3x spell mod + 42 + 6d12] light damage; heal for half total damage. Umbral: shadow variant; can sacrifice HP for bonus damage to all who failed.",
+    "description": "All enemies within 30 ft of you: WIS save or [3x spell mod + 66 + 7d12] light damage. You heal for half the total damage dealt by this spell.",
     "tags": [
       "damage",
       "healing",
+      "aoe",
       "light"
     ]
   },
@@ -2136,7 +1961,7 @@
     "classId": "cleric",
     "level": 3,
     "apCost": 3,
-    "manaCost": 90,
+    "manaCost": 55,
     "range": "60 ft",
     "components": [
       "V",
@@ -2151,54 +1976,27 @@
     "damage": null,
     "healing": {
       "modMultiplier": 3,
-      "flat": 5,
+      "flat": 4,
       "dice": {
-        "count": 6,
+        "count": 3,
         "sides": 4
       }
     },
     "scaling": {
-      "manaCostIncrease": 15,
+      "manaCostIncrease": 10,
       "healingIncrease": {
         "modMultiplier": 1,
-        "flat": 4,
+        "flat": 3,
         "dice": {
-          "count": 2,
+          "count": 1,
           "sides": 4
         }
       }
     },
-    "description": "End prone, rooted, and snared on a creature. Heal for [3x spell mod + 5 + 6d4].",
+    "description": "End all prone, rooted, and snared effects on a creature within range, then heal it for [3x spell mod + 4 + 3d4].",
     "tags": [
       "healing",
       "control"
-    ]
-  },
-  {
-    "id": "domain-of-tranquility",
-    "name": "Domain of Tranquility",
-    "classId": "cleric",
-    "level": 3,
-    "apCost": 2,
-    "manaCost": 65,
-    "range": "self",
-    "components": [
-      "V",
-      "S"
-    ],
-    "duration": "1 minute",
-    "concentration": true,
-    "channeling": false,
-    "damageType": null,
-    "attackType": null,
-    "saveStat": null,
-    "damage": null,
-    "healing": null,
-    "scaling": null,
-    "description": "Create a 30 ft radius area centered on you. All creatures within are considered weakened. Does not modify existing weakened stacks. Double AP to center on a point within 30 ft.",
-    "tags": [
-      "debuff",
-      "aoe"
     ]
   },
   {
@@ -2207,39 +2005,39 @@
     "classId": "cleric",
     "level": 3,
     "apCost": 6,
-    "manaCost": 190,
+    "manaCost": 110,
     "range": "30 ft",
     "components": [
       "V",
       "S"
     ],
-    "duration": null,
+    "duration": "1 minute",
     "concentration": false,
     "channeling": false,
     "damageType": "fire",
     "attackType": "savingThrow",
     "saveStat": "const",
     "damage": {
-      "modMultiplier": 6,
-      "flat": 83,
+      "modMultiplier": 3,
+      "flat": 54,
       "dice": {
-        "count": 10,
+        "count": 9,
         "sides": 10
       }
     },
     "healing": null,
     "scaling": {
-      "manaCostIncrease": 90,
+      "manaCostIncrease": 50,
       "damageIncrease": {
-        "modMultiplier": 2,
-        "flat": 24,
+        "modMultiplier": 1,
+        "flat": 28,
         "dice": {
-          "count": 4,
+          "count": 2,
           "sides": 10
         }
       }
     },
-    "description": "CON save or [6x spell mod + 83 + 10d10] fire damage + 5 decaying stacks. Can forgo fire damage for half AP cost.",
+    "description": "CON save or [3x spell mod + 54 + 9d10] fire damage and the target is branded for the duration: whenever it damages one of your allies it receives a burning effect of value [3x spell mod + 29 + 3d10] for 1 round (once per ability instance it uses). You may forgo the initial fire damage to reduce the cost to 3 AP. Scaling: also +[spell mod + 11 + 1d10] burning value per level.",
     "tags": [
       "damage",
       "fire"
@@ -2251,7 +2049,7 @@
     "classId": "cleric",
     "level": 3,
     "apCost": 3,
-    "manaCost": 95,
+    "manaCost": 60,
     "range": "120 ft",
     "components": [
       "V",
@@ -2266,11 +2064,12 @@
     "damage": null,
     "healing": null,
     "scaling": {
-      "manaCostIncrease": 45
+      "manaCostIncrease": 30
     },
-    "description": "Two creatures cannot damage each other. Each unwilling creature may WILL save; if any succeeds, spell has no effect. Scaling: +2 to spell save DC.",
+    "description": "Choose two creatures within range; each unwilling one may WILL save. If either saves, the spell has no effect; otherwise the two cannot deal damage to one another by any means for the duration. You may end it on your turn at no cost. Scaling: +2 to the spell save DC for this casting per level.",
     "tags": [
-      "debuff"
+      "debuff",
+      "aoe"
     ]
   },
   {
@@ -2279,8 +2078,8 @@
     "classId": "cleric",
     "level": 3,
     "apCost": 3,
-    "manaCost": 100,
-    "range": "60 ft",
+    "manaCost": 55,
+    "range": "90 ft",
     "components": [
       "V",
       "S"
@@ -2293,28 +2092,56 @@
     "saveStat": null,
     "damage": {
       "modMultiplier": 3,
-      "flat": 40,
+      "flat": 31,
       "dice": {
-        "count": 3,
+        "count": 6,
         "sides": 8
       }
     },
     "healing": null,
     "scaling": {
-      "manaCostIncrease": 45,
+      "manaCostIncrease": 25,
       "damageIncrease": {
         "modMultiplier": 1,
-        "flat": 16,
+        "flat": 17,
         "dice": {
           "count": 1,
           "sides": 8
         }
       }
     },
-    "description": "Ranged spell attack. On hit: [3x spell mod + 40 + 3d8] psychic damage + 3 corroded stacks. Recastable same turn. Scaling: +1 corroded stack.",
+    "description": "Ranged spell attack. On hit: [3x spell mod + 31 + 6d8] psychic damage + 3 corroded stacks. Recastable same turn. Scaling: +1 corroded stack per level.",
     "tags": [
       "damage",
       "psychic"
+    ]
+  },
+  {
+    "id": "light-ward",
+    "name": "Light Ward",
+    "classId": "cleric",
+    "level": 3,
+    "apCost": 2,
+    "manaCost": 50,
+    "range": "90 ft",
+    "components": [
+      "V",
+      "S"
+    ],
+    "duration": "1 round",
+    "concentration": false,
+    "channeling": false,
+    "damageType": null,
+    "attackType": null,
+    "saveStat": null,
+    "damage": null,
+    "healing": null,
+    "scaling": {
+      "manaCostIncrease": 15
+    },
+    "description": "Apply Warded (1) to a creature within range for the duration. Scaling: +1 round of duration per level.",
+    "tags": [
+      "defense"
     ]
   },
   {
@@ -2323,7 +2150,7 @@
     "classId": "cleric",
     "level": 3,
     "apCost": 1,
-    "manaCost": 100,
+    "manaCost": 60,
     "range": "self",
     "components": [
       "V"
@@ -2337,7 +2164,7 @@
     "damage": null,
     "healing": null,
     "scaling": null,
-    "description": "Name an objective and a specific action. Make a Religion check (DC 50 baseline). On success, receive divine intuition whether the action would aid, hinder, or have no impact.",
+    "description": "Name one objective and one specific action in pursuit of it (both clearly defined and measurable). Make a Religion check against a DM-set DC (baseline 5 for reasonable, well-defined requests). On success, receive divine intuition whether the action is likely to aid, hinder, or have no meaningful impact.",
     "tags": [
       "utility"
     ]
@@ -2347,8 +2174,8 @@
     "name": "Eyes of the Judge",
     "classId": "cleric",
     "level": 4,
-    "apCost": 1,
-    "manaCost": 100,
+    "apCost": 2,
+    "manaCost": 60,
     "range": "30 ft",
     "components": [
       "V",
@@ -2362,19 +2189,21 @@
     "saveStat": "will",
     "damage": null,
     "healing": null,
-    "scaling": null,
-    "description": "Create a 20 ft tall statue of your god. Enemies in its 30 ft cone that damage you or allies must WILL save or be frightened until end of their turn.",
+    "scaling": {
+      "manaCostIncrease": 20
+    },
+    "description": "Create a 20 ft tall statue of your deity (5 ft by 5 ft base) facing a direction of your choice and watching a 30 ft cone. Whenever an enemy within the cone damages you or an ally, it must WILL save or receive 4 terrified stacks. Scaling: +1 terrified stack per level.",
     "tags": [
-      "control"
+      "debuff"
     ]
   },
   {
     "id": "holy-cross-scorching-cross",
-    "name": "Holy Cross / Scorching Cross",
+    "name": "Holy Cross",
     "classId": "cleric",
     "level": 4,
     "apCost": 3,
-    "manaCost": 155,
+    "manaCost": 80,
     "range": "90 ft",
     "components": [
       "V",
@@ -2383,189 +2212,29 @@
     "duration": null,
     "concentration": false,
     "channeling": false,
-    "damageType": "fire",
+    "damageType": null,
     "attackType": null,
     "saveStat": null,
-    "damage": {
-      "modMultiplier": 4,
-      "flat": 37,
-      "dice": {
-        "count": 4,
-        "sides": 6
-      }
-    },
+    "damage": null,
     "healing": {
-      "modMultiplier": 4,
-      "flat": 27,
+      "modMultiplier": 2,
+      "flat": 5,
       "dice": {
-        "count": 4,
+        "count": 2,
         "sides": 6
       }
     },
     "scaling": {
-      "manaCostIncrease": 50,
-      "damageIncrease": {
-        "modMultiplier": 1,
-        "flat": 5,
-        "dice": {
-          "count": 1,
-          "sides": 6
-        }
-      },
-      "healingIncrease": {
-        "modMultiplier": 1,
-        "flat": 2,
-        "dice": {
-          "count": 1,
-          "sides": 6
-        }
-      }
-    },
-    "description": "Create a cross shape on the ground. Healing: creatures at 4 ends healed for [4x spell mod + 27 + 4d6], center creature healed for additional amount. Scorching: fire damage variant [4x spell mod + 37 + 4d6].",
-    "tags": [
-      "damage",
-      "healing",
-      "fire"
-    ]
-  },
-  {
-    "id": "altar-of-silence",
-    "name": "Altar of Silence",
-    "classId": "cleric",
-    "level": 4,
-    "apCost": 1,
-    "manaCost": 155,
-    "range": "90 ft",
-    "components": [
-      "V",
-      "S"
-    ],
-    "duration": "1 minute",
-    "concentration": true,
-    "channeling": false,
-    "damageType": null,
-    "attackType": null,
-    "saveStat": null,
-    "damage": null,
-    "healing": null,
-    "scaling": null,
-    "description": "Create a 30 ft radius sphere where no creature can talk, disabling all verbal component spells.",
-    "tags": [
-      "control",
-      "aoe"
-    ]
-  },
-  {
-    "id": "refreshing-wave",
-    "name": "Refreshing Wave",
-    "classId": "cleric",
-    "level": 4,
-    "apCost": 3,
-    "manaCost": 160,
-    "range": "90 ft",
-    "components": [
-      "V",
-      "S"
-    ],
-    "duration": null,
-    "concentration": false,
-    "channeling": false,
-    "damageType": null,
-    "attackType": null,
-    "saveStat": null,
-    "damage": null,
-    "healing": {
-      "modMultiplier": 4,
-      "flat": 37,
-      "dice": {
-        "count": 4,
-        "sides": 8
-      }
-    },
-    "scaling": {
-      "manaCostIncrease": 50,
-      "healingIncrease": {
-        "modMultiplier": 1,
-        "flat": 8,
-        "dice": {
-          "count": 1,
-          "sides": 8
-        }
-      }
-    },
-    "description": "60 degree, 90 ft cone. Heals all allies for [4x spell mod + 37 + 4d8] and removes burning and poisoned.",
-    "tags": [
-      "healing",
-      "aoe"
-    ]
-  },
-  {
-    "id": "cleansing-spark",
-    "name": "Cleansing Spark",
-    "classId": "cleric",
-    "level": 4,
-    "apCost": 4,
-    "manaCost": 150,
-    "range": "60 ft",
-    "components": [
-      "V",
-      "S"
-    ],
-    "duration": null,
-    "concentration": false,
-    "channeling": false,
-    "damageType": null,
-    "attackType": null,
-    "saveStat": null,
-    "damage": null,
-    "healing": {
-      "modMultiplier": 4,
-      "flat": 0,
-      "dice": {
-        "count": 4,
-        "sides": 10
-      }
-    },
-    "scaling": {
-      "manaCostIncrease": 20,
+      "manaCostIncrease": 25,
       "healingIncrease": {
         "modMultiplier": 1,
         "flat": 0,
-        "dice": {
-          "count": 1,
-          "sides": 10
-        }
+        "dice": null
       }
     },
-    "description": "Heal ally for [4x spell mod + 4d10] and end one of: terrified, stunned, incapacitated, paralysed, petrified, crystallised.",
+    "description": "Create a cross of light on the ground (you choose orientation and length; the second line crosses the first at two-thirds of its length and is two-thirds as long). Each creature at one of the 4 endpoints heals for [2x spell mod + 5 + 2d6]. The creature at the center heals for [2x spell mod], plus [2x spell mod + 5 + 2d6] for each creature healed at an endpoint. You may double the AP and mana costs to double all healing. Scaling: +[spell mod] to each endpoint's healing, the center's base healing, and each endpoint's contribution to the center.",
     "tags": [
       "healing",
-      "control"
-    ]
-  },
-  {
-    "id": "sanctuary",
-    "name": "Sanctuary",
-    "classId": "cleric",
-    "level": 4,
-    "apCost": 4,
-    "manaCost": 180,
-    "range": "60 ft",
-    "components": [
-      "V",
-      "S"
-    ],
-    "duration": "1 minute",
-    "concentration": true,
-    "channeling": false,
-    "damageType": null,
-    "attackType": null,
-    "saveStat": null,
-    "damage": null,
-    "healing": null,
-    "scaling": null,
-    "description": "Create a 20 ft radius sphere of peace. No creature in area can take/deal damage or be targeted by negative effects. Channel/concentration can still be broken.",
-    "tags": [
       "aoe"
     ]
   },
@@ -2575,7 +2244,7 @@
     "classId": "cleric",
     "level": 4,
     "apCost": 5,
-    "manaCost": 250,
+    "manaCost": 150,
     "range": "120 ft",
     "components": [
       "V",
@@ -2589,7 +2258,7 @@
     "saveStat": null,
     "damage": {
       "modMultiplier": 4,
-      "flat": 90,
+      "flat": 144,
       "dice": {
         "count": 10,
         "sides": 12
@@ -2597,20 +2266,106 @@
     },
     "healing": null,
     "scaling": {
-      "manaCostIncrease": 85,
+      "manaCostIncrease": 45,
       "damageIncrease": {
         "modMultiplier": 1,
-        "flat": 17,
+        "flat": 36,
         "dice": {
-          "count": 2,
+          "count": 3,
           "sides": 12
         }
       }
     },
-    "description": "Ranged spell attack. On hit: [4x spell mod + 90 + 10d12] light/shadow damage.",
+    "description": "Ranged spell attack. On hit: [4x spell mod + 144 + 10d12] light damage.",
     "tags": [
       "damage",
       "light"
+    ]
+  },
+  {
+    "id": "prayer-of-silence",
+    "name": "Prayer of Silence",
+    "classId": "cleric",
+    "level": 4,
+    "apCost": 6,
+    "manaCost": 180,
+    "range": "60 ft",
+    "components": [
+      "V",
+      "S"
+    ],
+    "duration": "1 minute",
+    "concentration": false,
+    "channeling": true,
+    "damageType": null,
+    "attackType": "savingThrow",
+    "saveStat": "will",
+    "damage": null,
+    "healing": null,
+    "scaling": {
+      "manaCostIncrease": 55
+    },
+    "description": "Channel. At the end of each of your turns while channeling, all enemies within 60 ft of you that can hear the prayer must WILL save or receive 4 silenced stacks. Scaling: +1 silenced stack per level.",
+    "tags": [
+      "control",
+      "aoe"
+    ]
+  },
+  {
+    "id": "cleansed-vision",
+    "name": "Cleansed Mind",
+    "classId": "cleric",
+    "level": 4,
+    "apCost": 4,
+    "manaCost": 100,
+    "range": "30 ft",
+    "components": [
+      "V",
+      "S"
+    ],
+    "duration": "10 minutes",
+    "concentration": false,
+    "channeling": false,
+    "damageType": null,
+    "attackType": null,
+    "saveStat": null,
+    "damage": null,
+    "healing": null,
+    "scaling": {
+      "manaCostIncrease": 40
+    },
+    "description": "End one of blinded, terrified, mad, or taunted on a creature within range. For the duration, the creature also gains 30 ft darkvision. Scaling: +1 additional effect removed per level.",
+    "tags": [
+      "control"
+    ]
+  },
+  {
+    "id": "fountain-of-renewal",
+    "name": "Fountain of Renewal",
+    "classId": "cleric",
+    "level": 4,
+    "apCost": 1,
+    "manaCost": 160,
+    "range": "20 ft",
+    "components": [
+      "V",
+      "S"
+    ],
+    "duration": "1 day",
+    "concentration": false,
+    "channeling": true,
+    "damageType": null,
+    "attackType": null,
+    "saveStat": null,
+    "damage": null,
+    "healing": null,
+    "scaling": {
+      "manaCostIncrease": 50
+    },
+    "description": "After channeling for 1 minute, create a fountain (10 ft cube, acts as an obstacle) at a point within range, lasting 1 day. A creature may spend 1 AP to drink, restoring 10% of its max HP. Max 5 uses; dissipates early once it has restored 260 HP in total. Scaling: +70 total HP capacity per level.",
+    "tags": [
+      "healing",
+      "ritual"
     ]
   },
   {
@@ -2619,7 +2374,7 @@
     "classId": "cleric",
     "level": 5,
     "apCost": 6,
-    "manaCost": 420,
+    "manaCost": 230,
     "range": "60 ft",
     "components": [
       "V",
@@ -2629,12 +2384,11 @@
     "concentration": false,
     "channeling": false,
     "damageType": "thunder",
-    "attackType": "savingThrow",
-    "saveStat": "const",
-    "halfDamageOnSave": true,
+    "attackType": null,
+    "saveStat": null,
     "damage": {
       "modMultiplier": 5,
-      "flat": 60,
+      "flat": 24,
       "dice": {
         "count": 10,
         "sides": 6
@@ -2642,36 +2396,38 @@
     },
     "healing": {
       "modMultiplier": 5,
-      "flat": 60,
+      "flat": 24,
       "dice": {
         "count": 10,
         "sides": 6
       }
     },
     "scaling": {
-      "manaCostIncrease": 50,
+      "manaCostIncrease": 40,
       "damageIncrease": {
         "modMultiplier": 1,
-        "flat": 10,
+        "flat": 4,
         "dice": {
           "count": 2,
-          "sides": 6
+          "sides": 8
         }
       },
       "healingIncrease": {
         "modMultiplier": 1,
-        "flat": 10,
+        "flat": 4,
         "dice": {
           "count": 2,
-          "sides": 6
+          "sides": 8
         }
       }
     },
-    "description": "Enemies that hear: CON save or [5x spell mod + 60 + 10d6] thunder damage + prone, half on success. Allies that hear: healed for same amount + end prone.",
+    "description": "All enemies within range that can hear the bells take [5x spell mod + 24 + 10d6] thunder damage and receive 2 prone stacks. All allies that can hear them heal for the same amount and have maimed and cursed removed. Alternatively, forgo the damage and healing to triple the prone stacks and also remove ethereal and decaying from allies (maimed and cursed removal still applies). At spell level 8 the base prone stacks increase by 1, before any multiplication.",
     "tags": [
       "damage",
       "healing",
+      "debuff",
       "control",
+      "aoe",
       "thunder"
     ]
   },
@@ -2681,13 +2437,13 @@
     "classId": "cleric",
     "level": 5,
     "apCost": 3,
-    "manaCost": 215,
+    "manaCost": 110,
     "range": "90 ft",
     "components": [
       "V",
       "S"
     ],
-    "duration": "1 minute",
+    "duration": "3 rounds",
     "concentration": false,
     "channeling": false,
     "damageType": null,
@@ -2696,9 +2452,9 @@
     "damage": null,
     "healing": null,
     "scaling": {
-      "manaCostIncrease": 50
+      "manaCostIncrease": 25
     },
-    "description": "Give creature 250 temporary HP. Immune to CC while shield persists. If shield depleted before duration, creature takes double damage for 1 round. Max once per creature per fight.",
+    "description": "Give a creature within range 220 temporary HP. While any of it remains, the creature cannot receive new negative effects or additional stacks of existing ones (except purely damaging effects such as burning). If the temporary HP is depleted before the duration ends, the creature takes double damage for 1 round (the depleting instance resolves normally). Max once per creature per combat. Scaling: +45 temporary HP per level.",
     "tags": [
       "defense"
     ]
@@ -2708,8 +2464,8 @@
     "name": "Divine Teleportation",
     "classId": "cleric",
     "level": 5,
-    "apCost": 0,
-    "manaCost": 250,
+    "apCost": 1,
+    "manaCost": 160,
     "range": "90 ft",
     "components": [
       "V"
@@ -2723,45 +2479,91 @@
     "damage": null,
     "healing": null,
     "scaling": null,
-    "description": "Teleport to another point within range.",
+    "description": "Teleport to another unoccupied point you can see within range.",
     "tags": [
       "movement"
     ]
   },
   {
-    "id": "decadent-souls",
-    "name": "Decadent Souls",
+    "id": "divine-artifact",
+    "name": "Divine Artifact",
     "classId": "cleric",
     "level": 5,
     "apCost": 2,
-    "manaCost": 210,
-    "range": "60 ft",
+    "manaCost": 120,
+    "range": "30 ft",
     "components": [
       "V",
       "S"
     ],
-    "duration": "2 turns",
-    "concentration": false,
+    "duration": "1 minute",
+    "concentration": true,
     "channeling": false,
     "damageType": null,
-    "attackType": "savingThrow",
-    "saveStat": "wis",
+    "attackType": null,
+    "saveStat": null,
     "damage": null,
     "healing": null,
-    "scaling": null,
-    "description": "Target must WIS save or become decaying, being damaged by healing for the duration.",
+    "scaling": {
+      "manaCostIncrease": 15
+    },
+    "description": "Create a magical artifact at a point within range. It has 5 HP and no defenses: attacks against it automatically hit, it fails all saving throws, it cannot regain HP or gain temporary HP or positive effects, and it takes at most 1 damage per damage instance. For the duration, whenever you cast a healing spell the artifact reproduces only that spell's HP restoration at half effectiveness, at no AP or mana cost: targeted heals go to the same target if it is within the spell's range of the artifact; area heals are centered on the artifact. It does not reproduce damage, effects, or condition removal. It disappears at 0 HP, when the duration ends, or when your concentration ends. Scaling: +1 artifact HP per level.",
     "tags": [
       "healing",
-      "debuff"
+      "defense"
+    ]
+  },
+  {
+    "id": "godly-castigation",
+    "name": "Godly Castigation",
+    "classId": "cleric",
+    "level": 5,
+    "apCost": 0,
+    "manaCost": 140,
+    "range": "90 ft",
+    "components": [
+      "V",
+      "S"
+    ],
+    "duration": null,
+    "concentration": false,
+    "channeling": false,
+    "damageType": "true",
+    "attackType": null,
+    "saveStat": null,
+    "damage": {
+      "modMultiplier": 10,
+      "flat": 139,
+      "dice": {
+        "count": 15,
+        "sides": 12
+      }
+    },
+    "healing": null,
+    "scaling": {
+      "manaCostIncrease": 35,
+      "damageIncrease": {
+        "modMultiplier": 2,
+        "flat": 32,
+        "dice": {
+          "count": 3,
+          "sides": 12
+        }
+      }
+    },
+    "description": "Reaction, when an ally within range is rendered unconscious by an ability: the creature responsible immediately takes [10x spell mod + 139 + 15d12] true damage. The punishment stays bound to it until the ally recovers from unconsciousness or gains a death stack; if the ally gains a death stack without first recovering, the responsible creature immediately takes additional true damage equal to twice the original damage, regardless of distance.",
+    "tags": [
+      "damage",
+      "control"
     ]
   },
   {
     "id": "divine-light-divine-chaos",
-    "name": "Divine Light / Divine Chaos",
+    "name": "Divine Light",
     "classId": "cleric",
     "level": 5,
     "apCost": 1,
-    "manaCost": 140,
+    "manaCost": 100,
     "range": "90 ft",
     "components": [
       "V",
@@ -2775,8 +2577,10 @@
     "saveStat": null,
     "damage": null,
     "healing": null,
-    "scaling": null,
-    "description": "Light: 90 ft cube, dissipates winds/clouds/darkness (unless from higher level spell). Chaos: 90 ft cube, creates wind/cloud/mist/darkness.",
+    "scaling": {
+      "manaCostIncrease": 20
+    },
+    "description": "Create a spark of divine light at a point within range, illuminating a fixed 90 ft cube. For the duration, winds, clouds, and darkness within the cube are suppressed and dissipated, whether natural or magical, except those produced by spells of a higher level than this casting. The illuminated area does not move with you.",
     "tags": [
       "utility"
     ]
@@ -2787,7 +2591,7 @@
     "classId": "cleric",
     "level": 5,
     "apCost": 2,
-    "manaCost": 220,
+    "manaCost": 200,
     "range": "300 ft",
     "components": [
       "V",
@@ -2802,7 +2606,7 @@
     "damage": null,
     "healing": null,
     "scaling": null,
-    "description": "Up to 100 creatures must WIS save or believe you are the true messenger of your god. Unaware of magic after spell ends. Only affects creatures capable of believing in gods.",
+    "description": "Choose up to 100 creatures within range that can perceive your manifestation (by sight or hearing). Creatures capable of understanding and believing in gods, and weaker than lesser gods, must WIS save or believe you are the one true messenger of your god for the duration. When the spell ends they do not realize magic was used.",
     "tags": [
       "debuff",
       "ritual",

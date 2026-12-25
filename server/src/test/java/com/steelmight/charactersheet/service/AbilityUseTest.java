@@ -67,9 +67,9 @@ class AbilityUseTest {
                 .hasMessageContaining("belongs to barbarian");
 
         assertThatThrownBy(() -> service.updateKnownAbilities("conq",
-                new UpdateAbilitiesRequest(List.of("overwhelming-power")))) // level 16
+                new UpdateAbilitiesRequest(List.of("overwhelming-power")))) // level 14
                 .isInstanceOf(ResponseStatusException.class)
-                .hasMessageContaining("requires level 16");
+                .hasMessageContaining("requires level 14");
 
         assertThatThrownBy(() -> service.updateKnownAbilities("conq",
                 new UpdateAbilitiesRequest(List.of("nonsense"))))
