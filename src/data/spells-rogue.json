@@ -28,7 +28,8 @@
         "modMultiplier": 1,
         "flat": 9,
         "dice": "1d10"
-      }
+      },
+      "description": "+50 mana + [spell modifier + 9 + 1d10] damage"
     },
     "description": "You throw a shadow shuriken in a direction. It travels 20 ft. All targets in its path must succeed on a dex saving throw or take [spell modifier + 9 + 1d10] slashing damage. The damage is halved for every consecutive creature hit.",
     "tags": [
@@ -65,7 +66,8 @@
         "modMultiplier": 1,
         "flat": 10,
         "dice": "1d6"
-      }
+      },
+      "description": "+15 mana + [spell modifier + 10 + 1d6] damage"
     },
     "description": "Apply: You mark a creature within range. Prock condition: The first time you damage the creature (any amount). Prock effect: the triggering ability deals an additional [spell modifier + 4 + 1d6] shadow damage",
     "tags": [
@@ -92,7 +94,10 @@
     "saveStat": null,
     "damage": null,
     "healing": null,
-    "scaling": null,
+    "scaling": {
+      "manaCostIncrease": 40,
+      "description": "+40 mana - can be used on spells of higher level (2nd lvl shadow slash can apply to 2nd lvl spells, etc.)"
+    },
     "description": "You enhance your next ability that deals damage. If it is a weapon attack, it deals shadow damage instead of the weapon’s damage type. If it is a spell that deals shadow damage, it ignores shadow resistance. Can only apply to spells of a level equal or lower to the cast level of this spell",
     "tags": [
       "damage",
@@ -130,7 +135,8 @@
         "modMultiplier": 1,
         "flat": 15,
         "dice": "2d12"
-      }
+      },
+      "description": "+50 mana + [spell modifier + 15 + 2d12] damage"
     },
     "description": "You throw a shadow shiv in a direction. Make a ranged spell attack against the first target in its path (within range). On a hit the target takes [spell modifier + 15 + 2d12] piercing damage.",
     "tags": [
@@ -157,7 +163,7 @@
     "damage": null,
     "healing": null,
     "scaling": null,
-    "description": "Apply: You mark a creature within melee range if you are holding a melee weapon and have the possibility of making an attack of opportunity (you are not snared, paralysed, etc.). Prock condition: The creature attempts to move out of your space Prock effect: You can use your reaction to make an attack of opportunity, even if the target disengages.If the attack hits - or in case of dual wielding if either weapon attack hits , the target must succeed on a Const saving throw or become rooted for ...",
+    "description": "Apply: You mark a creature within melee range if you are holding a melee weapon and have the possibility of making an attack of opportunity (you are not snared, paralysed, etc.). Prock condition: The creature attempts to move out of your space Prock effect: You can use your reaction to make an attack of opportunity, even if the target disengages.If the attack hits - or in case of dual wielding if either weapon attack hits , the target must succeed on a Const saving throw or become rooted for the rest of the turn (interrupts initial movement, too)",
     "tags": [
       "control"
     ]
@@ -182,12 +188,14 @@
     "damage": null,
     "healing": null,
     "scaling": {
-      "manaCostIncrease": 25
+      "manaCostIncrease": 25,
+      "description": "+25 mana + 1 spell level"
     },
-    "description": "You place a magical glyph on the ground (5 ft diameter) and choose a X-th level spell from the shadow trickster list (X being the level of this spell when you cast it). You cannot place the glyph directly underneath a creature (or in any way that would instantly trigger it). The first time a hostile creature steps on the glyph, it is activated and you (and your shadow) cast the spell (free of ap and mana cost) on the target. You have advantage on the attack roll/ the creature has disadvantage...",
+    "description": "You place a magical glyph on the ground (5 ft diameter) and choose a X-th level spell from the shadow trickster list (X being the level of this spell when you cast it). You cannot place the glyph directly underneath a creature (or in any way that would instantly trigger it). The first time a hostile creature steps on the glyph, it is activated and you (and your shadow) cast the spell (free of ap and mana cost) on the target. You have advantage on the attack roll/ the creature has disadvantage on the saving throw. If you are not in range to cast the spell, a shadow clone is spawned to cast the spell (your original shadow does not mimic it then), and then disappears. You can choose to throw a shuriken instead. You can use this spell for 2 ap, in which case creatures are unaware of you placing the glyph (or where you placed it), unless they have abilities that say otherwise. You can also choose to use this spell for 1 ap, in which case all creatures within sight will roll an Arcana check against [5 * your spell save DC]. Any creature that succeeds the check will be aware of you placing the glyph, and its position.",
     "tags": [
       "debuff",
-      "movement"
+      "movement",
+      "aoe"
     ]
   },
   {
@@ -296,7 +304,8 @@
         "modMultiplier": 1,
         "flat": 19,
         "dice": "3d12"
-      }
+      },
+      "description": "+70 mana + [spell modifier + 19 + 3d12] damage"
     },
     "description": "You throw a shadow arc in a direction that travels up to 30 ft. Two additional arcs are launched at 90 degrees from the hit point of the first one (one left one right). Make a ranged spell attack for the first creature hit by each bolt. On a hit a target takes [2 x spell modifier + 39 + 6d12] shadow damage. (vel'koz from league of legends q)",
     "tags": [
@@ -351,7 +360,7 @@
     "damage": null,
     "healing": null,
     "scaling": null,
-    "description": "You place down a box (cube with side of 1 ft), you choose how it looks. You can choose to make the box invisible (is detected by investigation against your spell DC). The first time a creature comes within 5 ft of the box a shadowy figure appears from it and all creatures within 10 ft of it must succeed on a will saving throw or be frightened for the duration (can repeat the saving throw at the end of each turn). Attacking a frightened creature deals an additional dice damage. If the frighten...",
+    "description": "You place down a box (cube with side of 1 ft), you choose how it looks. You can choose to make the box invisible (is detected by investigation against your spell DC). The first time a creature comes within 5 ft of the box a shadowy figure appears from it and all creatures within 10 ft of it must succeed on a will saving throw or be frightened for the duration (can repeat the saving throw at the end of each turn). Attacking a frightened creature deals an additional dice damage. If the frightened creature is in shadow/darkness the attack deals double damage instead. Frightened creatures that run leave shadow trails behind them.",
     "tags": [
       "damage",
       "control",
@@ -415,7 +424,8 @@
         "modMultiplier": 1,
         "flat": 19,
         "dice": "2d10"
-      }
+      },
+      "description": "+50 mana + [spell modifier + 19 + 2d10] damage"
     },
     "description": "You cast a 5 ft wide shadow claw in a direction (20 ft long line). All creatures in its path must succeed on a dex saving throw or take [2 x spell modifier + 29 + 4d10] shadow damage, be covered in a 5 ft radius shadow (that moves with them), and have their MS halved while walking away from you until the end of your next turn.",
     "tags": [
@@ -445,7 +455,8 @@
     "damage": null,
     "healing": null,
     "scaling": {
-      "manaCostIncrease": 25
+      "manaCostIncrease": 25,
+      "description": "+25 mana + [1 min] duration"
     },
     "description": "You force all creatures within range to make an int saving throw. On a fail they have an urge to look at you / away from you (you choose). People do not realise this is magic. If it makes sense for them to keep looking at/away from you they will up to the duration (if you are giving a speech they might continue looking at you, but if you are standing still and in silence they will look at you at cast and then go on minding their business.",
     "tags": [
@@ -484,7 +495,8 @@
         "modMultiplier": 2,
         "flat": 38,
         "dice": "2d20"
-      }
+      },
+      "description": "+50 mana + [2 x spell modifier + 38 + 2d20] damage"
     },
     "description": "Apply: You mark a creature within range that has damaged you the previous round. Prock condition: The creature damages you for at least 50% of your total hp in a single round Prock effect: the creature takes [4 x spell modifier + 76 + 4d20] true damage Secondary prock condition: The creature kills you Prock effect: the damage is increased by your maximum hp",
     "tags": [
@@ -546,7 +558,8 @@
         "modMultiplier": 1,
         "flat": 6,
         "dice": "2d12"
-      }
+      },
+      "description": "+50 mana + 10 ft range + [spell modifier + 6 + 2d12] damage"
     },
     "description": "You dash to a creature within range. If the target is in shadow it must succeed on a dex saving throw or take [3 x spell modifier + 28 + 6d12] weapon type damage. If you were hiding/invisible/etc. The target must succeed on a const saving throw or be stunned for 1 turn.",
     "tags": [
@@ -575,7 +588,8 @@
     "damage": null,
     "healing": null,
     "scaling": {
-      "manaCostIncrease": 80
+      "manaCostIncrease": 80,
+      "description": "+80 mana + 1 copy"
     },
     "description": "You create 3 copies of you around you that mimic your actions (but deal no damage). Whenever a creature targets you with an attack they must roll a 1d(1 + nr of copies_) and only on a 1 do they hit you, otherwise they hit a clone. If the attack does hit the copy is dispelled. Aoes only damage you and do not reveal who the real one is.",
     "tags": [
@@ -666,7 +680,8 @@
         "modMultiplier": 1,
         "flat": 16,
         "dice": "3d12"
-      }
+      },
+      "description": "+50 mana + [spell modifier + 16 + 3d12] damage"
     },
     "description": "You launch a shadowy spear in a direction. Make a ranged spell attack against the first creature in its path. On a hit the target takes [3 x spell modifier + 60 + 10d12] piercing damage.",
     "tags": [
@@ -719,7 +734,8 @@
     "damage": null,
     "healing": null,
     "scaling": {
-      "manaCostIncrease": 50
+      "manaCostIncrease": 50,
+      "description": "+50 mana + 1 target OR + 1 event"
     },
     "description": "You force a creature within range to make an int saving throw or forget an event (you choose) that just happened.",
     "tags": [
@@ -756,9 +772,10 @@
         "modMultiplier": 2,
         "flat": 35,
         "dice": "5d10"
-      }
+      },
+      "description": "+25 mana + [2 x spell modifier + 35 + 5d10] damage"
     },
-    "description": "You bind yourself to a creature within range. After 2 combat rounds (the one of the cast included), the bind penetrates the foe’s mind and terrifies them for the duration also dealing [8 x spell modifier + 150 + 20d10] psychic damage. The target must stay within 30 ft of you or the link breaks and the spell is wasted. While terrified your attacks against the foe have advantage and they have disadvantage on saving throws against you. While they are under this spell’s effect and in the shadow: ...",
+    "description": "You bind yourself to a creature within range. After 2 combat rounds (the one of the cast included), the bind penetrates the foe’s mind and terrifies them for the duration also dealing [8 x spell modifier + 150 + 20d10] psychic damage. The target must stay within 30 ft of you or the link breaks and the spell is wasted. While terrified your attacks against the foe have advantage and they have disadvantage on saving throws against you. While they are under this spell’s effect and in the shadow: shadow lunge and shadow devastation are automatically applied (free of cost). Will saving throw to end the effect.",
     "tags": [
       "damage",
       "debuff",
@@ -821,7 +838,8 @@
         "modMultiplier": 1,
         "flat": 6,
         "dice": "2d8"
-      }
+      },
+      "description": "+30 mana + [spell modifier + 6 + 2d8] damage"
     },
     "description": "You become a shadow and go into the sky. You can, at any point until the start of your next turn (when this is recast automatically), choose a point within range and dive there. All creatures within 10 ft of the landing spot must roll a dex saving throw, taking [4 x spell modifier + 31 + 6d8] shadow damage on a fail, or half as much on a success. Shadow diving on a creature doing an interruptible attack will interrupt the attack if they fail the saving throw.",
     "tags": [
@@ -859,7 +877,8 @@
         "modMultiplier": 1,
         "flat": 23,
         "dice": "3d12"
-      }
+      },
+      "description": "+35 mana + [spell modifier + 23 + 3d12] damage"
     },
     "description": "Apply: You mark an object within range that noone is holding, or a spot on the ground within range that noone is occupying. Prock condition: The first time a creature touches it. Prock effect: the creature takes [4 x spell modifier + 102 + 12d12] shadow damage and the creature is always considered to be in shadows for up to 1 hour.",
     "tags": [
@@ -921,7 +940,8 @@
         "modMultiplier": 1,
         "flat": 22,
         "dice": "4d10"
-      }
+      },
+      "description": "+50 mana + [spell modifier + 22 + 4d10] damage"
     },
     "description": "You throw an orb in a direction by exactly [range] ft. At the start of your next turn the orb explodes dealing [4 x spell modifier + 98 + 14d10] shadow damage to all creatures within 15 ft of it.",
     "tags": [
@@ -951,7 +971,7 @@
     "damage": null,
     "healing": null,
     "scaling": null,
-    "description": "You try to use your magical powers and charisma to force a target’s mind into submission. You ask the creature a question, or tell them to do an action. If the question is sensible and not something the target would particularly try to hide or lie about, or if the action is something normal, that does not directly harm the target, or contradict its will (for example a soldier that was given orders), they must succeed on a will saving throw or answer the question/follow your command. If the qu...",
+    "description": "You try to use your magical powers and charisma to force a target’s mind into submission. You ask the creature a question, or tell them to do an action. If the question is sensible and not something the target would particularly try to hide or lie about, or if the action is something normal, that does not directly harm the target, or contradict its will (for example a soldier that was given orders), they must succeed on a will saving throw or answer the question/follow your command. If the question is of sensible nature, or the command against its will, they have advantage on the saving throw, and the save DC is lowered by [5]. If the question probes the biggest secret of a creature (for example a sage’s life long research dark result) or the command would severely harm or kill the creature (directly), the spell does not work If the spell fails, a successful investigation check will allow the creature to figure out magic was cast on it. Otherwise, the creature is unaware.",
     "tags": [
       "damage",
       "shadow"
@@ -999,10 +1019,14 @@
     "concentration": false,
     "channeling": false,
     "damageType": "shadow",
-    "attackType": null,
+    "attackType": "savingThrow",
     "saveStat": "const",
     "halfDamageOnSave": true,
-    "damage": null,
+    "damage": {
+      "modMultiplier": 5,
+      "flat": 170,
+      "dice": "10d12"
+    },
     "healing": null,
     "scaling": null,
     "description": "You consume all the shadow within range (all shadows become dim light after being consumed) to create a sudden explosion of darkness. All creatures standing in consumed shadow except for you must roll a Const saving throw, taking [5 x spell modifier + 170 + 10d12] shadow damage on a fail, or half as much on a success.",

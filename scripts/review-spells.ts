@@ -30,7 +30,9 @@ interface Spell {
   apCost: number | null;
   manaCost: number | null;
   range: string | null;
+  components?: string[];
   duration: string | null;
+  scaling?: { description?: string } | null;
   concentration: boolean;
   channeling: boolean;
   damageType: string | null;
@@ -112,6 +114,8 @@ const rows = spells.map((s) => {
     mana: s.manaCost,
     range: s.range,
     duration: s.duration,
+    comp: s.components?.length ? s.components.join(', ') : null,
+    higher: s.scaling?.description ?? null,
     mech: mech.join(' · '),
     desc: s.description,
     tags: s.tags ?? [],
@@ -258,10 +262,11 @@ function rowHtml(s) {
   return '<article class="spell' + (bare ? ' bare' : '') + '">' +
     '<div class="meta"><h3 class="name">' + esc(s.name) + '</h3>' +
     '<div class="sub">' + esc(s.cls) + ' · Level ' + s.level + '</div>' +
-    '<dl class="stats">' + stat('AP', s.ap) + stat('Mana', s.mana) + stat('Range', s.range) + stat('Duration', s.duration) + '</dl>' +
+    '<dl class="stats">' + stat('AP', s.ap) + stat('Mana', s.mana) + stat('Range', s.range) + stat('Duration', s.duration) + stat('Components', s.comp) + '</dl>' +
     '<div class="id" title="Copy id" data-id="' + esc(s.id) + '">' + esc(s.id) + '</div></div>' +
     '<div class="body">' + (s.mech ? '<div class="mech">' + esc(s.mech) + '</div>' : '') +
     '<p class="desc">' + esc(s.desc) + '</p>' +
+    (s.higher ? '<p class="desc" style="margin-top:6px"><b>At higher levels:</b> ' + esc(s.higher) + '</p>' : '') +
     '<div class="tags">' + s.tags.map((t) => chipHtml(t, false)).join('') + '</div></div></article>';
 }
 

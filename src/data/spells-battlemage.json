@@ -29,7 +29,8 @@
         "modMultiplier": 1,
         "flat": 0,
         "dice": "1d4"
-      }
+      },
+      "description": "+25 mana + [spell modifier + 1d4] damage"
     },
     "description": "You enhance a weapon with a fiery aura. Attacking a target sets it on fire; at the start of their turn they burn for [spell modifier + 1d4] fire damage. Stacks up to 3 times.",
     "tags": [
@@ -68,7 +69,8 @@
         "modMultiplier": 1,
         "flat": 0,
         "dice": null
-      }
+      },
+      "description": "+15 mana + [spell modifier] damage + [5] MS slow"
     },
     "description": "You enhance a weapon with a frost aura. Attacks deal [spell modifier] additional ice damage and reduce MS by 5 for 1 turn. Stacks up to 4 times.",
     "tags": [
@@ -107,7 +109,8 @@
         "modMultiplier": 1,
         "flat": 4,
         "dice": "1d8"
-      }
+      },
+      "description": "+30 mana + [spell modifier + 4 + 1d8] damage"
     },
     "description": "You enhance a weapon with an acidic aura. Attacks deal [spell modifier + 3 + 1d8] bonus poison damage and lower AC by 1. Stacks up to 3 times; stacks disappear at end of creature's turn.",
     "tags": [
@@ -146,7 +149,8 @@
         "modMultiplier": 1,
         "flat": 4,
         "dice": "1d6"
-      }
+      },
+      "description": "+30 mana + [spell modifier + 4 + 1d6] damage"
     },
     "description": "You enhance a weapon with stored force. Attacks produce a 15 ft long, 5 ft wide impact wave; creatures failing a DEX save take [spell modifier + 3 + 1d6] force damage (ignores armor).",
     "tags": [
@@ -263,7 +267,8 @@
         "modMultiplier": 1,
         "flat": 0,
         "dice": null
-      }
+      },
+      "description": "+30 mana + [spell modifier] damage/attack; +[2d8] shock damage;"
     },
     "description": "You enhance a weapon with a shock aura. Attacks deal [2 x spell modifier] additional lightning damage and a spark jumps to the nearest enemy within 15 ft dealing [4d8] lightning damage (ignores armor).",
     "tags": [
@@ -332,7 +337,8 @@
         "modMultiplier": 1,
         "flat": 0,
         "dice": "2d10"
-      }
+      },
+      "description": "+50 mana + [spell modifier + 2d10] damage"
     },
     "description": "You enhance a weapon with fire sparks. Attacks cause 2 sparks to jump to the 2 nearest enemies within 10 ft, each taking [2 x spell modifier + 4d10] fire damage (ignores armor).",
     "tags": [
@@ -373,7 +379,8 @@
         "modMultiplier": 1,
         "flat": 0,
         "dice": "2d12"
-      }
+      },
+      "description": "+50 mana + [spell modifier + 2d12] damage"
     },
     "description": "You enhance a weapon with lightning aura. Attacks call lightning on the target's location; all creatures (except you) within 10 ft must DEX save or take [2 x spell modifier + 4d12] lightning damage.",
     "tags": [
@@ -404,7 +411,8 @@
     "damage": null,
     "healing": null,
     "scaling": {
-      "manaCostIncrease": 20
+      "manaCostIncrease": 20,
+      "description": "+20 mana + [10] ft range"
     },
     "description": "You enhance a weapon to strike at range. For the rest of the turn your attacks with that weapon have 20 ft range. At higher levels: +10 ft range.",
     "tags": [
@@ -607,7 +615,8 @@
         "modMultiplier": 1,
         "flat": 3,
         "dice": "1d10"
-      }
+      },
+      "description": "+35 mana + [spell modifier + 3 + 1d10] damage"
     },
     "description": "You enhance a weapon with an ancient brand of fire. The weapon deals [3 x spell modifier + 9 + 3d10] bonus fire damage on hit for the duration.",
     "tags": [
@@ -729,7 +738,8 @@
         "modMultiplier": 1,
         "flat": 8,
         "dice": "1d10"
-      }
+      },
+      "description": "+50 mana + [spell modifier + 8 + 1d10] damage"
     },
     "description": "You enhance a weapon to contaminate targets. Each hit applies a contamination stack. At the start of their turn, the creature takes [4 x spell modifier + 33 + 4d10] poison damage per stack. At 5 stacks, contamination spreads to all enemies within 10 ft.",
     "tags": [
@@ -769,7 +779,8 @@
         "modMultiplier": 1,
         "flat": 7,
         "dice": "2d8"
-      }
+      },
+      "description": "+50 mana + [spell modifier + 7 + 2d8] damage"
     },
     "description": "You enhance a weapon to call upon the dead. Each hit spawns a ghostly apparition that makes a ranged attack against a foe within 40 ft, dealing [4 x spell modifier + 30 + 8d8] spectral damage (does not ignore armor).",
     "tags": [
@@ -809,7 +820,8 @@
         "modMultiplier": 1,
         "flat": 15,
         "dice": "2d10"
-      }
+      },
+      "description": "+50 mana + [spell modifier + 15 + 2d10] damage"
     },
     "description": "You enhance a weapon. The next hit summons a thunder wave in a 40 ft long, 5 ft wide line. Creatures must STR save or take [4 x spell modifier + 63 + 8d10] force damage and be pushed back 1d4 x 10 ft. Half damage on success.",
     "tags": [
@@ -1040,7 +1052,8 @@
         "modMultiplier": 1,
         "flat": 5,
         "dice": "2d10"
-      }
+      },
+      "description": "+25 mana + [spell modifier + 5 + 2d10] damage"
     },
     "description": "Make a melee spell attack against a target. On hit, the target takes [spell modifier + 11 + 2d10] pure damage.",
     "tags": [
@@ -1077,7 +1090,8 @@
         "modMultiplier": 1,
         "flat": 14,
         "dice": "2d12"
-      }
+      },
+      "description": "+50 mana + [spell modifier + 14 + 2d12] damage"
     },
     "description": "You cast a wave of fire in a 15 ft cone in front of you. Creatures must DEX save or take [spell modifier + 9 + 2d12] fire damage.",
     "tags": [
@@ -1114,7 +1128,8 @@
         "modMultiplier": 1,
         "flat": 15,
         "dice": "2d8"
-      }
+      },
+      "description": "+50 mana + [spell modifier + 15 + 2d8] damage"
     },
     "description": "You throw a radiant orb that bounces up to 1 time to random enemies within 10 ft. Targets must DEX save or take [spell modifier + 9 + 2d8] light damage and illuminates 5 ft area for 1 min.",
     "tags": [
@@ -1152,7 +1167,8 @@
         "modMultiplier": 1,
         "flat": 18,
         "dice": "2d8"
-      }
+      },
+      "description": "+50 mana + [spell modifier + 18 + 2d8] damage"
     },
     "description": "You create a wave of thunder in a 10 ft area around you. Creatures must CON save or take [spell modifier + 13 + 2d8] thunder damage.",
     "tags": [
@@ -1189,7 +1205,8 @@
         "modMultiplier": 1,
         "flat": 7,
         "dice": "1d8"
-      }
+      },
+      "description": "+15 mana + [spell modifier + 7 + 1d8] damage"
     },
     "description": "You slam the ground creating a thin sheet of fire within 30 ft. Enemy creatures must DEX save or take [spell modifier + 4 + 1d8] fire damage. All ignitable surfaces catch fire.",
     "tags": [
@@ -1226,7 +1243,8 @@
         "modMultiplier": 1,
         "flat": 16,
         "dice": "2d12"
-      }
+      },
+      "description": "+50 mana + [spell modifier + 16 + 2d12] damage + [10] MS slow"
     },
     "description": "Make a melee spell attack. On hit the target takes [spell modifier + 10 + 2d12] ice damage and MS is reduced by 10 for a round.",
     "tags": [
@@ -1291,7 +1309,8 @@
         "modMultiplier": 1,
         "flat": 15,
         "dice": "2d12"
-      }
+      },
+      "description": "+50 mana + [spell modifier + 15 + 2d12] damage;+ [1] AC reduction"
     },
     "description": "Make a melee spell attack. On hit, the target takes [2 x spell modifier + 30 + 4d12] poison damage and AC is reduced by 2 (cannot stack).",
     "tags": [
@@ -1329,7 +1348,8 @@
         "modMultiplier": 1,
         "flat": 14,
         "dice": "2d10"
-      }
+      },
+      "description": "+50 mana + [spell modifier + 14 + 2d10] damage"
     },
     "description": "You emit a wave of poison. All creatures (except you) within range must CON save or take [2 x spell modifier + 28 + 4d10] poison damage. You become resistant to poison for the duration.",
     "tags": [
@@ -1368,7 +1388,8 @@
         "modMultiplier": 1,
         "flat": 16,
         "dice": "2d12"
-      }
+      },
+      "description": "+50 mana + [spell modifier + 16 + 2d12] damage"
     },
     "description": "You exhale darkness in a 15 ft cone. All creatures (including you) must DEX save or take [2 x spell modifier + 33 + 4d12] shadow damage. You automatically take the damage.",
     "tags": [
@@ -1406,7 +1427,8 @@
         "modMultiplier": 1,
         "flat": 12,
         "dice": "2d8"
-      }
+      },
+      "description": "+50 mana + [spell modifier + 12 + 2d8] damage"
     },
     "description": "You throw an ice orb that bounces up to 3 times to random enemies within 10 ft. Targets must DEX save or take [2 x spell modifier + 24 + 4d8] ice damage. Consuming a slow grants an additional bounce.",
     "tags": [
@@ -1444,7 +1466,8 @@
         "modMultiplier": 1,
         "flat": 15,
         "dice": "1d10"
-      }
+      },
+      "description": "+50 mana + [spell modifier + 15 + 1d10] damage; + [2d10] fire damage at the start of the turn;"
     },
     "description": "Make a melee spell attack. On hit the target takes [2 x spell modifier + 31 + 2d10] fire damage and is set on fire, taking [4d10] fire damage at the start of their turn (ignores armor).",
     "tags": [
@@ -1481,7 +1504,8 @@
         "modMultiplier": 1,
         "flat": 8,
         "dice": "2d8"
-      }
+      },
+      "description": "+30 mana + [spell modifier + 8 + 2d8] damage"
     },
     "description": "You cast an aura of light. All enemy creatures within 15 ft must CON save or take [2 x spell modifier + 16 + 4d8] light damage and be blinded for 1 turn.",
     "tags": [
@@ -1520,7 +1544,8 @@
         "modMultiplier": 1,
         "flat": 25,
         "dice": "2d12"
-      }
+      },
+      "description": "+50 mana + [spell modifier + 25 + 2d12] shield"
     },
     "description": "You gain temporary HP equal to [2 x spell modifier + 50 + 4d12] for each enemy creature within 10 ft. Temporary HP expires at the end of the duration.",
     "tags": [
@@ -1585,7 +1610,8 @@
         "modMultiplier": 1,
         "flat": 16,
         "dice": "2d12"
-      }
+      },
+      "description": "+65 mana + [spell modifier + 16 + 2d12] damage"
     },
     "description": "You explode in a burst of fire. All creatures within 10 ft must DEX save or take [3 x spell modifier + 47 + 6d12] fire damage, half on success. You take full damage. The area becomes a fire surface.",
     "tags": [
@@ -1623,7 +1649,8 @@
         "modMultiplier": 1,
         "flat": 8,
         "dice": "1d6"
-      }
+      },
+      "description": "+30 mana + [spell modifier + 8 + 1d6] damage"
     },
     "description": "You create an earthquake in the area within 60 ft. Enemy creatures must CON save or take [3 x spell modifier + 24 + 3d6] force damage and be knocked prone.",
     "tags": [
@@ -1661,7 +1688,8 @@
         "modMultiplier": 1,
         "flat": 8,
         "dice": "2d10"
-      }
+      },
+      "description": "+35 mana + [spell modifier + 8 + 2d10] damage"
     },
     "description": "You breathe poison in a 15 ft cone. Creatures must CON save or take [3 x spell modifier + 23 + 6d10] poison damage and become poisoned until the end of your next turn.",
     "tags": [
@@ -1698,7 +1726,8 @@
         "modMultiplier": 1,
         "flat": 5,
         "dice": "2d8"
-      }
+      },
+      "description": "+50 mana + [spell modifier + 5 + 2d8] damage; + [1d8] shadow damage over time;"
     },
     "description": "You throw a shadow orb that bounces up to 4 times. Targets must DEX save or take [3 x spell modifier + 16 + 6d8] shadow damage and be engulfed in shadows, taking [3d8] shadow damage at the start of each turn until they deal damage to you.",
     "tags": [
@@ -1735,7 +1764,8 @@
         "modMultiplier": 1,
         "flat": 9,
         "dice": "2d12"
-      }
+      },
+      "description": "+30 mana + [spell modifier + 9 + 2d12] damage"
     },
     "description": "Make a melee spell attack. On hit the target takes [3 x spell modifier + 24 + 6d12] lightning damage and starts their turn with 2 less AP (cannot stack).",
     "tags": [
@@ -1772,7 +1802,8 @@
         "modMultiplier": 1,
         "flat": 10,
         "dice": "2d10"
-      }
+      },
+      "description": "+30 mana + [spell modifier + 10 + 2d10] damage"
     },
     "description": "You force a target in melee range to make a CON save. On fail they take [3 x spell modifier + 15 + 6d10] pure damage and are silenced for 1 turn.",
     "tags": [
@@ -1810,7 +1841,8 @@
         "modMultiplier": 1,
         "flat": 15,
         "dice": "1d10"
-      }
+      },
+      "description": "+50 mana + [spell modifier + 15 + 1d10] damage"
     },
     "description": "You release up to 6 arcing bolts of electricity to creatures within 30 ft (no 2 arcs to the same creature). Targets must DEX save or take [3 x spell modifier + 45 + 3d10] lightning damage.",
     "tags": [
@@ -1875,7 +1907,8 @@
         "modMultiplier": 1,
         "flat": 15,
         "dice": "2d10"
-      }
+      },
+      "description": "+50 mana + [spell modifier + 15 + 2d10] damage"
     },
     "description": "You breathe freezing wind in a 15 ft cone. Creatures must CON save or take [4 x spell modifier + 47 + 8d10] ice damage and be frozen for 1 round. Half damage on success.",
     "tags": [
@@ -1913,7 +1946,8 @@
         "modMultiplier": 1,
         "flat": 12,
         "dice": "2d12"
-      }
+      },
+      "description": "+50 mana + [spell modifier + 12 + 2d12] damage"
     },
     "description": "Make a melee spell attack. On hit the target takes [4 x spell modifier + 46 + 8d12] spectral damage and becomes ethereal for 1 turn.",
     "tags": [
@@ -1951,7 +1985,8 @@
         "modMultiplier": 1,
         "flat": 10,
         "dice": "2d6"
-      }
+      },
+      "description": "+50 mana + [spell modifier + 10 + 2d6] damage"
     },
     "description": "You throw a fireball that bounces up to 5 times to enemies within 10 ft. Targets must DEX save or take [4 x spell modifier + 42 + 8d6] fire damage, half on success. Kills reset the bounce count.",
     "tags": [
@@ -1989,7 +2024,8 @@
         "modMultiplier": 1,
         "flat": 15,
         "dice": "2d10"
-      }
+      },
+      "description": "+50 mana + [spell modifier + 15 + 2d10] damage"
     },
     "description": "You cast lightning in a 15 ft area around you. ALL creatures (including you) must DEX save. You auto-take half damage. On fail: [4 x spell modifier + 62 + 8d10] lightning damage. If no allies harmed, targets have doubled AP costs next turn.",
     "tags": [
@@ -2027,7 +2063,8 @@
         "modMultiplier": 1,
         "flat": 2,
         "dice": "1d6"
-      }
+      },
+      "description": "+50 mana + [spell modifier + 2 + 1d6] initial damage; + [5d6] bonus poison damage"
     },
     "description": "You throw a poison orb that bounces up to 10 times to creatures within 10 ft. Targets must DEX save or take [4 x spell modifier + 6 + 4d6] poison damage. Taking damage 3 times triggers an additional [20d6] poison damage.",
     "tags": [
@@ -2264,7 +2301,8 @@
         "modMultiplier": 1,
         "flat": 14,
         "dice": "1d12"
-      }
+      },
+      "description": "+15 mana +[2 × spell modifier] fire damage for empowered hits; +[spell modifier + 14 + 1d12] final burst damage."
     },
     "description": "Your next 2 attacks deal [spell modifier] additional fire damage. On the third hit against the same target, the creature bursts into flames taking [spell modifier + 10 + 1d12] fire damage and gaining 1 stack of lasting punishment. Spell ends early if you switch targets.",
     "tags": [
@@ -2302,7 +2340,8 @@
         "modMultiplier": 1,
         "flat": 21,
         "dice": "4d8"
-      }
+      },
+      "description": "+40 mana + [spell modifier + 21 + 4d8] damage"
     },
     "description": "You strike the ground in a 10 ft long, 5 ft wide line. Creatures must DEX save or take [spell modifier + 8 + 2d8] cold damage and have halved movement speed when moving away from you until end of your next turn.",
     "tags": [
@@ -2341,7 +2380,8 @@
         "modMultiplier": 1,
         "flat": 6,
         "dice": "4d6"
-      }
+      },
+      "description": "+25 mana + [spell modifier + 6 + 4d6] damage"
     },
     "description": "A burning aura surrounds you. At the start of each turn, all creatures within 5 ft take [spell modifier + 3 + 2d6] fire damage (ignores armor). Concentration cannot be broken by damage.",
     "tags": [
@@ -2380,7 +2420,8 @@
         "modMultiplier": 1,
         "flat": 23,
         "dice": "3d10"
-      }
+      },
+      "description": "+40 mana + [spell modifier + 23 + 3d10] damage"
     },
     "description": "You release a wave of force from your weapon at a creature within range. Make a ranged spell attack dealing [spell modifier + 18 + 1d10] force damage.",
     "tags": [
@@ -2409,7 +2450,8 @@
     "damage": null,
     "healing": null,
     "scaling": {
-      "manaCostIncrease": 20
+      "manaCostIncrease": 20,
+      "description": "+20 mana + [1] round duration"
     },
     "description": "While you have at least 2 stacks of lasting punishment on any target, you become resistant to physical damage from normal and silvered weapons for 1 round. Effect ends if the target loses its stacks. At higher levels: +1 round duration.",
     "tags": [
@@ -2472,7 +2514,8 @@
         "modMultiplier": 1,
         "flat": 18,
         "dice": "4d8"
-      }
+      },
+      "description": "+40 mana + [spell modifier + 18 + 4d8] shield gained"
     },
     "description": "If any creature has stacks of lasting punishment, you gain temporary HP equal to [spell modifier + 8 + 2d8] per stack. Temp HP expires after duration or at end of combat. Cannot recast until duration ends.",
     "tags": [
@@ -2535,7 +2578,8 @@
         "modMultiplier": 1,
         "flat": 27,
         "dice": "2d10"
-      }
+      },
+      "description": "+55 mana + [spell modifier + 27 + 2d10] damage"
     },
     "description": "You swing your weapon in a 10 ft cone. Enemy creatures must DEX save or take [2 x spell modifier + 37 + 4d10] weapon damage type. You heal for half the total damage dealt.",
     "tags": [
@@ -2600,7 +2644,8 @@
         "modMultiplier": 1,
         "flat": 5,
         "dice": "2d6"
-      }
+      },
+      "description": "+25 mana + [spell modifier + 5 + 2d6] poison damage on aura; + [spell modifier + 34 + 2d12] additional poison damage from repeated exposure"
     },
     "description": "A poisonous aura surrounds you. At the start of each turn, creatures within 5 ft take [2 x spell modifier + 6 + 4d6] poison damage. Consecutive turn hits also deal [2 x spell modifier + 25 + 6d12] bonus poison damage. Concentration unbreakable by damage.",
     "tags": [
@@ -2630,7 +2675,8 @@
     "damage": null,
     "healing": null,
     "scaling": {
-      "manaCostIncrease": 25
+      "manaCostIncrease": 25,
+      "description": "+25 mana - 1 stack of lasting pain required"
     },
     "description": "Your next weapon attack that hits a creature with at least 2 stacks of lasting punishment forces a CON save or knocked prone. Cannot cast if no target has 2+ stacks. At higher levels: -1 stack required.",
     "tags": [
@@ -2712,7 +2758,8 @@
     "damage": null,
     "healing": null,
     "scaling": {
-      "manaCostIncrease": 45
+      "manaCostIncrease": 45,
+      "description": "3rd level: +45 mana — also blocks spell attacks; 4th level: +45 mana — also blocks any damage source (weapon attacks, spell attacks, abilities like dragon breath)"
     },
     "description": "Consume lasting punishment stacks to gain a shield that negates the next [stacks consumed] weapon attacks. At 3rd level (+45 mana): also blocks spell attacks. At 4th level (+45 mana): blocks any damage source.",
     "tags": [
@@ -2740,7 +2787,8 @@
     "damage": null,
     "healing": null,
     "scaling": {
-      "manaCostIncrease": 15
+      "manaCostIncrease": 15,
+      "description": "+15 mana - [5 ft] maximum tether range"
     },
     "description": "You bind a creature with an arcane tether. If it moves more than 20 ft away, it must CHA save or be stopped. Lasting punishment stacks add effects: 1=disadvantage on save, 2=auto-fail, 3=halved speed, 4=speed 0, 5=undispellable, 6=target dragged. At higher levels: -5 ft tether range.",
     "tags": [
@@ -2829,7 +2877,8 @@
         "modMultiplier": 1,
         "flat": 23,
         "dice": "2d10"
-      }
+      },
+      "description": "+70 mana + [spell modifier + 23 + 2d10] damage"
     },
     "description": "You create a 60 ft long, 5 ft wide magic surface. A spectral arm drags creatures toward you. DEX save or take [3 x spell modifier + 58 + 6d10] spectral damage and be pulled to nearest unoccupied space.",
     "tags": [
@@ -2869,7 +2918,8 @@
         "modMultiplier": 1,
         "flat": 3,
         "dice": "1d4"
-      }
+      },
+      "description": "+15 mana + [spell modifier + 3 + 1d4] damage"
     },
     "description": "A grey aura lingers around you. At the start of each turn, spears pierce the ground hitting creatures within 5 ft for [3 x spell modifier + 13 + 3d4] piercing damage. STR save or rooted for 1 turn. Hit by all 6 waves = rooted for 1 hour (unbreakable).",
     "tags": [
@@ -2899,7 +2949,8 @@
     "damage": null,
     "healing": null,
     "scaling": {
-      "manaCostIncrease": 50
+      "manaCostIncrease": 50,
+      "description": "+50 mana + 25 ft range"
     },
     "description": "Choose a target. Your attacks against the target have 50 ft range until the end of your next turn. At higher levels: +25 ft range.",
     "tags": [
@@ -3016,7 +3067,8 @@
         "modMultiplier": 1,
         "flat": 0,
         "dice": "2d6"
-      }
+      },
+      "description": "+30 mana + [spell modifier + 2d6] damage"
     },
     "description": "A brown aura lingers around you. At the start of your turn all creatures within 5 ft take [4 x spell modifier + 8d6] force damage. A creature hit 2 turns in a row is knocked prone.",
     "tags": [

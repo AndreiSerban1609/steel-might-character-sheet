@@ -366,6 +366,39 @@ class CastActionTest {
             assertThat(response.snapshot().mana().current()).isEqualTo(65);
         }
 
+        /** An increase the doc writes in two parts ("+70 mana + [mod + 8 + 1d12] initial damage
+         *  + [3d4] additional fire damage") still adds its first part: dice 3×5, flat 11+8, mod 2×3. */
+        @Test
+        void upcastAddsTheFirstPartOfATwoPartIncrease() {
+            var c = sorcerer(5, "flame-bolt");
+            c.setClassId("elementalist");
+            repo.save(c);
+            var response = service.cast("sorcerer", new CastRequest("flame-bolt", 2));
+
+            assertThat(response.snapshot().mana().current()).isEqualTo(15); // 100 − (15 + 70)
+            @SuppressWarnings("unchecked")
+            var damage = (java.util.Map<String, Object>) response.resolution().getPayload().get("damage");
+            assertThat(damage.get("rolls")).isEqualTo(List.of(5, 5, 5));
+            assertThat(damage.get("total")).isEqualTo(40);
+        }
+
+        /** An upcast heal grows too: Renewal membrane 2d4 + 2, plus 2d4 + 7 for the extra level
+         *  (d4s land on 4; the guardian's WIS modifier here is 0). */
+        @Test
+        void upcastAddsTheHealingIncrease() {
+            var c = sorcerer(5, "renewal-membrane");
+            c.setPathId("warrior");
+            c.setClassId("guardian");
+            repo.save(c);
+            var response = service.cast("sorcerer", new CastRequest("renewal-membrane", 2));
+
+            assertThat(response.snapshot().mana().current()).isEqualTo(50); // 100 − (10 + 40)
+            @SuppressWarnings("unchecked")
+            var healing = (java.util.Map<String, Object>) response.resolution().getPayload().get("healing");
+            assertThat(healing.get("rolls")).isEqualTo(List.of(4, 4, 4, 4));
+            assertThat(healing.get("total")).isEqualTo(25);
+        }
+
         /** Q23: flat mana-cost reduction applies before the floor at 0. */
         @Test
         void manaCostReductionEffectLowersTheSpend() {

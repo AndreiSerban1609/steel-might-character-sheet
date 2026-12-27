@@ -398,7 +398,7 @@
       },
       {
         "level": 2,
-        "name": "Divine Intervention - Burden of Weakness",
+        "name": "Divine Intervention - Burden of Humility",
         "type": "active",
         "apCost": 0,
         "description": "Free on your turn, or as a reaction when an enemy uses an ability to attack an ally: apply up to [your stack threshold] weakened stacks to yourself and twice that many to the triggering (or a chosen) enemy. You cannot use any Divine Intervention while still affected by a negative effect you inflicted on yourself this way."
@@ -417,7 +417,7 @@
       },
       {
         "level": 8,
-        "name": "Divine Intervention - Burden of Decay",
+        "name": "Divine Intervention - Burden of Mortification",
         "type": "active",
         "apCost": 0,
         "description": "Free on your turn, or as a reaction when an enemy uses a healing ability: apply up to [your stack threshold] decaying stacks to yourself and twice that many to the triggering (or a chosen) enemy. Same restriction as every Divine Intervention."
@@ -439,6 +439,13 @@
         "name": "Requital of the Devoted",
         "type": "active",
         "description": "If you spend all your AP in a turn on healing abilities that restore HP to creatures below max HP, choose one free effect at the end of that turn: Escape (teleport up to 80 ft, no attacks of opportunity), Retaliate (cast 3 Sacred Bolts for free, at the average level of the healing spells you cast this turn, rounded up), or Defend (until the start of your next turn, halve all damage you take after armor and resistances, rounded up)."
+      },
+      {
+        "level": 14,
+        "name": "Divine Intervention - Burden of Restraint",
+        "type": "active",
+        "apCost": 0,
+        "description": "Free on your turn, or as a reaction when an enemy uses an ability to attack an ally: apply up to [your stack threshold] stunned stacks to yourself and [1.5 x that number, rounded up] to the triggering (or a chosen) enemy. Same restriction as every Divine Intervention."
       },
       {
         "level": 14,
@@ -1828,6 +1835,12 @@
       },
       {
         "level": 14,
+        "name": "Sabotage - Master",
+        "type": "system",
+        "description": "New Sabotage effects: Treachery (11: you choose the targets or target point of the creature's next ability, allies or enemies alike - range, line of sight, size and target-count limits still apply; the target is unaware), Incapacitate (8: [level / 4, rounded up] stunned stacks), Lockdown (4: for 1 round the target cannot teleport or travel between planes, and cannot Hide or become Hidden or Invisible; the target is aware)."
+      },
+      {
+        "level": 14,
         "name": "Expert Eyes",
         "type": "passive",
         "description": "Sense invisible creatures within 30ft (not exact location). Sense magically protected treasure and gold piles over 100 within 200ft."
@@ -2259,7 +2272,7 @@
         "level": 14,
         "name": "Empower Magic - Master",
         "type": "system",
-        "description": "Costs 100 mana. Options: Wild Spell (cast random d12 spell), Ethereal Spell (WILL save or halved physical/doubled magic dmg), Banishing Spell (WIS save or banished 1 min), Transport Spell (CHA save or teleported 30ft), Combusting Spell (targets explode for 6d10 fire in 5ft). (Old text - the doc marks it outdated; rewrite pending.)"
+        "description": "Master Arcane Symbols: Wild Magic (Manifestation; cost to be determined - on hold in the doc; also cast a random spell from a set list at a fixed level, free of AP and mana), Arcane Burn (Manifestation; [2 x spell AP cost x spell level] stacks; instead of dealing its damage at once the spell leaves a 3-round effect that deals the spell's damage as pure damage at the start of each affected creature's turn - counts as Burning for removal), Technological Plane (Source; 2 per spell level; damage becomes plasma and applies plasma stacks), Displacement (Dominion; 30; teleport any creatures affected by the spell up to 30 ft to unoccupied spaces of your choice, never into imminent harm), Suffocate (Corpus; 7 per tier; 1 suffocating stack per tier), Madness (Anima; 20 per tier; 1 mad stack per tier), Flight (Idem; 40; flying speed equal to your MS until the end of your next round, no stacking), Perseverance (Idem; 40; Perseverance (1) for 1 round - the first time your HP would drop to 0 you stay at 1 HP)."
       },
       {
         "level": 16,

@@ -38,7 +38,8 @@
         "modMultiplier": 1,
         "flat": 6,
         "dice": "4d8"
-      }
+      },
+      "description": "+20 mana, +[spell modifier + 6 + 4d8] damage/healing; +[1] stacks applied;"
     },
     "description": "Unleash nature's power at a target. Choose: deal poison damage (attack roll), apply 1 poisoned stack (auto), apply 1 corroded stack (auto), or heal (no roll). Can be cast multiple times per turn.",
     "tags": [
@@ -77,7 +78,8 @@
         "modMultiplier": 1,
         "flat": 37,
         "dice": "10d6"
-      }
+      },
+      "description": "+50 mana, +[spell modifier + 37 + 10d6] healing; +[1] Envenomed effect removed"
     },
     "description": "Heal an ally in melee range. May spend 1 additional AP to end 1 Envenomed effect. Can be cast multiple times per turn.",
     "tags": [
@@ -105,7 +107,8 @@
     "damage": null,
     "healing": null,
     "scaling": {
-      "manaCostIncrease": 25
+      "manaCostIncrease": 25,
+      "description": "+25 mana, +[2] stacks applied"
     },
     "description": "Call upon nearby vegetation to lash out. If a tree or bush is within 15 ft of the target, it must succeed on a STR save or receive 1 Disarmed stack.",
     "tags": [
@@ -133,7 +136,8 @@
     "damage": null,
     "healing": null,
     "scaling": {
-      "manaCostIncrease": 30
+      "manaCostIncrease": 30,
+      "description": "+30 mana, +[10] ft height"
     },
     "description": "Force nature to erupt from the ground. A massive plant grows at a point within range forming a 5 ft radius base rising 20 ft high. Creatures on the area are lifted. Climbing costs 1 AP per 20 ft.",
     "tags": [
@@ -170,7 +174,8 @@
         "modMultiplier": 1,
         "flat": 48,
         "dice": "4d12"
-      }
+      },
+      "description": "+55 mana, +[spell modifier + 48 + 4d12] damage"
     },
     "description": "Plant a volatile spore in target. CON save or take poison damage. If target is Envenomed, infection spreads to all creatures within 5 ft (same save/damage). Does not chain further.",
     "tags": [
@@ -200,7 +205,8 @@
     "damage": null,
     "healing": null,
     "scaling": {
-      "manaCostIncrease": 30
+      "manaCostIncrease": 30,
+      "description": "+30 mana, +[23] PA"
     },
     "description": "Reaction. When an attack hits you, gain 8 PA until the end of the current creature's turn.",
     "tags": [
@@ -228,7 +234,8 @@
     "damage": null,
     "healing": null,
     "scaling": {
-      "manaCostIncrease": 80
+      "manaCostIncrease": 80,
+      "description": "+80 mana, +[2] Corroded stacks, +[spell modifier + 10 + 6d4] Envenomed"
     },
     "description": "Unleash a corrosive wave in a 15 ft cone. All creatures gain 1 Corroded stack and receive an Envenomed effect of [spell modifier + 5 + 4d4] lasting 3 rounds.",
     "tags": [
@@ -258,7 +265,8 @@
     "damage": null,
     "healing": null,
     "scaling": {
-      "manaCostIncrease": 10
+      "manaCostIncrease": 10,
+      "description": "+10 mana, duration increases 5 times compared to the previous level;"
     },
     "description": "Understand and communicate with animals for the duration. Animals regard you as friendly when Animal Protector is active.",
     "tags": [
@@ -312,7 +320,8 @@
     "damage": null,
     "healing": null,
     "scaling": {
-      "manaCostIncrease": 10
+      "manaCostIncrease": 10,
+      "description": "+10 mana, +[1] HP"
     },
     "description": "Summon a sapling that obeys your commands. AC equal to yours, 1 HP (takes max 1 damage per instance), 30 ft MS. Acts before your turn. Counts as a tree for spells/abilities. Leaves a trail of natural ground.",
     "tags": [
@@ -341,7 +350,8 @@
     "damage": null,
     "healing": null,
     "scaling": {
-      "manaCostIncrease": 30
+      "manaCostIncrease": 30,
+      "description": "+30 mana + [25% your max hp] wall hp"
     },
     "description": "Choose 2 trees within range. A wall of wood forms between them with HP equal to half your max HP, AC 1, and treant resistances. No creature or attack can pass through.",
     "tags": [
@@ -394,7 +404,8 @@
     "damage": null,
     "healing": null,
     "scaling": {
-      "manaCostIncrease": 50
+      "manaCostIncrease": 50,
+      "description": "+50 mana + [3 x spell modifier + 33 + 5d12] temporary HP; + [spell modifier] piercing damage"
     },
     "description": "Reaction. Protect a creature with thick bark providing [6x spell modifier + 70 + 10d12] temp HP and stunning them. Melee attackers take [2x spell modifier] piercing damage (ignores armor) while temp HP is active. Unwilling targets get a WILL save.",
     "tags": [
@@ -433,7 +444,8 @@
         "modMultiplier": 1,
         "flat": 9,
         "dice": "2d8"
-      }
+      },
+      "description": "+30 mana + [spell modifier + 9 + 2d8] damage"
     },
     "description": "Vines strike all enemies in a 30 ft long 5 ft wide line. CON save or take piercing damage and be rooted for the duration.",
     "tags": [
@@ -472,7 +484,8 @@
         "modMultiplier": 1,
         "flat": 20,
         "dice": "2d10"
-      }
+      },
+      "description": "+50 mana + [spell modifier + 20 + 2d10] damage; + [2] reduced armor; + [4] reduced armor if wearing heavy armor;"
     },
     "description": "Ranged spell attack. On hit, deal poison damage and reduce target's PA for the duration: -4 PA if wearing armor, -8 PA if wearing heavy armor.",
     "tags": [
@@ -566,7 +579,8 @@
         "modMultiplier": 1,
         "flat": 9,
         "dice": "2d6"
-      }
+      },
+      "description": "+50 mana + [spell modifier + 9 + 2d6] healing"
     },
     "description": "Plant a seed that grows each turn. Designated creatures can eat it (must be adjacent). Heals [2x spell mod + 18 + 4d6], increasing by the same each turn up to 2 turns max.",
     "tags": [
@@ -603,7 +617,8 @@
         "modMultiplier": 1,
         "flat": 0,
         "dice": "1d4"
-      }
+      },
+      "description": "+15 mana + [spell modifier + 1d4] damage"
     },
     "description": "Grow spikes on an ally's weapon. Their weapon attacks deal additional piercing damage for the duration. Cannot affect more than 1 weapon at once.",
     "tags": [
@@ -640,7 +655,8 @@
         "modMultiplier": 1,
         "flat": 0,
         "dice": "2d4"
-      }
+      },
+      "description": "+30 mana + [spell modifier + 2d4] damage"
     },
     "description": "Spawn vines in 30 ft radius area. Creatures walking through take piercing damage (ignores armor) per AP spent moving. Vines destroyed by fire and slashing. Vines on burning surfaces are instantly destroyed.",
     "tags": [
@@ -731,7 +747,8 @@
         "modMultiplier": 1,
         "flat": 0,
         "dice": "1d4"
-      }
+      },
+      "description": "+10 mana + [spell modifier + 1d4] damage"
     },
     "description": "Enchant a plant within range (secret choice). First creature within 5 ft must STR save or be grappled (lose one limb, rooted). At end of each turn while grappled, take piercing damage (ignores armor), then repeat save.",
     "tags": [
@@ -796,7 +813,8 @@
         "modMultiplier": 1,
         "flat": 7,
         "dice": "2d12"
-      }
+      },
+      "description": "+50 mana + [spell modifier + 7 + 2d12] damage"
     },
     "description": "Launch a giant boulder (15 ft radius sphere) at a point. Creatures must CON save, taking crushing damage and being knocked prone on fail, or half damage on success.",
     "tags": [
@@ -860,7 +878,8 @@
         "modMultiplier": 1,
         "flat": 0,
         "dice": "1d10"
-      }
+      },
+      "description": "+50 mana + [spell modifier + 0.5/level + 1d10] damage"
     },
     "description": "Enhance your weapon with poison. Weapon attacks deal [3x spell mod + 3/level + 3d10] poison damage (NOT bonus damage). Each attack adds a toxicity stack to the foe.",
     "tags": [
@@ -899,7 +918,8 @@
         "modMultiplier": 1,
         "flat": 18,
         "dice": "2d12"
-      }
+      },
+      "description": "+50 mana + [spell modifier + 18 + 2d12] damage"
     },
     "description": "Target makes WIS save. On fail takes poison damage and you pick an ally within 30 ft; target is taunted by that ally until end of their next turn.",
     "tags": [
@@ -938,7 +958,8 @@
         "modMultiplier": 1,
         "flat": 6,
         "dice": "1d6"
-      }
+      },
+      "description": "+50 mana + [spell modifier + 6 + 1d6] initial heal; + [spell modifier + 3 + 1d6] heal over time"
     },
     "description": "Target is instantly healed for [3x spell mod + 18 + 3d6] and heals at start of each of their turns for [3x spell mod + 10 + 3d6] for the duration.",
     "tags": [
@@ -1001,7 +1022,8 @@
         "modMultiplier": 1,
         "flat": 8,
         "dice": "1d4"
-      }
+      },
+      "description": "+80 mana + [spell modifier + 8 + 1d4] damage"
     },
     "description": "5 star-like flares strike from the sky, distributed as you choose. Ranged spell attack for each; on hit deals fire damage per flare. Double damage at nighttime.",
     "tags": [
@@ -1066,7 +1088,8 @@
         "modMultiplier": 2,
         "flat": 130,
         "dice": "5d20"
-      }
+      },
+      "description": "+100 mana + [2 x spell modifier + 130 + 5d20] damage"
     },
     "description": "Spores cover all enemies within range (CON save, no repeat). While covered: speed drops 10/turn, disadvantage on attacks. After 3 rounds spores explode for massive poison damage. Spores dispel on caster death.",
     "tags": [
@@ -1107,7 +1130,8 @@
         "modMultiplier": 1,
         "flat": 14,
         "dice": "2d8"
-      }
+      },
+      "description": "+30 mana + [spell modifier + 14 + 2d8] damage"
     },
     "description": "Summon thorns in 20 ft radius centered on a point. All creatures DEX save; on fail take piercing damage and are snared. Half damage and no snare on success.",
     "tags": [
@@ -1171,7 +1195,8 @@
         "modMultiplier": 1,
         "flat": 17,
         "dice": "2d6"
-      }
+      },
+      "description": "+65 mana + [spell modifier + 17 + 2d6] healing"
     },
     "description": "Heal up to [spell modifier] creatures within range.",
     "tags": [
@@ -1326,7 +1351,8 @@
         "modMultiplier": 1,
         "flat": 5,
         "dice": "1d10"
-      }
+      },
+      "description": "+25 mana + [spell modifier + 5 + 1d10] damage"
     },
     "description": "Ranged spell attack dealing lightning damage to a single target.",
     "tags": [
@@ -1355,7 +1381,8 @@
     "damage": null,
     "healing": null,
     "scaling": {
-      "manaCostIncrease": 15
+      "manaCostIncrease": 15,
+      "description": "+15 mana + [10] ft radius"
     },
     "description": "Create a rain cloud (30 ft radius) centered on a point. All creatures become wet, fire surfaces extinguished, empty/poison surfaces become water. Wet creatures are automatically electrified when damaged by your spells (no extra mana).",
     "tags": [
@@ -1391,7 +1418,8 @@
         "modMultiplier": 1,
         "flat": 10,
         "dice": "1d12"
-      }
+      },
+      "description": "+50 mana + [spell modifier + 10 + 1d12] damage"
     },
     "description": "Force a creature to make a STR save. On fail takes lightning damage. Electrified bonus: target is pushed back 20 ft.",
     "tags": [
@@ -1421,7 +1449,8 @@
     "damage": null,
     "healing": null,
     "scaling": {
-      "manaCostIncrease": 25
+      "manaCostIncrease": 25,
+      "description": "+25 mana the orb casts the lightning bolt at a higher level"
     },
     "description": "Spawn a floating orb at a point within range. It takes a turn after each of yours, casting Lightning Bolt at the closest hostile creature within 30 ft. Orb has 13 AC and 5 HP per your level.",
     "tags": [
@@ -1459,7 +1488,8 @@
         "modMultiplier": 1,
         "flat": 9,
         "dice": "1d8"
-      }
+      },
+      "description": "+50 mana + [spell modifier + 9 + 1d8] damage"
     },
     "description": "Shoot a lightning ray in a 90 ft long 5 ft wide line. All creatures hit must DEX save or take lightning damage. Electrified bonus: affected targets' weapon attacks cost 1 more AP next round.",
     "tags": [
@@ -1524,7 +1554,8 @@
         "modMultiplier": 1,
         "flat": 2,
         "dice": "1d8"
-      }
+      },
+      "description": "+30 mana + [spell modifier + 2 + 1d8] damage"
     },
     "description": "Ranged spell attack. On hit deals lightning damage. If you hit another target with this spell same turn, targets swap positions. Can recast same turn at no extra mana. Electrified bonus: can swap target with ally/object (CHA save).",
     "tags": [
@@ -1562,7 +1593,8 @@
         "modMultiplier": 1,
         "flat": 6,
         "dice": "1d10"
-      }
+      },
+      "description": "+50 mana + [spell modifier + 6 + 1d10] damage"
     },
     "description": "Mark a spot within range. At end of each of your turns, lightning strikes 10 ft radius around the spot. DEX save or take lightning damage. Can move the spot for 3 AP.",
     "tags": [
@@ -1603,7 +1635,8 @@
         "modMultiplier": 2,
         "flat": 14,
         "dice": "2d12"
-      }
+      },
+      "description": "+100 mana + [2 x spell modifier + 14 + 2d12] damage"
     },
     "description": "Channel. A ray of electricity strikes in a 60 ft long 10 ft wide line at end of every channelling turn. DEX save, full or half damage. You choose direction each turn. Electrified bonus: disadvantage on saves vs lightning until end of your next turn.",
     "tags": [
@@ -1642,7 +1675,8 @@
         "modMultiplier": 1,
         "flat": 10,
         "dice": "1d10"
-      }
+      },
+      "description": "+50 mana + [spell modifier + 10 + 1d10] damage"
     },
     "description": "Ranged spell attack dealing lightning damage. Electrified bonus: target must WILL save or run 2 AP worth of MS away from you.",
     "tags": [
@@ -1671,7 +1705,8 @@
     "damage": null,
     "healing": null,
     "scaling": {
-      "manaCostIncrease": 20
+      "manaCostIncrease": 20,
+      "description": "+20 mana + [4] MA stolen"
     },
     "description": "Force a creature to make an INT save. On fail, reduce their MA by 7 and increase yours by the same for the duration. Cannot reduce below 0. Cannot affect more than 1 creature at a time, does not stack.",
     "tags": [
@@ -1709,7 +1744,8 @@
         "modMultiplier": 1,
         "flat": 8,
         "dice": "1d12"
-      }
+      },
+      "description": "+50 mana + [spell modifier + 8 + 1d12] damage"
     },
     "description": "Ranged spell attack dealing lightning damage. Electrified bonus: if target moves next turn, must CON save or fall prone, ending turn early.",
     "tags": [
@@ -1748,7 +1784,8 @@
         "modMultiplier": 1,
         "flat": 0,
         "dice": "1d8"
-      }
+      },
+      "description": "+20 mana + [spell modifier + 1d8] damage"
     },
     "description": "Reaction. When a target casts channelling or concentration spell, strike with lightning. WILL save or take lightning damage (ALWAYS ignores armor) and break channel/concentration. Auto-fail if spell was 2nd level or lower.",
     "tags": [
@@ -1787,7 +1824,8 @@
         "modMultiplier": 1,
         "flat": 5,
         "dice": "2d12"
-      }
+      },
+      "description": "+65 mana + [spell modifier + 5 + 2d12] damage"
     },
     "description": "Force an enemy to DEX save. On fail takes lightning damage, half on success. Electrified bonus: you choose damage type between fire, lightning, and light.",
     "tags": [
@@ -1825,7 +1863,8 @@
         "modMultiplier": 1,
         "flat": 9,
         "dice": "1d10"
-      }
+      },
+      "description": "+70 mana + [spell modifier + 9 + 1d10] damage"
     },
     "description": "STR save. On fail takes lightning damage and is pushed back 10 ft. Lightning bounces to nearest target (repeat save/damage), pushing them from direction it came. Chains until hitting a target twice. Can hit allies. Electrified bonus: halve or double push distance.",
     "tags": [
@@ -1891,7 +1930,8 @@
         "modMultiplier": 1,
         "flat": 7,
         "dice": "1d8"
-      }
+      },
+      "description": "+50 mana + [spell modifier + 7 + 1d8] damage"
     },
     "description": "Blast of lightning in 10 ft radius area. All enemies CON save; on fail take lightning damage, half on success. Electrified bonus: targets are also blinded on failed save.",
     "tags": [
@@ -1931,7 +1971,8 @@
         "modMultiplier": 1,
         "flat": 10,
         "dice": "1d10"
-      }
+      },
+      "description": "+50 mana + [spell modifier + 10 + 1d10] damage; electrified bonus - the spell cast is of a level equal to this spell’s cast level / 2 (rounded down);"
     },
     "description": "Ranged spell attack dealing lightning damage. Electrified bonus: also instantly cast a 1st level spell on the target, free of AP and mana (must be in range). Scaling: bonus spell level = this spell's cast level / 2 (rounded down).",
     "tags": [
@@ -1996,7 +2037,8 @@
         "modMultiplier": 1,
         "flat": 2,
         "dice": "1d10"
-      }
+      },
+      "description": "+70 mana + [spell modifier + 2 + 1d10] damage"
     },
     "description": "Channel. At end of each turn, lightning bolts equal to AP consumed channelling that turn strike targets. Each target DEX save or take lightning damage.",
     "tags": [
@@ -2035,7 +2077,8 @@
         "modMultiplier": 1,
         "flat": 5,
         "dice": "2d10"
-      }
+      },
+      "description": "+50 mana + [spell modifier + 5 + 2d10] damage"
     },
     "description": "Ranged spell attack dealing lightning damage. Electrified bonus: choose the value of each die, and optionally decrease your spell modifier value. Can choose 0 for dice.",
     "tags": [
@@ -2074,7 +2117,8 @@
         "modMultiplier": 1,
         "flat": 9,
         "dice": "1d10"
-      }
+      },
+      "description": "+15 mana + [spell modifier + 9 + 1d10] damage"
     },
     "description": "Your staff gets hit by lightning. For the duration, make ranged spell attacks (basic attacks, not weapon) with 60 ft range dealing lightning damage.",
     "tags": [
@@ -2113,7 +2157,8 @@
         "modMultiplier": 1,
         "flat": 9,
         "dice": "1d10"
-      }
+      },
+      "description": "+50 mana + [spell modifier + 9 + 1d10] damage"
     },
     "description": "Create a wall of lightning up to 200 ft long. Creatures passing through must WILL save. On fail: full damage, pushed back, knocked prone, turn ends. On success: half damage, can pass. Lightning-immune creatures unaffected. Electrified bonus: stunned instead of prone.",
     "tags": [
@@ -2153,7 +2198,8 @@
         "modMultiplier": 1,
         "flat": 9,
         "dice": "1d10"
-      }
+      },
+      "description": "+50 mana + [spell modifier + 9 + 1d10] damage"
     },
     "description": "Force a creature to CON save. On fail takes lightning damage. Electrified bonus: target is also silenced until end of your next turn.",
     "tags": [
@@ -2192,7 +2238,8 @@
         "modMultiplier": 1,
         "flat": 8,
         "dice": "1d6"
-      }
+      },
+      "description": "+50 mana + [spell modifier + 8 + 1d6] damage"
     },
     "description": "Wave of electricity in 15 ft radius area. All creatures STR save or take lightning damage. Electrified bonus: target is pulled towards center of area.",
     "tags": [
@@ -2260,7 +2307,8 @@
         "modMultiplier": 1,
         "flat": 16,
         "dice": "1d10"
-      }
+      },
+      "description": "+100 mana + [spell modifier + 16 + 1d10] damage"
     },
     "description": "Channel. At end of every channelling turn, strike a 10 ft radius area with a fist of lightning. CON save or take lightning damage and be rooted until end of your next turn. Half damage and no root on success. Electrified bonus: snared instead of rooted.",
     "tags": [
@@ -2291,7 +2339,8 @@
     "damage": null,
     "healing": null,
     "scaling": {
-      "manaCostIncrease": 35
+      "manaCostIncrease": 35,
+      "description": "+35 mana + [5] MA increase"
     },
     "description": "Shield a creature, increasing their MA by 20. Weapon attacks against the target cause the attacker to be struck by a lightning bolt (piercing armor).",
     "tags": [
@@ -2331,7 +2380,8 @@
         "modMultiplier": 1,
         "flat": 7,
         "dice": "1d10"
-      }
+      },
+      "description": "+50 mana + [spell modifier + 7 + 1d10] damage; + [spell modifier] electrocute damage"
     },
     "description": "INT save. On fail takes lightning damage and a halo of electricity appears. If target tries to hide/go invisible, halo shines, deals [5x spell mod] lightning (pierces armor) and the effect fails. Half damage on success. Electrified bonus: also prevents teleportation.",
     "tags": [
@@ -2352,7 +2402,7 @@
       "V",
       "S"
     ],
-    "duration": null,
+    "duration": "1 minute",
     "concentration": true,
     "channeling": false,
     "damageType": "lightning",
@@ -2370,7 +2420,8 @@
         "modMultiplier": 1,
         "flat": 3,
         "dice": "1d6"
-      }
+      },
+      "description": "+15 mana + [spell modifier + 3 + 1d6] damage"
     },
     "description": "CHA save. On fail takes [5x spell mod + 19 + 56] lightning damage and a circular wall of lightning surrounds the target (20 ft tall, no roof). Nothing can pass through. Electrified bonus: target cannot fly out.",
     "tags": [
@@ -2409,7 +2460,8 @@
         "modMultiplier": 1,
         "flat": 16,
         "dice": "1d10"
-      }
+      },
+      "description": "+75 mana + [spell modifier + 16 + 1d10] damage"
     },
     "description": "Channel. At end of each channelling turn, emit a shock wave. All creatures within range CON save or take lightning damage and be knocked prone.",
     "tags": [
@@ -2450,7 +2502,8 @@
         "modMultiplier": 1,
         "flat": 5,
         "dice": "1d10"
-      }
+      },
+      "description": "+35 mana + [spell modifier + 5 + 1d10] damage"
     },
     "description": "INT save. On fail takes lightning damage; on success half. If failed, choose a creature to ward: enemy has doubled AP cost on attacks/spells targeting the warded creature and moving toward them. Electrified bonus: duration increased to 3 turns.",
     "tags": [
@@ -2489,7 +2542,8 @@
         "modMultiplier": 1,
         "flat": 3,
         "dice": "1d6"
-      }
+      },
+      "description": "+15 mana + [spell modifier + 3 + 1d6] damage"
     },
     "description": "Strike the ground, creating an impact wave. All creatures within range STR save or be pushed back 3d4 x 10 ft. All targets take force damage regardless of save. Electrified bonus: halved MS until end of your next turn.",
     "tags": [
@@ -2520,7 +2574,8 @@
     "damage": null,
     "healing": null,
     "scaling": {
-      "manaCostIncrease": 50
+      "manaCostIncrease": 50,
+      "description": "+50 mana + [spell modifier + 22 + 1d10] damage"
     },
     "description": "Place a lightning pulse in a target with trigger value [5x spell mod + 150 + 5d10]. Lightning damage adds to pulse. Under trigger: half pulse as damage. Exact trigger: 2x pulse as true damage. Over trigger: heals target. Electrified bonus: trigger tolerance of +/-5.",
     "tags": [
@@ -2585,7 +2640,8 @@
         "modMultiplier": 1,
         "flat": 10,
         "dice": "1d10"
-      }
+      },
+      "description": "+50 mana + [spell modifier + 10 + 1d10] damage"
     },
     "description": "Channel. Throw staff into sky and levitate 20 ft. A storm conjured above; at end of every turn all enemies in range DEX save or take lightning damage, half on success. Electrified bonus: target cannot leave storm range while channelling.",
     "tags": [
@@ -2634,7 +2690,8 @@
         "modMultiplier": 1,
         "flat": 8,
         "dice": "1d10"
-      }
+      },
+      "description": "+50 mana + [spell modifier + 8 + 1d10] healing; + [spell modifier + 10 + 1d10] damage;"
     },
     "description": "Channel a multi-colored storm. Each turn summon [AP consumed / 3] bolts. Roll 1d4 per bolt: 1=green (heals), 2=blue (CON save or stunned), 3=red (DEX save, fire damage), 4=yellow (petrified 1 turn).",
     "tags": [
@@ -2703,7 +2760,8 @@
         "modMultiplier": 1,
         "flat": 16,
         "dice": "1d12"
-      }
+      },
+      "description": "+65 mana + [spell modifier + 16 + 1d12] damage"
     },
     "description": "WILL save. On fail takes lightning damage and 1 positive effect on them ends. Half damage and no dispel on success. Electrified bonus: choose which effect ends (some are non-dispellable).",
     "tags": [
@@ -2800,7 +2858,8 @@
         "modMultiplier": 3,
         "flat": 12,
         "dice": "3d12"
-      }
+      },
+      "description": "+50 mana + [3 x spell modifier + 12 + 3d12] damage"
     },
     "description": "Channel. At end of your next turn (having channelled), strike a foe with a lightning spear of Valor. Electrified bonus: roll 1d12; if target's might is <= the roll, instant kill.",
     "tags": [

@@ -27,7 +27,8 @@
         "modMultiplier": 1,
         "flat": 7,
         "dice": "1d12"
-      }
+      },
+      "description": "+25 mana + [spell modifier + 7 + 1d12] damage"
     },
     "description": "You send forth the power of a chord to strike a foe. Make a ranged spell attack dealing thunder damage.",
     "tags": [
@@ -63,7 +64,8 @@
         "modMultiplier": 1,
         "flat": 10,
         "dice": "2d8"
-      }
+      },
+      "description": "+30 mana + [spell modifier + 10 + 2d8] damage"
     },
     "description": "You heal an ally for [spell modifier + 6 + 2d8].",
     "tags": [
@@ -101,7 +103,8 @@
         "modMultiplier": 1,
         "flat": 20,
         "dice": "2d10"
-      }
+      },
+      "description": "+50 mana + [spell modifier + 20 + 2d10] damage"
     },
     "description": "Choose up to [spell modifier] creatures and a target. The foe must make a WIS save or take psychic damage and cannot see chosen creatures until they act.",
     "tags": [
@@ -209,7 +212,8 @@
         "modMultiplier": 1,
         "flat": 16,
         "dice": "2d10"
-      }
+      },
+      "description": "+50 mana + [spell modifier + 16 + 2d10] damage"
     },
     "description": "You sing a melody to distract a foe. On a failed WIS save it takes thunder damage and has disadvantage on its first attack/ability requiring an attack roll.",
     "tags": [
@@ -345,7 +349,8 @@
         "modMultiplier": 1,
         "flat": 15,
         "dice": "2d8"
-      }
+      },
+      "description": "+50 mana + [spell modifier + 15 + 2d8] damage"
     },
     "description": "Choose a target to protect. All enemies in range must make a WILL save or take thunder damage and have disadvantage on attacks against the protected creature until your next turn.",
     "tags": [
@@ -378,7 +383,7 @@
     ],
     "scaling": {
       "manaCostIncrease": 50,
-      "description": "-1 AP cost"
+      "description": "+50 mana - 1 ap cost"
     },
     "description": "You sing a song hasting all allies within range who can hear you (excluding yourself) for 1 minute, hasting for +10 MS and +1 AP.",
     "tags": [
@@ -417,7 +422,8 @@
         "modMultiplier": 1,
         "flat": 12,
         "dice": "1d12"
-      }
+      },
+      "description": "+30 mana + [spell modifier + 12 + 1d12] heal"
     },
     "description": "You heal an ally and end one effect of poison, slow, prone, or charm on the target.",
     "tags": [
@@ -456,7 +462,7 @@
         "flat": 8,
         "dice": "2d8"
       },
-      "description": "Initial damage increases; +1d8 per AP channelled per turn"
+      "description": "+50 mana + [spell modifier + 8 + 2d8] initial damage + [1d8] for every ap channelled damage"
     },
     "description": "You start a song that increases in power each turn. Starting damage applies to all enemies in range on a failed WILL save. Each turn the damage increases by 2d8 per AP channelled. Up to 3 turns.",
     "tags": [
@@ -541,7 +547,7 @@
     "level": 2,
     "apCost": 2,
     "manaCost": 50,
-    "range": "self",
+    "range": "20 ft",
     "components": [
       "V",
       "S"
@@ -590,7 +596,8 @@
         "modMultiplier": 1,
         "flat": 18,
         "dice": "2d12"
-      }
+      },
+      "description": "+50 mana + [spell modifier + 18 + 2d12] damage"
     },
     "description": "You force a hostile creature to make a WILL save. On a fail they take fire damage.",
     "tags": [
@@ -617,7 +624,7 @@
     "attackType": null,
     "scaling": {
       "manaCostIncrease": 80,
-      "description": "4th level: +1 ally; 5th level: allies can use one spell (up to 3 AP) instead of a weapon attack (still consumes mana)"
+      "description": "4th level: +80 mana +1 ally; 5th level: +80 mana allies can use one spell that costs up to 3 ap instead of a weapon attack (still consumes mana)"
     },
     "description": "Choose an enemy. Two allies can make a weapon attack against it if they are in range. You choose the two allies if more than 2 are eligible.",
     "tags": [
@@ -722,7 +729,8 @@
         "modMultiplier": 1,
         "flat": 0,
         "dice": "1d12"
-      }
+      },
+      "description": "+30 mana + [spell modifier + 1d12] damage"
     },
     "description": "Allies (including you) that can hear you deal bonus damage on every attack and spell until the end of your next turn. Damage type matches the attack or spell.",
     "tags": [
@@ -807,7 +815,8 @@
         "modMultiplier": 1,
         "flat": 11,
         "dice": "3d12"
-      }
+      },
+      "description": "+50 mana + [spell modifier + 11 + 3d12] damage"
     },
     "description": "Make a ranged spell attack to deal psychic damage.",
     "tags": [
@@ -865,7 +874,8 @@
         "modMultiplier": 1,
         "flat": 5,
         "dice": "1d4"
-      }
+      },
+      "description": "+15 mana + [spell modifier + 5 + 1d4] heal"
     },
     "description": "You end up to 2 effects on up to 3 creatures in range, healing each for [3x spell mod + 12 + 3d4] per effect ended. Higher level spells' effects remain.",
     "tags": [
@@ -1142,7 +1152,8 @@
         "modMultiplier": 1,
         "flat": 6,
         "dice": "1d8"
-      }
+      },
+      "description": "+25 mana + [spell modifier + 6 + 1d8] damage"
     },
     "description": "You play a chord that damages a target. Make a ranged spell attack dealing thunder damage.",
     "tags": [
@@ -1182,7 +1193,8 @@
         "modMultiplier": 1,
         "flat": 10,
         "dice": "2d6"
-      }
+      },
+      "description": "+50 mana + [spell modifier + 10 + 2d6] damage"
     },
     "description": "All enemies in range must make a WILL save. On fail, they take thunder damage and if they damage you before your next turn they become stunned. Must use higher level each subsequent cast on same target.",
     "tags": [
@@ -1249,7 +1261,8 @@
         "modMultiplier": 1,
         "flat": 4,
         "dice": "1d12"
-      }
+      },
+      "description": "+50 mana + [spell modifier + 4 + 1d12] damage"
     },
     "description": "Target must make an INT save. On a fail, takes thunder damage. Choose an ally in range; they recover HP equal to the damage dealt.",
     "tags": [
@@ -1383,7 +1396,7 @@
         "flat": 4,
         "dice": "2d6"
       },
-      "description": "+[spell mod + 10 + 1d12] additional delayed psychic damage"
+      "description": "+70 mana + [spell modifier + 4 + 2d6] initial damage + [spell modifier + 10 + 1d12] additional damage"
     },
     "description": "Make a ranged spell attack dealing thunder damage. If the target does not damage you until the end of your next turn, it takes additional [2x spell mod + 32 + 3d12] psychic damage.",
     "tags": [
@@ -1431,7 +1444,7 @@
     "attackType": null,
     "scaling": {
       "manaCostIncrease": 50,
-      "description": "+spell level for contesting spells"
+      "description": "+50 mana; +spell level (considered for contesting spells)"
     },
     "description": "Reaction. Deflect an incoming ranged attack. Weapon attacks auto-fail (double mana to return the attack). Spell attacks require a WILL save vs DC [11 + 5*(enemy spell level - this spell level)] to cancel.",
     "tags": [
@@ -1465,7 +1478,8 @@
         "modMultiplier": 2,
         "flat": 10,
         "dice": "3d10"
-      }
+      },
+      "description": "+80 mana + [2 x spell modifier + 10 + 3d10] damage"
     },
     "description": "Make a ranged spell attack dealing force damage.",
     "tags": [
@@ -1525,7 +1539,7 @@
         "flat": 0,
         "dice": "1d6"
       },
-      "description": "+1d6 damage on AP consumed"
+      "description": "+80 mana + [spell modifier + 1d6] damage; + [1d6] damage on ap consumed"
     },
     "description": "All enemies in range must succeed on a CONST save or take thunder damage. At the end of their next turn they take 1d6 thunder damage for every AP they consumed.",
     "tags": [
@@ -1591,7 +1605,7 @@
         "flat": 4,
         "dice": "1d10"
       },
-      "description": "+[3 + 1d10] damage per enemy passed through"
+      "description": "+50 mana + [spell modifier + 4 + 1d10] damage + [3 + 1d10] damage/enemy passed through"
     },
     "description": "A magic arc describes a semicircle from you to the target. Make a ranged spell attack dealing thunder damage plus [9 + 2d10] per creature the arc passes through.",
     "tags": [
@@ -1638,7 +1652,8 @@
         "modMultiplier": 1,
         "flat": 4,
         "dice": "2d8"
-      }
+      },
+      "description": "+80 mana + [spell modifier + 4 + 2d8] damage/heal"
     },
     "description": "Choose a target (ally or foe). Allies are healed, enemies make an INT save for psychic damage. The spell bounces between ally and enemy targets within 20 ft, reducing by 10 each bounce until it deals/heals 0.",
     "tags": [
@@ -1699,7 +1714,8 @@
         "modMultiplier": 1,
         "flat": 4,
         "dice": "1d10"
-      }
+      },
+      "description": "+35 mana + [spell modifier + 4 + 1d10] damage"
     },
     "description": "Make three ranged spell attacks distributed as you wish. Each deals thunder damage. Effects based on hits on same target: 1 hit = CONST save or rooted, 2 hits = snared, 3 hits = stunned.",
     "tags": [
@@ -1736,7 +1752,8 @@
         "modMultiplier": 2,
         "flat": 10,
         "dice": "2d20"
-      }
+      },
+      "description": "+50 mana + [2 x spell modifier + 10 + 2d20] damage"
     },
     "description": "1-minute channel. Creatures that listen become paranoid. The first time they fall asleep they have nightmares and cannot wake until long rest or taking damage, then they take psychic damage (ignores armor). If channel is interrupted, the spell affects you instead.",
     "tags": [
@@ -1797,7 +1814,8 @@
         "modMultiplier": 1,
         "flat": 6,
         "dice": "1d12"
-      }
+      },
+      "description": "+50 mana + [spell modifier + 6 + 1d12] damage"
     },
     "description": "A magical arc springs from your instrument in a semicircle to a point exactly 30 ft away. Creatures hit make a DEX save: full damage on fail, half on success. The arc restarts from hit creatures in the same direction, bouncing up to 100 times.",
     "tags": [
@@ -1835,7 +1853,8 @@
         "modMultiplier": 1,
         "flat": 4,
         "dice": "1d10"
-      }
+      },
+      "description": "+30 mana + [spell modifier + 4 + 1d10] damage"
     },
     "description": "The foe must make a WILL save or be crystallised 20 ft above ground until end of your next turn. On your next turn you can recast (AP only) to drop the target for crushing damage and knock it prone.",
     "tags": [
@@ -1872,7 +1891,8 @@
         "modMultiplier": 1,
         "flat": 0,
         "dice": "1d8"
-      }
+      },
+      "description": "+30 mana + [spell modifier + 1d8] damage"
     },
     "description": "Create 2 portals in range. Party members can enter one and exit the other. Usable [2x spell modifier] times. Hostile creatures must succeed on a CHA save to use a portal; on fail they take true damage.",
     "tags": [
@@ -1909,7 +1929,8 @@
         "modMultiplier": 1,
         "flat": 4,
         "dice": "2d6"
-      }
+      },
+      "description": "+50 mana + [spell modifier + 4 + 2d6] damage"
     },
     "description": "Different effects by range band: 0-30 ft CONST save or crystallized, 30-60 ft WILL save or asleep, 60-120 ft WIS save or psychic damage. All effects last until end of your next turn.",
     "tags": [
@@ -1948,7 +1969,8 @@
         "modMultiplier": 2,
         "flat": 2,
         "dice": "4d10"
-      }
+      },
+      "description": "+100 mana + [2 x spell modifier + 2 + 4d10] damage"
     },
     "description": "Channel. One creature must succeed on a CHA save or be unable to leave your range. At the end of each channel turn it takes shadow damage. On a success it still takes half damage.",
     "tags": [
@@ -1976,7 +1998,7 @@
     "attackType": null,
     "scaling": {
       "manaCostIncrease": 50,
-      "description": "+[spell modifier] bonus damage/heal"
+      "description": "+50 mana + [spell modifier] bonus damage/heal"
     },
     "description": "Create 3 areas (10-ft radius spheres) within range. Allies in these areas are healed for [5x spell modifier] more from your spells and enemies take [5x spell modifier] additional damage from your spells.",
     "tags": [
@@ -2045,7 +2067,8 @@
         "modMultiplier": 1,
         "flat": 3,
         "dice": "1d10"
-      }
+      },
+      "description": "+25 mana + [spell modifier + 3 + 1d10] damage"
     },
     "description": "Target must make a CONST save or take thunder damage, be pushed back 1d4x10 ft, and knocked prone. You can alternatively make a ranged spell attack or change the save stat, but then only damage applies.",
     "tags": [
@@ -2111,7 +2134,8 @@
         "modMultiplier": 1,
         "flat": 7,
         "dice": "2d6"
-      }
+      },
+      "description": "+50 mana + [spell modifier + 7 + 2d6] damage"
     },
     "description": "All enemies in range must succeed on a WIS save or take psychic damage. On their next turn they deal half damage to all creatures except the closest one to them.",
     "tags": [
@@ -2206,7 +2230,7 @@
       "V",
       "S"
     ],
-    "duration": null,
+    "duration": "1 hour",
     "concentration": false,
     "channeling": false,
     "damageType": "thunder",
@@ -2225,12 +2249,14 @@
         "modMultiplier": 1,
         "flat": 5,
         "dice": "2d10"
-      }
+      },
+      "description": "+65 mana + [spell modifier + 5 + 2d10] damage"
     },
     "description": "Make a ranged spell attack. On a hit, deal thunder damage and reduce the target's WILL saves and checks by [spell modifier]. Cannot stack.",
     "tags": [
       "damage",
       "debuff",
+      "ritual",
       "thunder"
     ]
   },
@@ -2310,7 +2336,7 @@
     "level": 7,
     "apCost": 6,
     "manaCost": 500,
-    "range": "120 ft",
+    "range": "30/60/120 ft",
     "components": [
       "V",
       "S"
@@ -2331,7 +2357,8 @@
         "modMultiplier": 1,
         "flat": 14,
         "dice": "2d12"
-      }
+      },
+      "description": "+80 mana + [spell modifier + 14 + 2d12] damage"
     },
     "description": "4-turn channel. The veil circles around you. Turn 1: enemies within 30 ft. Turn 2: 30-60 ft. Turn 3: 60-120 ft. Turn 4: returns, hitting all enemies <120 ft for double damage as true damage. Each of the first 3 turns deals thunder damage.",
     "tags": [
@@ -2455,7 +2482,8 @@
         "modMultiplier": 1,
         "flat": 14,
         "dice": "3d10"
-      }
+      },
+      "description": "+25 mana + [spell modifier + 14 + 3d10] damage"
     },
     "description": "You pluck a focused note that strikes like a sharpened chord. Make a ranged spell attack dealing thunder damage. Can be recast on the same turn.",
     "tags": [
@@ -2485,7 +2513,7 @@
     ],
     "scaling": {
       "manaCostIncrease": 0,
-      "description": "Auto-cast at highest level: +[3x spell modifier] temporary HP"
+      "description": "(the mantra is automatically cast at highest possible level with no additional cost): + [3 x spell modifier] temporary hp"
     },
     "description": "Mantra. While concentrating, allies within range who do not already have your temporary HP gain [2x spell modifier] temporary HP. Refreshes at end of each turn. If concentration breaks, temp HP is removed.",
     "tags": [
@@ -2602,7 +2630,8 @@
         "modMultiplier": 1,
         "flat": 14,
         "dice": "3d10"
-      }
+      },
+      "description": "+40 mana + [spell modifier + 14 + 3d10] healing;"
     },
     "description": "Heal an ally and grant Regenerating for the same amount for 3 turns. You may double AP and mana cost to forgo Regenerating and instead heal for four times the rolled amount instantly.",
     "tags": [
@@ -2668,7 +2697,7 @@
         "flat": 19,
         "dice": "2d8"
       },
-      "description": "+[2x spell modifier + 9] wound effect"
+      "description": "+55 mana + [spell modifier + 19 + 2d8] damage; + [2 x spell modifier + 9] wound effect"
     },
     "description": "Force a creature to make a CHA save. On a fail, it takes thunder damage and gains Wounded [spell modifier + 4] for the duration. You may forgo the damage to apply Wounded without a save.",
     "tags": [
@@ -2696,7 +2725,7 @@
     "attackType": null,
     "scaling": {
       "manaCostIncrease": 15,
-      "description": "+[spell modifier] to the check"
+      "description": "+15 mana, + [spell modifier] to the check"
     },
     "description": "Choose an ally within range. For the duration, the ally gains +[spell modifier] to their next Athletics, Reflex, or Lifting check. The effect ends once the bonus is applied.",
     "tags": [
@@ -2731,7 +2760,8 @@
         "modMultiplier": 1,
         "flat": 0,
         "dice": "3d12"
-      }
+      },
+      "description": "+ [spell modifier + 3d12] healing"
     },
     "description": "Mantra. At the end of each of their turns, allied creatures within range heal for [2x spell modifier + 4d12].",
     "tags": [
@@ -2787,7 +2817,7 @@
     ],
     "scaling": {
       "manaCostIncrease": 0,
-      "description": "+10 mana cost reduction"
+      "description": "+ [10] mana cost reduction"
     },
     "description": "Mantra. Allied creatures within range reduce mana cost of their spells by 10. Cannot reduce below 0.",
     "tags": [
@@ -2818,7 +2848,7 @@
     ],
     "scaling": {
       "manaCostIncrease": 30,
-      "description": "+[spell modifier + 40] shield + 1 effect nullified"
+      "description": "+30 mana + [spell modifier + 40] shield + 1 effect nullified;"
     },
     "description": "Grant an ally a magic shield equal to [2x spell modifier + 50]. While it remains, the first mind-altering or charm effect is nullified.",
     "tags": [
@@ -2866,7 +2896,8 @@
         "modMultiplier": 1,
         "flat": 45,
         "dice": "4d8"
-      }
+      },
+      "description": "+55 mana + [spell modifier + 45 + 4d8] heal/damage"
     },
     "description": "Cast a magic chord in a 60 ft long 10 ft wide line. Allies in the line are healed. Enemies must make a DEX save or take thunder damage.",
     "tags": [
@@ -3099,7 +3130,8 @@
         "modMultiplier": 1,
         "flat": 10,
         "dice": "1d10"
-      }
+      },
+      "description": "+50 mana + [spell modifier + 10 + 1d10] damage"
     },
     "description": "Two foes must make a collective STR save (average). On a fail they take thunder damage and are pulled together toward the center point between them.",
     "tags": [
@@ -3181,7 +3213,7 @@
     ],
     "scaling": {
       "manaCostIncrease": 70,
-      "description": "+20 temporary HP, +2 to damage rolls"
+      "description": "+70 mana + [20] temporary HP + [2] to damage rolls"
     },
     "description": "Give up to [spell modifier] allies 50 temporary HP, +4 to attack rolls, and +5 to all direct damage rolls while they have temporary HP or until duration expires. If only targeting yourself, AP cost is halved.",
     "tags": [
@@ -3219,7 +3251,8 @@
         "modMultiplier": 1,
         "flat": 8,
         "dice": "1d8"
-      }
+      },
+      "description": "+50 mana + [spell modifier + 8 + 1d8] damage"
     },
     "description": "All enemies in range must succeed on a WILL save or take thunder damage, half on a success.",
     "tags": [
@@ -3257,7 +3290,8 @@
         "modMultiplier": 1,
         "flat": 17,
         "dice": "2d12"
-      }
+      },
+      "description": "+50 mana + [spell modifier + 17 + 2d12] damage"
     },
     "description": "A creature must succeed on an INT save or take thunder damage. You choose the damage type of the next spell you cast on that enemy (must be magical).",
     "tags": [
@@ -3422,7 +3456,7 @@
         "flat": 12,
         "dice": "2d8"
       },
-      "description": "+[spell modifier + 6 + 1d8] heal increase per consecutive turn"
+      "description": "+75 mana + [spell modifier + 12 + 2d8] initial heal; + [spell modifier + 6 + 1d8] heal increase per turn"
     },
     "description": "Channel. At end of each turn, allies in range are healed. Healing increases by [2x spell modifier + 24 + 4d8] for every consecutive turn of channelling.",
     "tags": [
@@ -3459,7 +3493,7 @@
         "flat": 0,
         "dice": "1d12"
       },
-      "description": "Mana cost and damage are per AP consumed"
+      "description": "+15 mana/ap consumed + [spell modifier + 1d12] damage"
     },
     "description": "Make a ranged spell attack. You choose how much AP to consume. The target takes [4x spell modifier + 5d12] thunder damage per AP consumed (in one big bulk). Mana is 50 per AP consumed.",
     "tags": [

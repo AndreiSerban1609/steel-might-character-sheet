@@ -29,7 +29,8 @@
         "modMultiplier": 1,
         "flat": 17,
         "dice": "4d10"
-      }
+      },
+      "description": "+20 mana, [spell modifier + 17 + 4d10] damage"
     },
     "spellType": "caster",
     "description": "You draw raw energy from the arcane veil and release it in a focused surge toward your foe. The target must succeed on a [Const, Int, Wis, Dex] saving throw (based on your current spirit), or on a Will saving throw if you have no spirit, or take [spell modifier + 12 + 2d10] damage of your spirit’s damage type [crushing, fire, lightning, spectral], or pure if you have no spirit. This spell can be cast again in the same turn.",
@@ -67,7 +68,8 @@
         "modMultiplier": 1,
         "flat": 32,
         "dice": "3d6"
-      }
+      },
+      "description": "+40 mana, [spell modifier + 32 + 3d6] damage, +[5] speed reduction"
     },
     "spellType": "caster",
     "description": "You channel the weight and inevitability of the earth, sending a crushing force through your target. The target must succeed on a Constitution saving throw, or take [spell modifier + 13 + 2d6] force damage and have its movement speed reduced by [10] while moving toward you for the duration.",
@@ -112,7 +114,8 @@
         "modMultiplier": 1,
         "flat": 24,
         "dice": "4d8"
-      }
+      },
+      "description": "+55 mana, [spell modifier + 24 + 4d8] damage; Fire: +[7d8] burning effect value; Lightning: +[2] stacks; Spectral: +[2] stacks"
     },
     "spellType": "spirit command",
     "description": "You issue a sharp command, and your spirit lunges to strike with its own nature. Your spirit makes an attack roll. On hit, it deals [spell modifier + 9 + 2d8] damage of its type and applies an additional effect: Earth: the spirit heals for the damage dealt​ Fire: the target gains a [3d8] Burning effect lasting 2 rounds​ Lightning: the target gains [1] Dazed stack​ Spectral: the target gains [1] Prone stack",
@@ -140,7 +143,8 @@
     "damageType": "lightning",
     "attackType": null,
     "scaling": {
-      "manaCostIncrease": 10
+      "manaCostIncrease": 10,
+      "description": "+10 mana, Earth: + [4] Taunted stacks applied on hit"
     },
     "spellType": "spirit unlock",
     "description": "You unleash a fragment of your spirit’s untamed nature, granting it a sudden, instinctive surge of power. Your spirit gains one use of the following (based on its type): Earth: 0 AP - next attack applies [2] Taunted stacks (on hit)​ Fire: 0 AP - next attack has advantage​ Lightning: 0 AP - next attack becomes a 90 ft lightning bolt, dealing the combined damage of an attack with both claws in a single instance as lightning damage​ Spectral: 0 AP - next attack becomes a dash, allowing the spirit to move up to 20 ft as part of the attack This spell can be cast again in the same turn at no mana cost, but only after the previous Wild Attack has been used.",
@@ -170,7 +174,8 @@
     "damageType": null,
     "attackType": null,
     "scaling": {
-      "manaCostIncrease": 15
+      "manaCostIncrease": 15,
+      "description": "+ 15 mana; duration gets doubled compared to the previous level"
     },
     "spellType": "spirit enhancement​",
     "description": "You blur the boundary between your spirit’s physical shape and the arcane veil from which you created it. It enters a ghost-like intangible state. For the duration, the spirit can move through solid objects and creatures, and its vision range becomes 20 ft. While active, you may channel to see through your spirit’s eyes. While doing so, your body becomes unconscious and unaware of its surroundings. If the spirit moves more than [200 ft] away from you, the effect ends immediately and the spirit is unsummoned (this does not consume your summon; see Summon Spirit).",
@@ -208,7 +213,8 @@
         "modMultiplier": 1,
         "flat": 20,
         "dice": "6d6"
-      }
+      },
+      "description": "+40 mana, [spell modifier + 20 + 6d6] damage"
     },
     "spellType": "spirit weapon​",
     "description": "You anchor a jagged construct of condensed arcane energy into the battlefield, its presence threatening any who move too close. While active, when a creature leaves the space within 5 ft of the construct, you may use your reaction to make an attack of opportunity against it. On hit, the target takes [spell modifier + 7 + 2d6] piercing damage. You may spend 1 AP to move the construct up to 30 ft. You must be within range to do so.",
@@ -245,7 +251,8 @@
         "modMultiplier": 0,
         "flat": 0,
         "dice": "5d4"
-      }
+      },
+      "description": "+10 mana, [5d4] temporary HP"
     },
     "spellType": "spirit weapon​",
     "description": "You conjure a hovering shard of protective energy that lingers above an ally, ready to intercept incoming harm. When the target is damaged by a direct ability (not damage over time or secondary instances of the same ability), and is within 20 ft of your spirit, it gains [2d4] temporary HP lasting until the end of combat.",
@@ -283,7 +290,8 @@
         "modMultiplier": 1,
         "flat": 11,
         "dice": "2d8"
-      }
+      },
+      "description": "+50 mana + [spell modifier + 11 + 2d8] damage"
     },
     "spellType": "caster",
     "description": "You shoot a projectile of dark energy at an enemy within range. On a hit, the orb explodes and all creatures within 10 ft of the target, including the target, take [2 x spell modifier + 29 + 4d8] shadow damage.",
@@ -322,7 +330,8 @@
         "modMultiplier": 1,
         "flat": 13,
         "dice": "2d10"
-      }
+      },
+      "description": "+50 mana + [spell modifier + 13 + 2d10] damage; +[5 ft] maximum push distance;"
     },
     "spellType": "caster",
     "description": "You force a creature within range to make a Str saving throw. On a fail, the creature takes [2 x spell modifier + 33 + 4d10] force damage and is pushed up to 15 ft towards your spirit.",
@@ -361,7 +370,8 @@
         "modMultiplier": 1,
         "flat": 10,
         "dice": "2d10"
-      }
+      },
+      "description": "+50 mana + [spell modifier + 10 + 2d10] damage; +[7] PA reduction; +[2d8] additional spectral damage;"
     },
     "spellType": "spirit command",
     "description": "You instantly command your spirit to strike a foe within range. Your spirit rolls an attack against the target, and on a hit deals [2 x spell modifier + 19 + 3d12] spirit damage. Fire spirit: the target has its PA reduced by [15] for a round. Earth spirit: the target must succeed on a Const saving throw or be rooted for a round Lightning spirit: the target has its resistance to lightning reduced by one level for a round Spectral spirit: the spirit’s next attack on the target will deal [5d8] additional spectral damage]",
@@ -449,7 +459,8 @@
         "modMultiplier": 1,
         "flat": 5,
         "dice": "1d8"
-      }
+      },
+      "description": "+20 mana + [spell modifier + 5 + 1d8] damage;"
     },
     "spellType": "spirit weapon",
     "description": "You create a dark artefact covered in shadows at a point within range. For the duration you can use the spirit weapon once per turn for 1 ap to force ALL creatures within 10 ft of the weapon to roll a dex saving throw.. On a fail, a target takes [2 x spell modifier + 8 + 2d8] shadow damage. For 1 ap you can move the weapon up to 30 ft. (but you must be in [range] ft of it to cast this).",
@@ -478,7 +489,8 @@
     "damageType": null,
     "attackType": null,
     "scaling": {
-      "manaCostIncrease": 50
+      "manaCostIncrease": 50,
+      "description": "+50 mana + [2] AC increase;"
     },
     "spellType": "spirit weapon",
     "description": "You create a windy artefact on top of a creature. At the end of each of your turns, the artefact grants the creature +[4] bonus AC for a round. For 1 ap, you can move the artefact to another creature within range.",
@@ -505,7 +517,8 @@
     "attackType": "savingThrow",
     "saveStat": "cha",
     "scaling": {
-      "manaCostIncrease": 50
+      "manaCostIncrease": 50,
+      "description": "+50 mana + [1 turn duration];"
     },
     "spellType": "caster",
     "description": "You force a creature within range to make a Cha saving throw. On a fail, the creature is banished (turned ethereal) for up to 3 turns. An ethereal creature takes half damage from physical sources, but double from magic. The creature can repeat the saving throw at the end of each of their turns.",
@@ -542,7 +555,8 @@
         "modMultiplier": 1,
         "flat": 8,
         "dice": "2d10"
-      }
+      },
+      "description": "+30 mana + [spell modifier + 8 + 2d10] damage;"
     },
     "spellType": "caster",
     "description": "You force a creature within range to make a Const saving throw. On a fail, the creature takes [3 x spell modifier + 35 + 3d10] force damage and is knocked prone.",
@@ -580,7 +594,8 @@
         "modMultiplier": 1,
         "flat": 10,
         "dice": "2d12"
-      }
+      },
+      "description": "+70 mana + [spell modifier + 10 + 2d12] damage; + [1d12] bonus effect"
     },
     "spellType": "spirit command",
     "description": "You instantly command your spirit to strike a foe within range. Your spirit rolls an attack against the target, and on a hit deals [3 x spell modifier + 48 + 6d12] spirit damage. Fire spirit: the attack deal another [2d12] damage for every [10 ft] range between the spirit and the target Earth spirit: the attack deals another [2d12] damage for every [50] current hp your spirit has Lightning spirit: the attack deals another [2d12] damage for every [50] missing hp your target has Spectral spirit: the attack also reduces the target’s PA and MA until the end of their turn for [2d12] for every time your spirit damaged them since the end of your last turn",
@@ -618,7 +633,8 @@
         "modMultiplier": 1,
         "flat": 8,
         "dice": "2d6"
-      }
+      },
+      "description": "+50 mana + [spell modifier + 8 + 2d6] fire damage / [spell modifier + 22 + 2d8] force damage / [spell modifier + 5 + 1d10] lightning damage per attack / [spell modifier + 18 + 2d12] spectral damage"
     },
     "spellType": "spirit unlock",
     "description": "You unlock 2 USES of your spirit’s elemental power for your spirit (the spirit must be in range for the cast). Fire spirit: Melting doom (3 ap) - your spirit spits lava in a 10 ft wide 100 ft long line in a direction that lasts for up to 3 turns; all creatures that starts its turn in the lava, or move through it (they take the damage for every ap of movement - at the first step of the ap) automatically takes [3 x spell modifier + 23 + 6d6] fire damage (normally ignores armor) Earth spirit: Shockwave (3 ap) - your spirit slams the ground, forcing all enemies within 30 ft to roll a str saving throw; on a fail they take [3 x spell modifier + 60 + 6d8] force damage and are pulled to the nearest unoccupied space to next to the spirit Lightning spirit: Lightning onslaught (4 ap) your spirit makes 5 attacks on a target (requiring attack roll), each dealing [3 x spell modifier + 11 + 3d10] lightning damage and reducing the target’s ap by 1 Spectral spirit: Spectral breath (3 ap) - your spirit breaths a wave of spectral energy in a 15 ft long cone in front of it; all creatures within range must roll a dex saving throw; on a fail they take [3 x spell modifier + 50 + 6d12] spectral damage, and on a success they take half the amount;",
@@ -648,7 +664,8 @@
     "damageType": null,
     "attackType": null,
     "scaling": {
-      "manaCostIncrease": 15
+      "manaCostIncrease": 15,
+      "description": "+15 mana + [10] flying speed"
     },
     "spellType": "spirit enhancement",
     "description": "You enhance your spirit, giving it [30] flying speed for the duration.",
@@ -685,7 +702,8 @@
         "modMultiplier": 0,
         "flat": 30,
         "dice": "4d20"
-      }
+      },
+      "description": "+100 mana + [30 + 4d20] damage;"
     },
     "spellType": "spirit weapon",
     "description": "You create a giant artifact, similarly looking to a giant ram. For the duration you can use the spirit weapon once per turn for 6 ap to attack a creature within range. The attack automatically hits, and deals [100 + 8d20] crushing damage. This damage is doubled against constructs, and quadrupled against structures and objects.",
@@ -712,7 +730,8 @@
     "damageType": null,
     "attackType": null,
     "scaling": {
-      "manaCostIncrease": 50
+      "manaCostIncrease": 50,
+      "description": "+50 mana + [1 ap recovery]"
     },
     "spellType": "spirit weapon",
     "description": "You create a glowing artifact of light on top of a creature. That creature has [2] increased ap recovery. For 1 ap you can move the artifact to another creature.",
@@ -771,7 +790,8 @@
         "modMultiplier": 0,
         "flat": 0,
         "dice": "6d10"
-      }
+      },
+      "description": "+50 mana + [6d10] additional damage;"
     },
     "spellType": "caster",
     "description": "Make a ranged attack against a creature. On a hit, the target takes [4 x spell modifier + 58 + 8d10] shadow damage. If the target is affected by a negative effect, the attack automatically hits. For every additional negative effect affecting the target (beyond the first), the attack deals [4d10] additional damage",
@@ -868,7 +888,8 @@
         "modMultiplier": 1,
         "flat": 3,
         "dice": "2d10"
-      }
+      },
+      "description": "+25 mana + [spell modifier + 3 + 2d10] damage"
     },
     "description": "Make a ranged spell attack on a target within range. On a hit the target takes [spell modifier + 16 + 1d10] shadow damage.",
     "tags": [
@@ -905,7 +926,8 @@
         "modMultiplier": 1,
         "flat": 10,
         "dice": "1d8"
-      }
+      },
+      "description": "+80 HP; +2 AC,+ 5 ms; attacks deal bonus [spell modifier + 10 + 1d8]"
     },
     "description": "You raise a skeleton from a corpse. The skeleton has 45 hp, 12 AC, 0 PA, 0 MA, 20 MS, 4 ap recovery, and an attack deals [spell modifier + 8 + 1d8] slashing damage. The skeleton takes 25% of its max HP as true damage at the end of each of its turns. It takes its turn right after yours.",
     "tags": [
@@ -942,7 +964,8 @@
         "modMultiplier": 1,
         "flat": 13,
         "dice": "1d12"
-      }
+      },
+      "description": "+30 mana + [spell modifier + 13 + 1d12] damage"
     },
     "description": "You raise a shadow hand from the ground to grab a target. The target must succeed on a Str saving throw or take [spell modifier + 10 + 1d12] shadow damage and be restrained (snared) for a turn (rooted if the creature is larger than a regular humanoid).",
     "tags": [
@@ -978,7 +1001,8 @@
       "damageIncrease": {
         "modMultiplier": 1,
         "flat": 0
-      }
+      },
+      "description": "+50 mana + [spell modifier] armor increase"
     },
     "description": "You consume a corpse, absorbing the essence of their bones. Increases your armors (PA and MA) by [spell modifier] for the duration.",
     "tags": [
@@ -1015,7 +1039,8 @@
         "modMultiplier": 1,
         "flat": 8,
         "dice": "2d6"
-      }
+      },
+      "description": "+50 mana + [spell modifier + 8 + 2d6] damage; + [5] speed reduction"
     },
     "description": "You create a shadow bird at an unoccupied space within range and choose a creature. At the start of each of the creature’s turns, if it is within [30 ft] of it, the bird shoots a magic ray at the target. The creature must succeed on a const saving throw or take [spell modifier + 5 + 2d6] shadow damage and be slowed by 10 speed while still within 30 ft of the bird. During your turn you can consume 1 ap to change the target of the bird, but not the position.",
     "tags": [
@@ -1052,7 +1077,8 @@
         "modMultiplier": 1,
         "flat": 5,
         "dice": "1d4"
-      }
+      },
+      "description": "+30 mana + [spell modifier + 5 + 1d4] damage"
     },
     "description": "You force a creature within range to make a Wis saving throw. On a fail the target starts seeing all that is dark and gloomy as the absolute truth of the world. The target takes [spell modifier + 3 + 1d4] shadow damage at the start of each of their turns. The target can repeat the saving throw whenever they are healed, but not at the end of each turn.",
     "tags": [
@@ -1090,7 +1116,8 @@
         "modMultiplier": 1,
         "flat": 18,
         "dice": "2d8"
-      }
+      },
+      "description": "+50 mana + [spell modifier + 18 + 2d8] damage"
     },
     "description": "You create a wave of darkness in a 15 long cone in front of you. All creatures within range must succeed on a Str saving throw or take [spell modifier + 10 + 2d8] shadow damage and be pushed back 15 ft.",
     "tags": [
@@ -1168,7 +1195,8 @@
         "modMultiplier": 1,
         "flat": 16,
         "dice": "2d10"
-      }
+      },
+      "description": "+50 mana + [spell modifier + 16 + 2d10] damage"
     },
     "description": "Make a ranged spell attack on a target within range. On a hit the target takes [2 x spell modifier + 32 + 4d10] shadow damage. If you attack the same target with a single-target (targeted) spell until the end of your next turn you can also cast the spell (free of all costs) on another target within 10 ft of the initial one.",
     "tags": [
@@ -1191,7 +1219,8 @@
     "damageType": null,
     "attackType": null,
     "scaling": {
-      "manaCostIncrease": 20
+      "manaCostIncrease": 20,
+      "description": "+20 mana + 1 size;"
     },
     "description": "You create a dark shield around you. The first time a targeted (weapon) attack hits you you take no damage and if the attack was melee the attacker is pushed back 15 ft. Only triggers and works on creatures of size large or smaller.",
     "tags": [
@@ -1228,7 +1257,8 @@
         "modMultiplier": 1,
         "flat": 18,
         "dice": "2d12"
-      }
+      },
+      "description": "+50 mana + [spell modifier + 18 + 2d12] damage"
     },
     "description": "You send forth a murder of shadow crows against a foe within range. The target must roll a Const saving throw. On a fail they take [2 x spell modifier + 39 + 4d12] shadow damage and are blinded for 1 turn.",
     "tags": [
@@ -1267,7 +1297,8 @@
         "modMultiplier": 1,
         "flat": 6,
         "dice": "4d8"
-      }
+      },
+      "description": "+50 mana + [spell modifier + 6 + 4d8] damage"
     },
     "description": "You make a corpse explode. Targets within 10 ft of it must roll a Dex saving throw. On a fail they take [2 x spell modifier + 21 + 6d8] force damage. On a success they take only half.",
     "tags": [
@@ -1294,7 +1325,8 @@
     "damageType": null,
     "attackType": null,
     "scaling": {
-      "manaCostIncrease": 30
+      "manaCostIncrease": 30,
+      "description": "+30 mana + [2] AC"
     },
     "description": "You consume a corpse, absorbing the essence of their flesh. For the duration your AC increases by [4] for the duration.",
     "tags": [
@@ -1331,7 +1363,8 @@
         "modMultiplier": 1,
         "flat": 4,
         "dice": "1d6"
-      }
+      },
+      "description": "+30 mana + [spell modifier + 4 + 1d6] damage"
     },
     "description": "You force a creature within range to make a Const saving throw. On a fail they are infected with darkness. They are surrounded by a shadowy aura and take [2 x spell modifier + 8 + 2d6] shadow damage at the start of each of their turns. If the target dies the effect is automatically transmitted to the nearest enemy creatures, should any exist within 20 ft of the target, and the duration resets. A target can repeat the saving throw every time they get healed, but not at the end of each turn.",
     "tags": [
@@ -1369,7 +1402,8 @@
         "modMultiplier": 1,
         "flat": 13,
         "dice": "2d8"
-      }
+      },
+      "description": "+50 mana + [spell modifier + 13 + 2d8] damage; + [2+1d8] damage increase"
     },
     "description": "Mark a point within range. The area on the ground within 15 ft of the point starts glowing in black. At the end of the turn a wave of darkness springs out of the ground and towards the sky. All creatures in the area must succeed on a Dex saving throw or take [2 x spell modifier + 26 + 4d8] shadow damage. If you choose to concentrate on the spell the area remains gloomy, and at the end of each turn of concentration the wave of darkness explodes again, the damage being increased by [5 + 2d8] every time.",
     "tags": [
@@ -1406,7 +1440,8 @@
       "damageIncrease": {
         "modMultiplier": 1,
         "flat": 0
-      }
+      },
+      "description": "+15 mana + [spell modifier] SA reduction"
     },
     "description": "You force a target to make a Will saving throw. On a fail the target becomes insecure and afraid, becoming more susceptible to shadow damage. Their SA is reduced by [3 x spell modifier] for the duration.",
     "tags": [
@@ -1491,7 +1526,8 @@
         "modMultiplier": 1,
         "flat": 14,
         "dice": "2d10"
-      }
+      },
+      "description": "+50 mana + [spell modifier + 14 + 2d10] damage; + [1d10] damage per ap moved"
     },
     "description": "You force a creature to make an int saving throw. On a fail they take [3 x spell modifier + 43 + 6d10] shadow damage and are affected by weight of darkness until the end of their next turn. Whenever they move while being affected they take [3d10] true damage for every ap consumed moving.",
     "tags": [
@@ -1518,7 +1554,8 @@
     "attackType": "savingThrow",
     "saveStat": "will",
     "scaling": {
-      "manaCostIncrease": 30
+      "manaCostIncrease": 30,
+      "description": "+30 mana - [1] roll needed to nullify healing completely"
     },
     "description": "You force a target to make a Will saving throw. On a fail they target only receives half healing from all sources. If the target fails the saving throw by more than 5 (if they needed to roll a 15, and they roll 10 or below) they receive no healing instead. You cannot cast this on a creature already affected.",
     "tags": [
@@ -1565,7 +1602,8 @@
     "damageType": null,
     "attackType": null,
     "scaling": {
-      "manaCostIncrease": 50
+      "manaCostIncrease": 50,
+      "description": "+50 mana - 1 ap cost"
     },
     "description": "You fall into a dark sleep. You are crystalised for the duration and your summons no longer take damage over time. All healing you receive is reduced to 0. You can end this effect early (but still end your turn - you wake up and then the round continues).",
     "tags": [
@@ -1612,7 +1650,8 @@
         "modMultiplier": 1,
         "flat": 13,
         "dice": "1d12"
-      }
+      },
+      "description": "+50 mana + [2 x spell modifier + 32 + 4d12] healing; + [spell modifier + 13 + 1d12] damage"
     },
     "description": "You heal a creature that is NOT completely healthy (full hp) for [6 x spell modifier + 89 + 12d12]. The target then takes [3 x spell modifier + 35 + 3d12] shadow damage at the start of each of their turns for the duration.",
     "tags": [
@@ -1650,7 +1689,8 @@
         "modMultiplier": 1,
         "flat": 15,
         "dice": "2d8"
-      }
+      },
+      "description": "+50 mana + [spell modifier + 15 + 2d8] damage"
     },
     "description": "You consume a corpse to create a shadow spectre that lunges in a 20 ft long line 10 ft wide line in the direction opposite of you (as you are facing the body, the line continues towards the horizon). All creatures in the range must roll a dex saving throw. On a fail they take [3 x spell modifier + 44 + 6d8] spectral damage. On a success they only take half as much.",
     "tags": [
@@ -1684,7 +1724,13 @@
       "dice": "1d4"
     },
     "scaling": {
-      "manaCostIncrease": 15
+      "manaCostIncrease": 15,
+      "damageIncrease": {
+        "modMultiplier": 0,
+        "flat": 1,
+        "dice": null
+      },
+      "description": "+15 mana + [1] increase"
     },
     "description": "You consume a corpse, absorbing their wits. For the duration you add [1d4 + 1] to your: Int and Wis saving throws, passive investigation and passive perception, Perception and Investigation checks.",
     "tags": [
@@ -1720,7 +1766,8 @@
         "modMultiplier": 1,
         "flat": 8,
         "dice": "1d10"
-      }
+      },
+      "description": "+50 mana + [spell modifier + 8 + 1d10] damage"
     },
     "description": "You send forth a crow at a target within range. The crow flies from one target to another within 10 ft of them (only enemies). The crow prioritizes targets that it hasn't hit yet, but chooses randomly from them. A target “hit” by the crow must succeed on a Will saving throw or take [3 x spell modifier + 21 + 3d10] shadow damage and become terrified for 1 turn. A target can take the damage multiple times but cannot become terrified for more than 1 turn. The crow can bounce up to 5 times (“hitting” a target 6 times).",
     "tags": [
@@ -1757,7 +1804,8 @@
         "modMultiplier": 1,
         "flat": 8,
         "dice": "2d4"
-      }
+      },
+      "description": "+15 mana + [spell modifier + 8 + 2d4] damage"
     },
     "description": "You force a target to make a Str saving throw. On a fail you create a dark beam that lifts them up and drops them with force on a spot within range, damaging them for [3 x spell modifier + 23 + 6d4] crushing damage. Both the target and the “teleporting” destination must be within [range] of you. A willing creature automatically fails the saving throw.",
     "tags": [
@@ -1836,7 +1884,8 @@
         "modMultiplier": 1,
         "flat": 20,
         "dice": "2d10"
-      }
+      },
+      "description": "+50 mana + [spell modifier + 20 + 2d10] damage"
     },
     "description": "You create a shard of darkness and throw it at a creature within range. The target must succeed on a dex saving throw or take [4 x spell modifier + 44 + 8d10] shadow damage and be affected by shadow vision for the duration. (shadow vision means that a creature is covered in a darkness that follows them; they are able to see perfectly 10 ft around them but nothing further than that).",
     "tags": [
@@ -1871,7 +1920,8 @@
         "modMultiplier": 1,
         "flat": 5,
         "dice": "1d12"
-      }
+      },
+      "description": "+65 mana + [spell modifier + 10 + 1d12] initial damage; + [spell modifier + 5 + 1d12] damage/effect"
     },
     "description": "You cast a shadow ray on a creature within range that is affected by at least 3 shadow effects (shadow damage over time, or cc cast by necromancer etc.). All the shadow effects end and the creature takes [4 x spell modifier + 50 + 4d12] + [4 x spell modifier + 25 + 4d12] / shadow effect ended shadow damage and you heal for half the damage dealt.",
     "tags": [
@@ -1908,7 +1958,8 @@
         "modMultiplier": 1,
         "flat": 9,
         "dice": "1d8"
-      }
+      },
+      "description": "+50 mana + [spell modifier + 9 + 1d8] damage"
     },
     "description": "You cast the void upon a creature within range. The creature takes [4 x spell modifier + 34 + 4d8] shadow damage at the start of each of their turns for the duration. This effect can only be ended by a 5th level spell by a normal caster or 8th level spell by a major caster that heals the target (or straight up ends the effect). You can also end the effect at any time you want. If you go more than 300 ft away from the target, the effect also ends.",
     "tags": [
@@ -1968,7 +2019,8 @@
         "modMultiplier": 1,
         "flat": 16,
         "dice": "1d8"
-      }
+      },
+      "description": "+50 mana + [spell modifier + 16 + 1d8] damage"
     },
     "description": "You speak a dark ritual. All enemy creatures within range must roll a Wis saving throw. On a fail they take [4 x spell modifier + 65 + 4d8] shadow damage, or half as much on a success. If a creature failed the saving throw, they cannot target you (can still damage you with aoes) with anything for 1 turn.",
     "tags": [
@@ -2203,7 +2255,8 @@
         "modMultiplier": 1,
         "flat": 8,
         "dice": "1d10"
-      }
+      },
+      "description": "+25 mana + [spell modifier + 8 + 1d10] damage"
     },
     "caster": "you",
     "description": "Make a ranged spell attack on a target within range. On a hit the target takes [spell modifier + 10 + 2d10] force damage.",
@@ -2241,7 +2294,8 @@
         "modMultiplier": 1,
         "flat": 20,
         "dice": "2d12"
-      }
+      },
+      "description": "+50 mana + [spell modifier + 20 + 2d12] damage"
     },
     "caster": "you",
     "description": "You send forth a swarm of mosquitos upon a target. The target must succeed on a Const saving throw or take [spell modifier + 12 + 2d12] piercing damage.",
@@ -2278,7 +2332,8 @@
         "modMultiplier": 1,
         "flat": 6,
         "dice": "2d4"
-      }
+      },
+      "description": "+20 mana + [spell modifier + 6 + 2d4] damage"
     },
     "caster": "overlord",
     "description": "Your overlord causes hellish flames to engulf a target who just damaged you. The target takes [spell modifier + 3 + 2d4] fire damage (counts for your last turn for hellish pain).",
@@ -2316,7 +2371,8 @@
         "modMultiplier": 1,
         "flat": 22,
         "dice": "2d8"
-      }
+      },
+      "description": "+50 mana + [spell modifier + 22 + 2d8] damage"
     },
     "caster": "overlord",
     "description": "Your overlord causes a cursed lightning to strike a target within range. The target must succeed on a dex saving throw or take [spell modifier + 13 + 2d8] lightning damage and have a [spell modifier] penalty to their next roll (attack, damage, save, etc).",
@@ -2355,7 +2411,8 @@
         "modMultiplier": 1,
         "flat": 8,
         "dice": "1d6"
-      }
+      },
+      "description": "+15 mana + [spell modifier + 8 + 1d6]"
     },
     "caster": "overlord",
     "description": "Dark tentacles surround you. The first time an enemy creature comes within 10 ft of you the tentacles attempt to attack the target. The target must succeed on a Str saving throw or take [spell modifier + 5 + 1d6] crushing damage and be grabbed by the tentacles - which effectively roots them (the tentacles will automatically release them at the end of their next turn if they are unable to release themselves until then).",
@@ -2392,7 +2449,8 @@
         "modMultiplier": 1,
         "flat": 0,
         "dice": "1d4"
-      }
+      },
+      "description": "+20 mana + [spell modifier + 1d4] damage"
     },
     "caster": "overlord",
     "description": "Your overlord curses a creature within range. For the duration the target takes [spell modifier + 1d4] additional shadow damage whenever you damage the target (is considered overlord damage).",
@@ -2430,7 +2488,8 @@
         "modMultiplier": 1,
         "flat": 18,
         "dice": "2d10"
-      }
+      },
+      "description": "+50 mana + [spell modifier + 18 + 2d10] damage"
     },
     "caster": "you",
     "description": "Make a ranged spell attack on a target within range. On a hit the target takes [spell modifier + 14 + 2d10] lightning damage. On a hit you can choose to concentrate on the spell. If you do so you can cast this spell once on each of your turns with no mana cost (on the same target). If you do not cast it on one of your turns the effect ends and you lose concentration.",
@@ -2485,7 +2544,13 @@
       "dice": "1d4"
     },
     "scaling": {
-      "manaCostIncrease": 50
+      "manaCostIncrease": 50,
+      "damageIncrease": {
+        "modMultiplier": 0,
+        "flat": 2,
+        "dice": null
+      },
+      "description": "+50 mana + 2 to the roll"
     },
     "caster": "overlord",
     "description": "You can add [1d4 + 1] to your next persuasion, seduction, deception, intimidation check.",
@@ -2521,7 +2586,8 @@
         "modMultiplier": 1,
         "flat": 18,
         "dice": "2d12"
-      }
+      },
+      "description": "+50 mana + [spell modifier + 18 + 2d12] damage"
     },
     "caster": "you",
     "description": "You create a magic fire whip to strike a foe within range. The target must succeed on a const saving throw, or take [2 x spell modifier + 26 + 3d12] fire damage and be blinded for 1 turn.",
@@ -2560,7 +2626,8 @@
         "modMultiplier": 1,
         "flat": 10,
         "dice": "3d8"
-      }
+      },
+      "description": "+50 mana + [spell modifier + 10 + 3d8] damage"
     },
     "caster": "overlord",
     "description": "Your overlord casts a wave of fire in a 20 ft radius centered on you (or the avatar if available). All enemy creatures in range must succeed on a Dex saving throw or take [2 x spell modifier + 21 + 6d8] fire damage.",
@@ -2597,7 +2664,8 @@
         "modMultiplier": 1,
         "flat": 20,
         "dice": "3d10"
-      }
+      },
+      "description": "+70 mana + [spell modifier + 20 + 3d10] damage"
     },
     "caster": "you",
     "description": "You create a spear of darkness that you throw in a direction. The spear travels for 60 ft (60 ft long line 5 ft wide). Each creature in the path must succeed on a dex saving throw or take [2 x spell modifier + 44+ 5d10] shadow damage.",
@@ -2662,7 +2730,8 @@
         "modMultiplier": 1,
         "flat": 12,
         "dice": "2d10"
-      }
+      },
+      "description": "+50 mana + [spell modifier + 12 + 2d10] damage"
     },
     "caster": "you",
     "description": "You cast a wave of daggers of blood to strike all enemy foes within 15 ft of you. Any enemy within range must succeed on a const saving throw or take [2 x spell modifier + 28 + 2d10] piercing damage. If the target has blood (is not a construct, undead, etc) they become linked to all the other creatures with blood damaged by the spell. Until the end of your next turn, if one of the affected creatures deals damage to you, the same amount (after reductions) is dealt as true damage to all the other affected creatures.",
@@ -2749,7 +2818,8 @@
         "modMultiplier": 1,
         "flat": 9,
         "dice": "1d8"
-      }
+      },
+      "description": "+50 mana + [spell modifier + 9 + 1d8] damage to both piercing and poison"
     },
     "caster": "overlord",
     "description": "Your overlord creates a small poisonous snake at a point within range that attempts to bite a target next to it and then vanishes. The snake makes a spell attack against a target within 5 ft of it. On a hit the target takes [2 x spell modifier + 18 + 2d8] piercing damage, and [2 x spell modifier + 18 + 2d8] poison damage at the start of their turn.",
@@ -2833,7 +2903,8 @@
         "modMultiplier": 1,
         "flat": 8,
         "dice": "2d10"
-      }
+      },
+      "description": "+50 mana + [spell modifier + 8 + 2d10] damage"
     },
     "caster": "overlord",
     "description": "You curse the enemies in a 10 ft radius area centered on a point within range. Enemy targets in the area must succeed on a Cha saving throw or become cursed (they still take half damage on a success). At the start of their next turn they will take [3 x spell modifier + 23 + 6d10] shadow damage.",
@@ -2873,7 +2944,8 @@
         "modMultiplier": 1,
         "flat": 11,
         "dice": "2d6"
-      }
+      },
+      "description": "+35 mana + [spell modifier + 11 + 2d6] damage"
     },
     "caster": "you",
     "description": "You create a wave of eldritch force around you. All enemy creatures within 15 ft of you must succeed on a const saving throw or take [3 x spell modifier + 12 + 6d6] force damage and become snared until the end of your next turn.",
@@ -2912,7 +2984,8 @@
         "modMultiplier": 1,
         "flat": 5,
         "dice": "3d8"
-      }
+      },
+      "description": "+30 mana + [spell modifier + 5 + 3d8] damage"
     },
     "caster": "overlord",
     "description": "You cast a horrid disease upon a target within range. The target must succeed on a const saving throw or take [3 x spell modifier + 22 + 6d8] poison damage and then become plagued for 1 turn (their current and max HP are reduced by 20%, and they are scaled back after). Effects that cure diseases cure infect too (it is considered a 3rd level spell disease).",
@@ -2974,7 +3047,8 @@
         "modMultiplier": 1,
         "flat": 19,
         "dice": "1d12"
-      }
+      },
+      "description": "+100 mana + [spell modifier + 19 + 1d12] damage"
     },
     "caster": "you",
     "description": "You attempt to force a creature on a magical pyre that you create, practically suppressing the target (incapacitated condition). The target must succeed on a Will saving throw or become tied to the pyre. For the duration at the start of each of the creature’s turns they take [3 x spell modifier + 56 + 3d12] fire damage, that IS reduced by armor. The target repeats the saving throw at the end of each of their turns, ending the effect on both of you. The target must be of size “large” or lower.",
@@ -3037,7 +3111,8 @@
         "modMultiplier": 1,
         "flat": 7,
         "dice": "3d8"
-      }
+      },
+      "description": "+30 mana + [spell modifier + 7 + 3d8] damage"
     },
     "caster": "overlord",
     "description": "You force a creature to make a Wis saving throw. On a fail they are affected by shadow vision for the duration. A creature can end the effect early if they deal damage to an ally (themselves included), in which case they take [3 x spell modifier + 34 + 6d8] psychic damage, or if they kill an opponent, in which case they take no damage.",
@@ -3074,7 +3149,8 @@
         "modMultiplier": 1,
         "flat": 11,
         "dice": "3d12"
-      }
+      },
+      "description": "+50 mana + [spell modifier + 11 + 3d12] damage"
     },
     "caster": "you",
     "description": "You create a gigantic flame sword that you control using telekinesis. You smash it to the ground in a direction in front of you. The sword hit a 60 ft long 10 ft wide line. Creatures hit must succeed on a dex saving throw or take [3 x spell modifier + 54 + 6d12] fire damage and be forced to make a const saving throw or get knocked prone.",
@@ -3190,7 +3266,8 @@
         "modMultiplier": 1,
         "flat": 9,
         "dice": "1d10"
-      }
+      },
+      "description": "+50 mana + [spell modifier + 9 + 1d10] damage to both parts"
     },
     "caster": "overlord",
     "description": "Your overlord sends rain of burning meteorites on a 30 ft area centered on a point within range. All creatures in the area must roll a dex saving throw, taking [2 x spell modifier + 36 + 2d10] crushing damage and [2 x spell modifier + 36 + 2d10] fire damage on a fail, or half as much on a success (only one gets reduced by armor, the one that the target has higher armor against).",
@@ -3255,7 +3332,8 @@
         "modMultiplier": 1,
         "flat": 0,
         "dice": "6d4"
-      }
+      },
+      "description": "+50 mana + [spell modifier + 6d4] damage; + [3d4] piercing damage at the start of each turn"
     },
     "caster": "overlord",
     "description": "Your overlord calls a horde of locust-like insects. The wave affects a 60 ft side cube. All enemy creatures must roll a const saving throw. On a fail they take [4 x spell modifier + 24d4] piercing damage and insects enter their armor (if they are wearing armor). They must remove their armor, clean it and requip it (a total of 6 ap) to get rid of the insects. While a creature has insects in their armor they take [12d4] piercing damage at the start of each of their turns. On a success they only take half damage.",
@@ -3290,7 +3368,8 @@
       "damageIncrease": {
         "modMultiplier": 1,
         "flat": 0
-      }
+      },
+      "description": "+20 mana + [spell modifier] damage;"
     },
     "caster": "overlord",
     "description": "You send forth a plague in a 40 ft cube centered on a point within range. All targets within range must succeed on a const saving throw or become plagued for the duration. A plagues creature takes [4 x spell modifier] poison damage at the start of each turn (which also reduces their max hp). They can repeat the saving throw at the end of each turn.",
@@ -3330,7 +3409,8 @@
         "modMultiplier": 1,
         "flat": 20,
         "dice": "2d12"
-      }
+      },
+      "description": "+50 mana + [spell modifier + 20 + 2d12] damage;"
     },
     "caster": "overlord",
     "description": "You summon the dead to aid you. All enemy creatures within range standing on blood are attacked by spectral hands that spring from the ground. They must roll str saving throws. On a fail, a creature takes [4 x spell modifier + 80 + 8d12] spectral damage and is rooted for 1 turn. On a success they only take half damage.",
@@ -3395,7 +3475,8 @@
         "modMultiplier": 1,
         "flat": 19,
         "dice": "2d12"
-      }
+      },
+      "description": "+50 mana + [spell modifier + 19 + 2d12] damage"
     },
     "caster": "you",
     "description": "You mark all enemy creatures within 20 ft of a point within range. If you manage to do [300] damage to a marked creature (while it is marked; aka within the duration; the cast turn counts towards the duration) you absorb the blood within it and it takes [4 x spell modifier + 86 + 8d12] pure damage (creatures that do not have blood in their bodies are immune) and you are healed for the same amount, consuming the mark from the creature.",

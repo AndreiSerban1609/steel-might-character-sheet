@@ -118,6 +118,11 @@ export function SpellbookPanel() {
         {expanded && (
           <div className="spell-details">
             <p className="spell-desc">{spell.description}</p>
+            {spell.scaling?.description && (
+              <p className="spell-desc">
+                <strong>At higher levels:</strong> {spell.scaling.description}
+              </p>
+            )}
             <p className="spell-facts">
               {spell.range && <span>Range {spell.range}</span>}
               {spell.duration && <span>Duration {spell.duration}</span>}
@@ -149,6 +154,9 @@ export function SpellbookPanel() {
                   {upcastLevels.map((l) => (
                     <option key={l} value={l}>
                       at level {l}
+                      {l > spell.level && spell.scaling?.manaCostIncrease
+                        ? ` (+${(l - spell.level) * spell.scaling.manaCostIncrease} mana)`
+                        : ''}
                     </option>
                   ))}
                 </select>

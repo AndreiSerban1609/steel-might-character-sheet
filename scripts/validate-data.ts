@@ -423,6 +423,17 @@ for (const spell of allSpells) {
       if (!effectIds.has(eff)) warn(`spell [${spell.id}]: references unknown effect "${eff}"`);
     }
   }
+  if (/(\.\.\.|…)\s*$/.test(spell.description ?? '')) {
+    error(`spell [${spell.id}]: description is cut off ("…") — take the full text from the doc`);
+  }
+  // The server adds scaling.damageIncrease only to a damage roll and healingIncrease only to a
+  // healing roll, so an increase filed under the wrong one silently never applies on an upcast.
+  for (const [inc, base] of [['damageIncrease', 'damage'], ['healingIncrease', 'healing']] as const) {
+    const other = base === 'damage' ? 'healing' : 'damage';
+    if (spell.scaling?.[inc] && !spell[base] && spell[other]) {
+      error(`spell [${spell.id}]: scaling.${inc} but the spell only rolls ${other} — the increase never applies`);
+    }
+  }
   if (typeof spell.manaCost === 'string' && !spell.manaCost.includes('%')) {
     warn(`spell [${spell.id}]: manaCost is a non-percentage string "${spell.manaCost}"`);
   }

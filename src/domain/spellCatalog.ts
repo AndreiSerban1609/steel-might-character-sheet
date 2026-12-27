@@ -27,6 +27,8 @@ export interface SpellScaling {
   manaCostIncrease: number | null;
   damageIncrease?: SpellDiceFormula | null;
   healingIncrease?: SpellDiceFormula | null;
+  /** The doc's "At higher levels" text — what one extra spell level costs and adds. */
+  description?: string | null;
 }
 
 export interface SpellEntry {

@@ -26,7 +26,8 @@
         "modMultiplier": 0.5,
         "flat": 0,
         "dice": null
-      }
+      },
+      "description": "+[spell modifier / 2] bonus damage (3 x spell mod at 5th lvl)"
     },
     "description": "Aura. Allies in range deal [spell modifier] bonus light damage on attack rolls. At higher levels: +[spell modifier / 2] bonus damage.",
     "effects": [
@@ -100,7 +101,8 @@
           "count": 3,
           "sides": 10
         }
-      }
+      },
+      "description": "+40 mana + [spell modifier + 24 + 3d10] heal"
     },
     "description": "Heal an ally for [spell modifier + 11 + 2d10] and end one minor non-magical disease or poison/poisoned effect.",
     "tags": [
@@ -142,7 +144,8 @@
           "count": 5,
           "sides": 12
         }
-      }
+      },
+      "description": "+40 mana + [4 x spell modifier + 38 + 5d12] damage"
     },
     "description": "Strike the ground, charging a 5 ft wide, 10 ft long line with divine energy. Erupts at start of next turn dealing [2x spell modifier + 24 + 3d12] light damage.",
     "tags": [
@@ -171,7 +174,8 @@
     "damage": null,
     "healing": null,
     "scaling": {
-      "manaCostIncrease": 30
+      "manaCostIncrease": 30,
+      "description": "+30 mana - 1 ap"
     },
     "description": "First saving throw against a negative condition/penalty is rolled with advantage. At higher levels: -1 AP cost.",
     "tags": [
@@ -239,7 +243,8 @@
           "count": 8,
           "sides": 6
         }
-      }
+      },
+      "description": "+80 mana + [spell modifier + 16 + 8d6] damage to both"
     },
     "description": "Ranged spell attack dealing [spell mod + 13 + 4d6] crushing damage and [spell mod + 13 + 4d6] light damage. Both reduced by armor.",
     "tags": [
@@ -283,7 +288,8 @@
           "count": 3,
           "sides": 10
         }
-      }
+      },
+      "description": "+26 mana + [spell modifier + 25 + 3d10] temporary hp"
     },
     "description": "Gain [spell modifier + 25 + 2d10] temporary HP. While shield persists, cannot heal others. Disadvantage on two-handed/off-hand weapon attacks.",
     "tags": [
@@ -406,7 +412,8 @@
           "count": 2,
           "sides": 10
         }
-      }
+      },
+      "description": "+50 mana + [spell modifier + 17 + 2d10] damage"
     },
     "description": "Ranged spell attack. On hit: [2x spell modifier + 32 + 4d10] lightning damage and target loses one random damage resistance until start of next turn.",
     "tags": [
@@ -450,7 +457,8 @@
           "count": 2,
           "sides": 8
         }
-      }
+      },
+      "description": "+50 mana + [spell modifier + 19 + 2d8] damage"
     },
     "description": "Ranged spell attack. On hit: [2x spell modifier + 35 + 4d8] force damage and target is pushed 15 ft.",
     "tags": [
@@ -495,7 +503,8 @@
           "count": 1,
           "sides": 8
         }
-      }
+      },
+      "description": "+30 mana + [spell modifier + 1d8] heal per orb"
     },
     "description": "Create 3 orbs. Each heals a creature in melee range for [2x spell modifier + 2d8]. Activate any time, no AP cost. Cannot heal self.",
     "tags": [
@@ -563,7 +572,8 @@
           "count": 2,
           "sides": 8
         }
-      }
+      },
+      "description": "+50 mana + [spell modifier + 11 + 2d8] damage"
     },
     "description": "AoE explosion of radiant energy. All enemies in 15 ft must CON save or take [2x spell modifier + 27 + 3d8] light damage and be knocked prone.",
     "tags": [
@@ -703,7 +713,8 @@
           "count": 1,
           "sides": 8
         }
-      }
+      },
+      "description": "+15 mana + [spell modifier + 9 + 1d8] damage/heal"
     },
     "description": "Split into 2 bolts of light dashing 30 ft creating a circle. One deals [3x spell mod + 25 + 3d8] light damage, the other heals for the same. Free basic attack at destination.",
     "tags": [
@@ -777,7 +788,8 @@
           "count": 1,
           "sides": 6
         }
-      }
+      },
+      "description": "+10 mana + [spell modifier + 1d6] damage"
     },
     "description": "On weapon attack, target takes [3x spell modifier + 3d6] bonus fire damage and takes double damage from all smites until end of next turn.",
     "tags": [
@@ -806,7 +818,8 @@
     "damage": null,
     "healing": null,
     "scaling": {
-      "manaCostIncrease": 50
+      "manaCostIncrease": 50,
+      "description": "+50 mana - 1 ap cost"
     },
     "description": "Gain temporary HP equal to half max HP until end of next turn. Immune to all CC during this time. At higher levels: -1 AP cost.",
     "tags": [
@@ -849,7 +862,8 @@
           "count": 2,
           "sides": 4
         }
-      }
+      },
+      "description": "+15 mana + [spell modifier + 8 + 2d4] damage"
     },
     "description": "Melee spell attack. On hit: [3x spell modifier + 23 + 6d4] force damage and target is teleported to a point within range.",
     "tags": [
@@ -893,7 +907,8 @@
           "count": 1,
           "sides": 10
         }
-      }
+      },
+      "description": "+15 mana + [spell modifier + 4 + 1d10] heal"
     },
     "description": "Heal an ally for [3x spell modifier + 10 + 3d10] and end all petrified, stunned, rooted, snared, paralysis, immobilised effects.",
     "tags": [
@@ -991,7 +1006,8 @@
           "count": 1,
           "sides": 10
         }
-      }
+      },
+      "description": "+15 mana + [spell modifier + 1d10] damage"
     },
     "description": "Smite alongside weapon attack. Target takes [4x spell modifier + 4d10] light damage. Max once per turn.",
     "tags": [
@@ -1088,7 +1104,8 @@
           "count": 1,
           "sides": 12
         }
-      }
+      },
+      "description": "+70 mana + [spell modifier + 13 + 1d12] to both instances of damage"
     },
     "description": "Up to 5 ranged spell attacks against different foes. Each deals [4x spell mod + 50 + 4d12] crushing AND [4x spell mod + 50 + 4d12] light damage. Both reduced by armor.",
     "tags": [
@@ -1132,7 +1149,8 @@
           "count": 1,
           "sides": 10
         }
-      }
+      },
+      "description": "+15 mana + [spell modifier + 1d10] damage"
     },
     "description": "Melee spell attack. On hit: [4x spell modifier + 8d10] pure damage. Target must WILL save or be banished to god's prison for the duration.",
     "tags": [
@@ -1335,7 +1353,8 @@
           "count": 2,
           "sides": 8
         }
-      }
+      },
+      "description": "+15 mana and +[spell modifier + 11 + 2d8] damage per additional spell level."
     },
     "description": "Ranged spell attack dealing [spell modifier + 14 + 2d8] light damage. Recastable same turn.",
     "tags": [
@@ -1379,7 +1398,8 @@
           "count": 3,
           "sides": 6
         }
-      }
+      },
+      "description": "+20 mana and +[spell modifier + 9 + 3d6] healing per additional spell level."
     },
     "description": "Heal an ally within range for [spell modifier + 2 + 2d6]. Recastable same turn at double mana each subsequent cast.",
     "tags": [
@@ -1474,7 +1494,8 @@
           "count": 4,
           "sides": 10
         }
-      }
+      },
+      "description": "+30 mana and +[spell modifier + 11 + 4d10] healing per additional spell level."
     },
     "description": "Heal an ally in melee range for [spell modifier + 7 + 3d10].",
     "tags": [
@@ -1528,7 +1549,8 @@
     "damage": null,
     "healing": null,
     "scaling": {
-      "manaCostIncrease": 20
+      "manaCostIncrease": 20,
+      "description": "+20 mana and +[1] Weakened stack applied per additional spell level."
     },
     "description": "Apply 1 weakened stack to a creature within range. Double the stacks if you are severely injured. Scaling: +1 weakened stack per level.",
     "tags": [
@@ -1556,7 +1578,8 @@
     "damage": null,
     "healing": null,
     "scaling": {
-      "manaCostIncrease": 15
+      "manaCostIncrease": 15,
+      "description": "+15 mana and +[1] turn to the duration per additional spell level."
     },
     "description": "Until the spell ends, record the total HP you actually restore through your own healing abilities. When you deal damage, you may consume any amount of this stored healing to increase that damage instance by the same amount. Unused stored healing is lost when the spell ends. Scaling: +1 turn of duration per level.",
     "tags": [
@@ -1625,7 +1648,8 @@
           "count": 3,
           "sides": 8
         }
-      }
+      },
+      "description": "+30 mana and +[spell modifier + 32 + 3d8] damage per additional spell level. At spell level 5 and higher: Lingering Light also prevents attempts to become invisible. Attempting to become invisible still ends Lingering Light."
     },
     "description": "WILL save or [2x spell mod + 50 + 6d8] light damage and the target emits bright light in a 20 ft radius for the duration. If it attempts Stealth, the attempt automatically fails and the spell ends; if it becomes invisible, the spell ends and the invisibility succeeds. At spell level 5+: also prevents attempts to become invisible (attempting still ends the spell).",
     "tags": [
@@ -1670,7 +1694,8 @@
           "count": 1,
           "sides": 6
         }
-      }
+      },
+      "description": "+15 mana and either +[spell modifier + 8 + 1d6] healing or the removal of [1] additional effect per additional spell level."
     },
     "description": "Heal a creature within range for [2x spell mod + 10 + 3d6]. You may spend 1 additional AP and 20 additional mana to remove 1 burning, envenomed, or wounded effect from the target. Scaling: per level, either the extra healing or the removal of 1 additional effect.",
     "tags": [
@@ -1713,7 +1738,8 @@
           "count": 4,
           "sides": 10
         }
-      }
+      },
+      "description": "+50 mana and +[2 × spell modifier + 17 + 4d10] healing per additional spell level."
     },
     "description": "Heal all allies within range that can hear you for [4x spell mod + 23 + 8d10]. In combat you may instead channel for up to 3 rounds: at the start of each of your turns while channeling the healing value doubles; end the channel at the end of any turn to apply the accumulated healing.",
     "tags": [
@@ -1742,7 +1768,8 @@
     "damage": null,
     "healing": null,
     "scaling": {
-      "manaCostIncrease": 30
+      "manaCostIncrease": 30,
+      "description": "+30 mana and +[1] Disarmed stack per additional spell level."
     },
     "description": "The first weapon attack made against the chosen creature during the duration gives the attacker 2 disarmed stacks. Can also be cast as a reaction after a creature is attacked, for half the stacks (rounded down). Scaling: +1 disarmed stack per level.",
     "tags": [
@@ -1812,7 +1839,8 @@
           "count": 2,
           "sides": 12
         }
-      }
+      },
+      "description": "+35 mana and +[spell modifier + 24 + 2d12] damage per additional spell level."
     },
     "description": "Choose a point within range. Holy light descends in a 10 ft radius. DEX save or take [2x spell mod + 33 + 4d12] light damage.",
     "tags": [
@@ -1899,7 +1927,8 @@
           "count": 1,
           "sides": 10
         }
-      }
+      },
+      "description": "+25 mana, +[spell modifier + 10 + 1d10] initial damage, and +[spell modifier + 1d10] healing per additional spell level."
     },
     "description": "CHA save or [3x spell mod + 8 + 6d10] light damage and the target is marked for the duration: at the start of each of its turns, all your allies within 5 ft of it heal for [3x spell mod + 3d10]. When casting you may instead choose Judgment (forgo the ongoing healing to double the initial damage) or Mercy (forgo the initial damage; the ongoing healing applies automatically, no save).",
     "tags": [
@@ -1916,7 +1945,7 @@
     "level": 3,
     "apCost": 6,
     "manaCost": 110,
-    "range": "30 ft",
+    "range": "self (30 ft)",
     "components": [
       "V",
       "S"
@@ -1945,7 +1974,8 @@
           "count": 2,
           "sides": 12
         }
-      }
+      },
+      "description": "+50 mana and +[spell modifier + 29 + 2d12] damage per additional spell level."
     },
     "description": "All enemies within 30 ft of you: WIS save or [3x spell mod + 66 + 7d12] light damage. You heal for half the total damage dealt by this spell.",
     "tags": [
@@ -1991,7 +2021,8 @@
           "count": 1,
           "sides": 4
         }
-      }
+      },
+      "description": "+10 mana and +[spell modifier + 3 + 1d4] healing per additional spell level."
     },
     "description": "End all prone, rooted, and snared effects on a creature within range, then heal it for [3x spell mod + 4 + 3d4].",
     "tags": [
@@ -2035,7 +2066,8 @@
           "count": 2,
           "sides": 10
         }
-      }
+      },
+      "description": "+50 mana, +[spell modifier + 28 + 2d10] initial Fire damage, and +[spell modifier + 11 + 1d10] Burning effect value per additional spell level."
     },
     "description": "CON save or [3x spell mod + 54 + 9d10] fire damage and the target is branded for the duration: whenever it damages one of your allies it receives a burning effect of value [3x spell mod + 29 + 3d10] for 1 round (once per ability instance it uses). You may forgo the initial fire damage to reduce the cost to 3 AP. Scaling: also +[spell mod + 11 + 1d10] burning value per level.",
     "tags": [
@@ -2064,7 +2096,8 @@
     "damage": null,
     "healing": null,
     "scaling": {
-      "manaCostIncrease": 30
+      "manaCostIncrease": 30,
+      "description": "+30 mana and +[2] to the spell save DC for this casting per additional spell level."
     },
     "description": "Choose two creatures within range; each unwilling one may WILL save. If either saves, the spell has no effect; otherwise the two cannot deal damage to one another by any means for the duration. You may end it on your turn at no cost. Scaling: +2 to the spell save DC for this casting per level.",
     "tags": [
@@ -2108,7 +2141,8 @@
           "count": 1,
           "sides": 8
         }
-      }
+      },
+      "description": "+25 mana, +[spell modifier + 17 + 1d8] damage, and +[1] Corroded stack per additional spell level."
     },
     "description": "Ranged spell attack. On hit: [3x spell mod + 31 + 6d8] psychic damage + 3 corroded stacks. Recastable same turn. Scaling: +1 corroded stack per level.",
     "tags": [
@@ -2137,7 +2171,8 @@
     "damage": null,
     "healing": null,
     "scaling": {
-      "manaCostIncrease": 15
+      "manaCostIncrease": 15,
+      "description": "+15 mana and +[1] round of duration per additional spell level."
     },
     "description": "Apply Warded (1) to a creature within range for the duration. Scaling: +1 round of duration per level.",
     "tags": [
@@ -2190,7 +2225,8 @@
     "damage": null,
     "healing": null,
     "scaling": {
-      "manaCostIncrease": 20
+      "manaCostIncrease": 20,
+      "description": "+20 mana and +[1] Terrified stack per additional spell level."
     },
     "description": "Create a 20 ft tall statue of your deity (5 ft by 5 ft base) facing a direction of your choice and watching a 30 ft cone. Whenever an enemy within the cone damages you or an ally, it must WILL save or receive 4 terrified stacks. Scaling: +1 terrified stack per level.",
     "tags": [
@@ -2204,7 +2240,7 @@
     "level": 4,
     "apCost": 3,
     "manaCost": 80,
-    "range": "90 ft",
+    "range": "90 ft (center)",
     "components": [
       "V",
       "S"
@@ -2230,7 +2266,8 @@
         "modMultiplier": 1,
         "flat": 0,
         "dice": null
-      }
+      },
+      "description": "+25 mana and +[spell modifier] to each endpoint's healing, the center's base healing, and each endpoint's contribution to the center's healing per additional spell level."
     },
     "description": "Create a cross of light on the ground (you choose orientation and length; the second line crosses the first at two-thirds of its length and is two-thirds as long). Each creature at one of the 4 endpoints heals for [2x spell mod + 5 + 2d6]. The creature at the center heals for [2x spell mod], plus [2x spell mod + 5 + 2d6] for each creature healed at an endpoint. You may double the AP and mana costs to double all healing. Scaling: +[spell mod] to each endpoint's healing, the center's base healing, and each endpoint's contribution to the center.",
     "tags": [
@@ -2274,7 +2311,8 @@
           "count": 3,
           "sides": 12
         }
-      }
+      },
+      "description": "+45 mana and +[spell modifier + 36 + 3d12] damage per additional spell level."
     },
     "description": "Ranged spell attack. On hit: [4x spell mod + 144 + 10d12] light damage.",
     "tags": [
@@ -2289,7 +2327,7 @@
     "level": 4,
     "apCost": 6,
     "manaCost": 180,
-    "range": "60 ft",
+    "range": "self (60 ft)",
     "components": [
       "V",
       "S"
@@ -2303,7 +2341,8 @@
     "damage": null,
     "healing": null,
     "scaling": {
-      "manaCostIncrease": 55
+      "manaCostIncrease": 55,
+      "description": "+55 mana and +[1] Silenced stack per additional spell level."
     },
     "description": "Channel. At the end of each of your turns while channeling, all enemies within 60 ft of you that can hear the prayer must WILL save or receive 4 silenced stacks. Scaling: +1 silenced stack per level.",
     "tags": [
@@ -2332,7 +2371,8 @@
     "damage": null,
     "healing": null,
     "scaling": {
-      "manaCostIncrease": 40
+      "manaCostIncrease": 40,
+      "description": "+40 mana and +[1] additional effect removed per additional spell level."
     },
     "description": "End one of blinded, terrified, mad, or taunted on a creature within range. For the duration, the creature also gains 30 ft darkvision. Scaling: +1 additional effect removed per level.",
     "tags": [
@@ -2360,7 +2400,8 @@
     "damage": null,
     "healing": null,
     "scaling": {
-      "manaCostIncrease": 50
+      "manaCostIncrease": 50,
+      "description": "+50 mana and +[70] to the fountain's total HP restoration capacity per additional spell level."
     },
     "description": "After channeling for 1 minute, create a fountain (10 ft cube, acts as an obstacle) at a point within range, lasting 1 day. A creature may spend 1 AP to drink, restoring 10% of its max HP. Max 5 uses; dissipates early once it has restored 260 HP in total. Scaling: +70 total HP capacity per level.",
     "tags": [
@@ -2375,7 +2416,7 @@
     "level": 5,
     "apCost": 6,
     "manaCost": 230,
-    "range": "60 ft",
+    "range": "60 ft (self)",
     "components": [
       "V",
       "S"
@@ -2419,7 +2460,8 @@
           "count": 2,
           "sides": 8
         }
-      }
+      },
+      "description": "+40 Mana and +[spell modifier + 4 + 2d8] damage/healing per additional spell level. At spell level 8, the base number of Prone stacks applied increases by 1, before any multiplication."
     },
     "description": "All enemies within range that can hear the bells take [5x spell mod + 24 + 10d6] thunder damage and receive 2 prone stacks. All allies that can hear them heal for the same amount and have maimed and cursed removed. Alternatively, forgo the damage and healing to triple the prone stacks and also remove ethereal and decaying from allies (maimed and cursed removal still applies). At spell level 8 the base prone stacks increase by 1, before any multiplication.",
     "tags": [
@@ -2452,7 +2494,8 @@
     "damage": null,
     "healing": null,
     "scaling": {
-      "manaCostIncrease": 25
+      "manaCostIncrease": 25,
+      "description": "+25 Mana and +[45] temporary HP per additional spell level."
     },
     "description": "Give a creature within range 220 temporary HP. While any of it remains, the creature cannot receive new negative effects or additional stacks of existing ones (except purely damaging effects such as burning). If the temporary HP is depleted before the duration ends, the creature takes double damage for 1 round (the depleting instance resolves normally). Max once per creature per combat. Scaling: +45 temporary HP per level.",
     "tags": [
@@ -2505,7 +2548,8 @@
     "damage": null,
     "healing": null,
     "scaling": {
-      "manaCostIncrease": 15
+      "manaCostIncrease": 15,
+      "description": "+15 Mana and +[1] artifact HP per additional spell level."
     },
     "description": "Create a magical artifact at a point within range. It has 5 HP and no defenses: attacks against it automatically hit, it fails all saving throws, it cannot regain HP or gain temporary HP or positive effects, and it takes at most 1 damage per damage instance. For the duration, whenever you cast a healing spell the artifact reproduces only that spell's HP restoration at half effectiveness, at no AP or mana cost: targeted heals go to the same target if it is within the spell's range of the artifact; area heals are centered on the artifact. It does not reproduce damage, effects, or condition removal. It disappears at 0 HP, when the duration ends, or when your concentration ends. Scaling: +1 artifact HP per level.",
     "tags": [
@@ -2549,7 +2593,8 @@
           "count": 3,
           "sides": 12
         }
-      }
+      },
+      "description": "+35 Mana and +[2 × spell modifier + 32 + 3d12] damage per additional spell level."
     },
     "description": "Reaction, when an ally within range is rendered unconscious by an ability: the creature responsible immediately takes [10x spell mod + 139 + 15d12] true damage. The punishment stays bound to it until the ally recovers from unconsciousness or gains a death stack; if the ally gains a death stack without first recovering, the responsible creature immediately takes additional true damage equal to twice the original damage, regardless of distance.",
     "tags": [
@@ -2578,7 +2623,8 @@
     "damage": null,
     "healing": null,
     "scaling": {
-      "manaCostIncrease": 20
+      "manaCostIncrease": 20,
+      "description": "+20 Mana per additional spell level."
     },
     "description": "Create a spark of divine light at a point within range, illuminating a fixed 90 ft cube. For the duration, winds, clouds, and darkness within the cube are suppressed and dissipated, whether natural or magical, except those produced by spells of a higher level than this casting. The illuminated area does not move with you.",
     "tags": [
@@ -2701,7 +2747,8 @@
           "count": 4,
           "sides": 10
         }
-      }
+      },
+      "description": "+65 mana + [2 x spell modifier + 22 + 4d10] damage"
     },
     "description": "Place a glyph on an object/wall. Protected against spells lvl 6 and lower and physical harm. When triggered: [12x spell mod + 200 + 24d10] damage + CON save or blinded 1 min.",
     "tags": [
@@ -2818,7 +2865,8 @@
           "count": 1,
           "sides": 6
         }
-      }
+      },
+      "description": "+50 mana + [spell modifier + 1d6] heal/damage; + 25 ward hp; + 2 AC"
     },
     "description": "Relic: heals allies within 30 ft for [3x spell mod + 18 + 3d6] per round. Ward: damages enemies within 30 ft for same (shadow, ignores armor). 150 HP, 18 AC. Scaling: +25 HP, +2 AC.",
     "tags": [
@@ -2917,7 +2965,8 @@
     },
     "healing": null,
     "scaling": {
-      "manaCostIncrease": 50
+      "manaCostIncrease": 50,
+      "description": "+50 mana + [100] true damage"
     },
     "description": "Ranged spell attack. On hit: [7x spell mod + 85 + 7d12] light/shadow damage. Religion check DC 23 for bonus 200 true damage (god sends mission before reuse).",
     "tags": [
@@ -2962,7 +3011,8 @@
           "count": 1,
           "sides": 4
         }
-      }
+      },
+      "description": "+15 mana + [spell modifier + 1d4] damage"
     },
     "description": "All enemies in range must WILL save or take [7x spell mod + 7d4] light damage and be stunned for 3 turns. Half damage on success. 24hr immunity after saving/enduring.",
     "tags": [
@@ -3116,7 +3166,8 @@
           "count": 1,
           "sides": 6
         }
-      }
+      },
+      "description": "+25 mana + [spell modifier + 5 + 1d6] damage"
     },
     "description": "Ranged spell attack against first target in path. On hit: [spell mod + 7 + 2d6] light damage.",
     "tags": [
@@ -3160,7 +3211,8 @@
           "count": 2,
           "sides": 6
         }
-      }
+      },
+      "description": "+30 mana + [spell modifier + 3 + 2d6] healing"
     },
     "description": "Heal ally for [spell mod + 6 + 2d6]. If ally not full HP, recastable on same ally same turn (mana only on first cast).",
     "tags": [
@@ -3188,7 +3240,8 @@
     "damage": null,
     "healing": null,
     "scaling": {
-      "manaCostIncrease": 50
+      "manaCostIncrease": 50,
+      "description": "+50 mana + [spell modifier + 10 + 2d10] damage"
     },
     "description": "Give creature [spell mod + 16 + 2d10] magic shield. While shield stands, creature resists shadow and light damage (only if previously normal against them).",
     "tags": [
@@ -3231,7 +3284,8 @@
           "count": 1,
           "sides": 10
         }
-      }
+      },
+      "description": "+50 mana + [spell modifier + 6 + 1d10] damage"
     },
     "description": "10 ft radius sphere of light from the sky. DEX save or [spell mod + 7 + 2d10] fire damage.",
     "tags": [
@@ -3277,7 +3331,8 @@
           "count": 3,
           "sides": 12
         }
-      }
+      },
+      "description": "+50 mana + [spell modifier + 14 + 3d12] damage"
     },
     "description": "Channel 2 turns. STR save or [spell mod + 17 + 4d12] light damage and pushed 1d4 x 10 ft. Half damage on success, no push.",
     "tags": [
@@ -3307,7 +3362,8 @@
     "damage": null,
     "healing": null,
     "scaling": {
-      "manaCostIncrease": 50
+      "manaCostIncrease": 50,
+      "description": "+50 mana can be cast on any creature;"
     },
     "description": "CHA save or rooted for duration. Only affects shadow realm creatures. CON save to end. At higher levels: can target any creature.",
     "tags": [
@@ -3350,7 +3406,8 @@
           "count": 1,
           "sides": 10
         }
-      }
+      },
+      "description": "+15 mana + [spell modifier + 1d10] damage"
     },
     "description": "Place invisible glyph. When creature enters 5 ft: [spell mod + 1d10] damage and blinded for duration (CON save to end). Glyph lasts 3 turns.",
     "tags": [
@@ -3423,7 +3480,8 @@
           "count": 1,
           "sides": 8
         }
-      }
+      },
+      "description": "+50 mana + [spell modifier + 7 + 1d8] damage"
     },
     "description": "10 ft radius blast. All creatures (except you) must STR save or take [2x spell mod + 24 + 2d8] force damage and be pushed 15 ft.",
     "tags": [
@@ -3497,7 +3555,8 @@
           "count": 1,
           "sides": 10
         }
-      }
+      },
+      "description": "+50 mana + [spell modifier + 5 + 1d10] damage"
     },
     "description": "90 ft long, 10 ft wide line of light. DEX save or [2x spell mod + 21 + 2d10] light damage, half on success.",
     "tags": [
@@ -3542,7 +3601,8 @@
           "count": 1,
           "sides": 10
         }
-      }
+      },
+      "description": "+50 mana + [spell modifier + 1d10] damage"
     },
     "description": "Ranged spell attack. On hit: [2x spell mod + 5 + 2d10] light damage. Repeatable this turn with no mana cost.",
     "tags": [
@@ -3586,7 +3646,8 @@
           "count": 3,
           "sides": 12
         }
-      }
+      },
+      "description": "+70 mana + [spell modifier + 10 + 3d12] damage"
     },
     "description": "WILL save or creature is covered in bright aura. If you deal light damage to it this turn, it takes [2x spell mod + 51 + 6d12] additional light damage.",
     "tags": [
@@ -3657,7 +3718,8 @@
           "count": 1,
           "sides": 6
         }
-      }
+      },
+      "description": "+50 mana + [spell modifier + 4 + 1d6] healing"
     },
     "description": "Heal target for [3x spell mod + 28 + 3d6]. Bounces to another ally in range of last target. Max 5 bounces, no repeats.",
     "tags": [
@@ -3700,7 +3762,8 @@
           "count": 1,
           "sides": 10
         }
-      }
+      },
+      "description": "+50 mana + [spell modifier + 1d10] damage / ray; [spell modifier + 10 + 1d10] single target damage"
     },
     "description": "Two reflecting light rays. Different targets: ranged spell attack each for [3x spell mod + 20 + 3d10] light/fire. Same target: DEX save or [3x spell mod + 48 + 3d10] combined.",
     "tags": [
@@ -3796,7 +3859,8 @@
           "count": 1,
           "sides": 6
         }
-      }
+      },
+      "description": "+50 mana + [spell modifier + 4 + 1d6] damage"
     },
     "description": "All enemies in range that hear must CHA save or take [3x spell mod + 25 + 3d6] light damage. Double damage against unholy beings.",
     "tags": [
@@ -3868,7 +3932,8 @@
           "count": 1,
           "sides": 4
         }
-      }
+      },
+      "description": "+30 mana + [spell modifier + 1d4] damage"
     },
     "description": "Create up to 40 ft radius glowing coal surface. Creatures starting turn in area take [3x spell mod + 4d4] fire damage. Extra damage per AP of movement. Triple damage for unholy. Reduced by armor.",
     "tags": [
@@ -3941,7 +4006,8 @@
           "count": 1,
           "sides": 6
         }
-      }
+      },
+      "description": "+65 mana + [spell modifier + 5 + 1d6] to damage at the ends and the damage increase for creatures hit; + [spell modifier + 1d6] damage to base damage for the creature in the middle;"
     },
     "description": "Cross shape on ground. Creatures at ends: WILL save or [4x spell mod + 32 + 4d6] light damage. Center creature takes bonus. If all ends had creatures, center is stunned 1 min (no saves for 2 turns).",
     "tags": [
@@ -3987,7 +4053,8 @@
           "count": 1,
           "sides": 10
         }
-      }
+      },
+      "description": "+50 mana + [spell modifier + 8 + 1d10] damage"
     },
     "description": "Spectral steed charges in 90 ft x 10 ft line. CON save or [4x spell mod + 31 + 4d10] spectral damage + prone, half on success. Can channel for 7 steeds (70 ft wide), double damage.",
     "tags": [
@@ -4087,7 +4154,8 @@
           "count": 1,
           "sides": 8
         }
-      }
+      },
+      "description": "+50 mana + [spell modifier + 1d8] damage"
     },
     "description": "10 ft radius light beam from sky. DEX save or [4x spell mod + 6 + 4d8] light damage. Two more free strikes (same spot same turn, or separate spots before end of next turn).",
     "tags": [
@@ -4132,7 +4200,8 @@
           "count": 1,
           "sides": 6
         }
-      }
+      },
+      "description": "+50 mana + [spell modifier + 1d6] healing"
     },
     "description": "8 healing beams in star pattern, each 15 ft. Heal first creature hit for [4x spell mod + 4d6]. If X+ beams hit, recastable free (X starts at 1, increases). Does not heal self.",
     "tags": [
@@ -4247,7 +4316,8 @@
           "count": 1,
           "sides": 12
         }
-      }
+      },
+      "description": "+50 mana + [spell modifier + 1d12] damage/healing"
     },
     "description": "CHA save. On fail: [5x spell mod + 10 + 5d12] pure damage; heal an ally for same amount. On success: half damage, half healing.",
     "tags": [
@@ -4320,7 +4390,8 @@
           "count": 1,
           "sides": 10
         }
-      }
+      },
+      "description": "+35 mana + [spell modifier + 3 + 1d10] damage"
     },
     "description": "15 ft radius sphere. CON save or [5x spell mod + 24 + 5d10] light damage + prone (stunned if in center). Half damage on success.",
     "tags": [
@@ -4366,7 +4437,8 @@
           "count": 1,
           "sides": 8
         }
-      }
+      },
+      "description": "+50 mana + [spell modifier + 6 + 1d8] damage"
     },
     "description": "Channel. Each turn make ranged spell attacks equal to half AP consumed. Each hit: [5x spell mod + 37 + 5d8] spectral damage + push 10 ft.",
     "tags": [
@@ -4410,7 +4482,8 @@
           "count": 5,
           "sides": 10
         }
-      }
+      },
+      "description": "+50 mana + [5 x spell modifier + 38 + 5d10] damage"
     },
     "description": "Channel 2 turns. 90 ft x 10 ft beam deals [28x spell mod + 400 + 28d10] light damage. If target dies, heal 20% max HP and recover mana cost. Direction chosen at cast.",
     "tags": [
@@ -4497,7 +4570,13 @@
     },
     "healing": null,
     "scaling": {
-      "manaCostIncrease": 80
+      "manaCostIncrease": 80,
+      "damageIncrease": {
+        "modMultiplier": 1,
+        "flat": 0,
+        "dice": null
+      },
+      "description": "+80 mana + [50] damage absorb; + [spell modifier] light damage"
     },
     "description": "5 ft radius light shield. Deflects ranged weapons, melee attackers take [6x spell mod] light damage. Creatures adjacent at turn start/end take same. Can absorb 350 damage. Scaling: +50 absorb, +spell mod damage.",
     "tags": [
@@ -4543,7 +4622,8 @@
           "count": 1,
           "sides": 12
         }
-      }
+      },
+      "description": "+70 mana + [spell modifier + 11 + 1d12] damage"
     },
     "description": "Ranged spell attack. On hit: [6x spell mod + 60 + 12d12] light or piercing damage (your choice). Ignores target's armor.",
     "tags": [
@@ -4682,7 +4762,8 @@
           "count": 1,
           "sides": 6
         }
-      }
+      },
+      "description": "+50 mana + [spell modifier + 1d6] healing/damage"
     },
     "description": "Channel. Each turn, [AP consumed] drops land at chosen points. Healing drops heal 5 ft area for [7x spell mod + 7d6]. Scorching drops deal same as fire damage (pierces armor).",
     "tags": [
@@ -4742,7 +4823,8 @@
           "count": 1,
           "sides": 6
         }
-      }
+      },
+      "description": "+30 mana + [spell modifier + 7 + 1d6] healing/damage"
     },
     "description": "X-shaped cross, 120 ft lines, 4 quadrants (60 ft squares). Each area has a different effect: heal, light damage (CON save), blind+slow, or silence (CON save). Areas rotate clockwise each turn.",
     "tags": [
