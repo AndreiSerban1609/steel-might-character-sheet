@@ -115,16 +115,20 @@ const PATH_ARMOR_PROFS = new Map(
   ]),
 );
 
-/** proficientClasses mixes class AND path ids; armor also honors the path's
- *  armorProficiencies. Items without proficiency data count as proficient. */
+/** proficientClasses mixes class, path AND race ids; armor also honors the path's
+ *  armorProficiencies. Items without proficiency data count as proficient, and so does
+ *  gear ticked on the sheet (`extra` — the snapshot's gearProficiencies). */
 export function isProficientWithItem(
   classId: string | null | undefined,
   pathId: string | null | undefined,
   item: CatalogItem,
+  extra?: string[] | null,
+  raceId?: string | null,
 ): boolean {
+  if (extra?.includes(item.id)) return true;
   const profs = item.proficientClasses;
   if (!profs || profs.length === 0) return true;
-  if (profs.some((p) => p === 'all' || p === classId || p === pathId)) return true;
+  if (profs.some((p) => p === 'all' || p === classId || p === pathId || p === raceId)) return true;
   if (item.kind === 'armor' && pathId && (PATH_ARMOR_PROFS.get(pathId) ?? []).includes(item.id)) {
     return true;
   }

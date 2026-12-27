@@ -288,6 +288,12 @@ export function updateProficiencies(playerId: string, skillIds: string[]): Promi
   });
 }
 
+export function updateGearProficiencies(playerId: string, itemIds: string[]): Promise<CombatSnapshot> {
+  return sendJson<CombatSnapshot>('PUT', `/characters/${encodeURIComponent(playerId)}/gear-proficiencies`, {
+    itemIds,
+  });
+}
+
 export function skillCheck(
   playerId: string,
   skillId: string,

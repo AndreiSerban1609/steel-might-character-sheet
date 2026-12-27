@@ -23,7 +23,8 @@ public enum OverridableStat {
     SPEED("speed"),
     AP_RECOVERY("apRecovery"),
     MAX_AP("maxAp"),
-    CARRY_CAPACITY("carryCapacity");
+    CARRY_CAPACITY("carryCapacity"),
+    PROFICIENCY("proficiency");
 
     private final String key;
 

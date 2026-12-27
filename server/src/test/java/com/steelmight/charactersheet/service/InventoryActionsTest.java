@@ -349,6 +349,38 @@ class InventoryActionsTest {
                     new com.steelmight.charactersheet.dto.CastRequest("magic-bolt", null));
             assertThat(response.snapshot().mana().current()).isEqualTo(95);
         }
+
+        // Guide 4.5: the trident's Prof column lists the Triton race
+        @Test
+        void raceListedOnTheWeaponCountsAsProficient() {
+            withItems("sorcerer", "wizard", "trident");
+            equipment.equip("hero", eq("trident"));
+            assertThat(service.getCombatSnapshot("hero").proficiencyPenalties()).isNotEmpty();
+
+            var c = service.getCharacter("hero");
+            c.setRaceId("triton");
+            repo.save(c);
+            assertThat(service.getCombatSnapshot("hero").proficiencyPenalties()).isEmpty();
+        }
+
+        // Feedback 2026-12-15: gear ticked as proficient on the sheet lifts the penalties
+        @Test
+        void gearTickedAsProficientLiftsThePenalties() {
+            var c = withItems("sorcerer", "wizard", "heavy-armor");
+            c.getKnownSpells().add("magic-bolt");
+            repo.save(c);
+            equipment.equip("hero", eq("heavy-armor"));
+
+            var snapshot = service.updateGearProficiencies("hero",
+                    new com.steelmight.charactersheet.dto.GearProficienciesRequest(java.util.List.of("heavy-armor")));
+            assertThat(snapshot.gearProficiencies()).containsExactly("heavy-armor");
+            assertThat(snapshot.proficiencyPenalties()).isEmpty();
+            service.cast("hero", new com.steelmight.charactersheet.dto.CastRequest("magic-bolt", null));
+
+            assertThatThrownBy(() -> service.updateGearProficiencies("hero",
+                    new com.steelmight.charactersheet.dto.GearProficienciesRequest(java.util.List.of("no-such-item"))))
+                    .hasMessageContaining("not a weapon or armor");
+        }
     }
 
     @Nested

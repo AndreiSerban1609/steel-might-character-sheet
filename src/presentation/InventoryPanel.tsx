@@ -501,6 +501,8 @@ function Shop({
   const [scrollSpell, setScrollSpell] = useState('');
   const classId = useCharacterStore((s) => s.snapshot?.classId ?? null);
   const pathId = useCharacterStore((s) => s.snapshot?.pathId ?? null);
+  const raceId = useCharacterStore((s) => s.snapshot?.raceId ?? null);
+  const gearProfs = useCharacterStore((s) => s.snapshot?.gearProficiencies);
 
   const options = useMemo(() => ITEM_CATALOG.filter((it) => it.kind === kind), [kind]);
   const item = itemId ? itemById(itemId) : undefined;
@@ -513,7 +515,7 @@ function Shop({
   const notProficient =
     item != null &&
     (item.kind === 'weapon' || item.kind === 'armor') &&
-    !isProficientWithItem(classId, pathId, item);
+    !isProficientWithItem(classId, pathId, item, gearProfs, raceId);
   // scrolls are bought FOR a specific spell ("Scroll of Magic Bolt")
   const scrollSpells = useMemo(
     () =>
@@ -558,7 +560,7 @@ function Shop({
                 ? ` · ${displayPrice(it, 1) ?? '?'} g`
                 : ''}
               {(it.kind === 'weapon' || it.kind === 'armor') &&
-              !isProficientWithItem(classId, pathId, it)
+              !isProficientWithItem(classId, pathId, it, gearProfs, raceId)
                 ? ' · not proficient'
                 : ''}
             </option>

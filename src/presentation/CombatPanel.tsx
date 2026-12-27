@@ -409,6 +409,15 @@ export function CombatPanel() {
           </button>
         </div>
 
+        {snapshot.mana.max > 0 && (
+          <PoolRow
+            pool={{ id: 'mana', name: 'Mana', current: snapshot.mana.current, max: snapshot.mana.max }}
+            acting={acting}
+            onSpend={(v) => void doSpendResource('mana', v)}
+            onGain={(v) => void doGainResource('mana', v)}
+          />
+        )}
+
         <div className="combat-form">
           <span className="combat-form-label">Prepare</span>
           <input

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useCharacterStore } from '../application/characterStore';
 import { ABILITY_ORDER, ABILITY_LABELS, formatModifier, titleCase } from '../domain/stats';
 import { featInfo, talentInfo } from '../domain/progression';
+import { ITEM_CATALOG, isProficientWithItem } from '../domain/itemCatalog';
 import { HoverInfo } from './HoverInfo';
 import type { AbilityScore } from '../platform/types';
 import { LevelUpSection } from './LevelUpSection';
@@ -16,6 +17,8 @@ interface SheetDraft {
   tempShieldMagical: number;
   currentAp: number;
   currentMana: number;
+  /** Weapon/armor ids ticked as proficient beyond the class list. */
+  gear: string[];
   /** Pinned derived stats; '' means "derive it normally". Kept as text so a
    *  half-typed value doesn't collapse to 0 and silently pin the stat. */
   overrides: Record<string, string>;
@@ -32,7 +35,10 @@ const OVERRIDABLE: { key: string; label: string; hint: string }[] = [
   { key: 'apRecovery', label: 'AP Recovery', hint: 'AP regained at the start of your turn' },
   { key: 'maxAp', label: 'Max AP', hint: 'AP ceiling' },
   { key: 'carryCapacity', label: 'Carry Capacity', hint: '10 + 2 × STR mod, in slots' },
+  { key: 'proficiency', label: 'Proficiency', hint: '+2, rising by 1 at levels 5, 9, 13 and 17' },
 ];
+
+const GEAR = ITEM_CATALOG.filter((it) => it.kind === 'weapon' || it.kind === 'armor');
 
 function toInt(raw: string): number {
   const v = Number.parseInt(raw, 10);
@@ -75,6 +81,7 @@ export function StatsPanel() {
   const saveVitals = useCharacterStore((s) => s.saveVitals);
   const saveIdentity = useCharacterStore((s) => s.saveIdentity);
   const saveStatOverrides = useCharacterStore((s) => s.saveStatOverrides);
+  const saveGearProficiencies = useCharacterStore((s) => s.saveGearProficiencies);
   const doGainXp = useCharacterStore((s) => s.doGainXp);
   const acting = useCharacterStore((s) => s.acting);
   // XP earned outside combat (2026-08-27): missions, discovery, items — typed in here.
@@ -102,6 +109,7 @@ export function StatsPanel() {
       tempShieldMagical: snapshot.tempShieldMagical,
       currentAp: snapshot.ap.current,
       currentMana: snapshot.mana.current,
+      gear: [...(snapshot.gearProficiencies ?? [])],
       overrides: overridesToDraft(snapshot.statOverrides ?? {}),
     });
   }
@@ -130,6 +138,10 @@ export function StatsPanel() {
     }
     if (ABILITY_ORDER.some((a) => draft.stats[a] !== snapshot.stats[a])) {
       await saveStats(draft.stats);
+    }
+    const savedGear = snapshot.gearProficiencies ?? [];
+    if (draft.gear.length !== savedGear.length || draft.gear.some((id) => !savedGear.includes(id))) {
+      await saveGearProficiencies(draft.gear);
     }
     // Last: pinning a max re-clamps current values, so it must not be undone by
     // a vitals write that ran against the old ceiling.
@@ -330,6 +342,37 @@ export function StatsPanel() {
                 />
               </label>
             ))}
+          </div>
+
+          <div className="section-bar">
+            <h2 className="section-title">Gear proficiencies</h2>
+          </div>
+          <p className="override-note">
+            Tick the weapons and armor this character is trained with beyond what the class
+            grants — a race, a talent, a GM ruling. Class and race proficiencies are ticked already.
+          </p>
+          <div className="mlib-checks" style={{ marginBottom: 18 }}>
+            {GEAR.map((it) => {
+              const fromClass = isProficientWithItem(snapshot.classId, snapshot.pathId, it, null, snapshot.raceId);
+              return (
+                <label key={it.id} title={fromClass ? 'Granted by class or race' : undefined}>
+                  <input
+                    type="checkbox"
+                    checked={fromClass || draft.gear.includes(it.id)}
+                    disabled={fromClass}
+                    onChange={(e) =>
+                      setDraft({
+                        ...draft,
+                        gear: e.target.checked
+                          ? [...draft.gear, it.id]
+                          : draft.gear.filter((id) => id !== it.id),
+                      })
+                    }
+                  />{' '}
+                  {it.name}
+                </label>
+              );
+            })}
           </div>
         </>
       )}

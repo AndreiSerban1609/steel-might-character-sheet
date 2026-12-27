@@ -144,6 +144,13 @@ public class GameCharacter implements Combatant {
     @Column(name = "skill_id")
     private List<String> proficiencies = new ArrayList<>();
 
+    /** Weapons and armor the character is trained with beyond the class list — a race, a
+     *  talent, a GM boon (feedback 2026-12-15). Item ids. */
+    @ElementCollection
+    @CollectionTable(name = "character_gear_proficiencies", joinColumns = @JoinColumn(name = "player_id"))
+    @Column(name = "item_id")
+    private List<String> gearProficiencies = new ArrayList<>();
+
     @ElementCollection
     @CollectionTable(name = "character_talents", joinColumns = @JoinColumn(name = "player_id"))
     @Column(name = "talent_id")
@@ -364,6 +371,7 @@ public class GameCharacter implements Combatant {
     public List<String> getPreparedSpells() { return preparedSpells; }
     public List<PreparedReaction> getPreparedReactions() { return preparedReactions; }
     public List<String> getProficiencies() { return proficiencies; }
+    public List<String> getGearProficiencies() { return gearProficiencies; }
     public List<String> getTalents() { return talents; }
     public List<String> getSpecFeats() { return specFeats; }
 

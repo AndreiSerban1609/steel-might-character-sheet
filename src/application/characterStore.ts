@@ -97,6 +97,7 @@ import {
   updateInventory,
   updatePlayerDeck,
   updateProficiencies,
+  updateGearProficiencies,
   updateRoomDeck,
   fetchCustomItems,
   updateCustomItems,
@@ -217,6 +218,7 @@ export interface CharacterState {
   saveCustomItems: (items: CustomItemView[]) => Promise<void>;
   saveIdentity: (patch: IdentityPatch) => Promise<void>;
   saveProficiencies: (skillIds: string[]) => Promise<void>;
+  saveGearProficiencies: (itemIds: string[]) => Promise<void>;
   drawSkill: (skillId: string, advantage?: 'advantage' | 'disadvantage') => Promise<void>;
   redrawSkill: () => Promise<void>;
   clearDraw: () => void;
@@ -688,6 +690,17 @@ export const useCharacterStore = create<CharacterState>((set, get) => ({
     set({ saving: true, error: null });
     try {
       set({ snapshot: await updateProficiencies(id, skillIds), saving: false });
+    } catch (e) {
+      set({ error: msg(e), saving: false });
+    }
+  },
+
+  saveGearProficiencies: async (itemIds) => {
+    const id = get().selectedPlayerId;
+    if (!id) return;
+    set({ saving: true, error: null });
+    try {
+      set({ snapshot: await updateGearProficiencies(id, itemIds), saving: false });
     } catch (e) {
       set({ error: msg(e), saving: false });
     }

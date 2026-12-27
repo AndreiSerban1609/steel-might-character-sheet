@@ -308,6 +308,12 @@ public class CharacterController {
         return service.updateProficiencies(playerId, req);
     }
 
+    @PutMapping("/{playerId}/gear-proficiencies")
+    public CombatSnapshot updateGearProficiencies(@PathVariable String playerId,
+                                                  @RequestBody GearProficienciesRequest req) {
+        return service.updateGearProficiencies(playerId, req);
+    }
+
     @PostMapping("/{playerId}/skill-check")
     public SkillCheckResult skillCheck(@PathVariable String playerId,
                                        @RequestBody SkillCheckRequest req) {

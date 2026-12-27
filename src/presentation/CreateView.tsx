@@ -114,7 +114,7 @@ export function CreateView() {
     START_ARMORS.find((a) => a.id === startArmor),
     startShield ? ITEM_CATALOG.find((it) => it.id === 'shield') : undefined,
   ].filter(
-    (it): it is NonNullable<typeof it> => !!it && !isProficientWithItem(classId, pathId, it),
+    (it): it is NonNullable<typeof it> => !!it && !isProficientWithItem(classId, pathId, it, null, raceId),
   );
 
   function onStartWeaponChange(id: string) {
@@ -311,7 +311,7 @@ export function CreateView() {
               {START_WEAPONS.map((it) => (
                 <option key={it.id} value={it.id}>
                   {it.name}
-                  {!isProficientWithItem(classId, pathId, it) ? ' · not proficient' : ''}
+                  {!isProficientWithItem(classId, pathId, it, null, raceId) ? ' · not proficient' : ''}
                 </option>
               ))}
             </select>
@@ -323,7 +323,7 @@ export function CreateView() {
               {START_ARMORS.map((it) => (
                 <option key={it.id} value={it.id}>
                   {it.name}
-                  {!isProficientWithItem(classId, pathId, it) ? ' · not proficient' : ''}
+                  {!isProficientWithItem(classId, pathId, it, null, raceId) ? ' · not proficient' : ''}
                 </option>
               ))}
             </select>

@@ -7,6 +7,7 @@ import java.util.Map;
 public record CombatSnapshot(
         String name,
         int level,
+        String raceId,
         String pathId,
         String classId,
         String specializationId,
@@ -60,7 +61,9 @@ public record CombatSnapshot(
         Integer xpToNext,
         boolean levelAvailable,
         /** feedback F04: the proficiency bonus, shown on the Stats tab */
-        int proficiencyBonus
+        int proficiencyBonus,
+        /** Weapons/armor ticked as proficient on the sheet, beyond the class list. */
+        List<String> gearProficiencies
 ) {
     public record PreparedReactionView(String note, int apCost) {}
     public record HpView(int current, int max, int temp) {}

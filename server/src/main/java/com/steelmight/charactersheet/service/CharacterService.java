@@ -2870,6 +2870,23 @@ public class CharacterService {
         return buildCombatSnapshot(c);
     }
 
+    /** Replaces the weapons/armor the character is proficient with beyond the class list. */
+    public CombatSnapshot updateGearProficiencies(String playerId, GearProficienciesRequest req) {
+        var c = getCharacter(playerId);
+        var ids = req.itemIds() != null ? req.itemIds().stream().distinct().toList() : List.<String>of();
+        for (String id : ids) {
+            var item = statEngine.resolveItem(c, id);
+            if (item == null || (item.kind() != com.steelmight.charactersheet.gamedata.ItemKind.WEAPON
+                    && item.kind() != com.steelmight.charactersheet.gamedata.ItemKind.ARMOR)) {
+                throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "not a weapon or armor: " + id);
+            }
+        }
+        c.getGearProficiencies().clear();
+        c.getGearProficiencies().addAll(ids);
+        repo.save(c);
+        return buildCombatSnapshot(c);
+    }
+
     public void deleteCharacter(String playerId) {
         repo.deleteById(playerId);
     }
@@ -2965,7 +2982,7 @@ public class CharacterService {
 
         boolean downed = c.getLifeStatus() == LifeStatus.DOWNED;
         return new CombatSnapshot(
-                c.getName(), c.getLevel(), c.getPathId(), c.getClassId(), c.getSpecializationId(),
+                c.getName(), c.getLevel(), c.getRaceId(), c.getPathId(), c.getClassId(), c.getSpecializationId(),
                 c.getStats().toMap(), c.getStats().modifierMap(),
                 new CombatSnapshot.HpView(c.getHp().getCurrent(), statEngine.computeMaxHP(c), c.getHp().getTemp()),
                 statEngine.computeAC(c),
@@ -3000,7 +3017,8 @@ public class CharacterService {
                 c.getXp(),
                 xpRules.xpToNext(c.getLevel()),
                 xpRules.levelFor(c.getXp()) > c.getLevel(),
-                statEngine.computeProficiencyBonus(c)
+                statEngine.computeProficiencyBonus(c),
+                List.copyOf(c.getGearProficiencies())
         );
     }
 

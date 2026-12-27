@@ -289,14 +289,17 @@ public class StatDerivationEngine {
      * data ("warrior"/"archer" are paths, "bard"/"paladin" are classes) — accept either;
      * armor additionally honors the path's armorProficiencies list in classes.json.
      * Items without proficiency data (caster weapons, consumables) count as proficient.
+     * Gear ticked on the sheet (race, talent, GM boon) counts whatever the class says.
      */
     public boolean isProficientWith(GameCharacter character,
                                     com.steelmight.charactersheet.gamedata.ResolvedItem item) {
+        if (character.getGearProficiencies().contains(item.id())) return true;
         var profs = item.node().path("proficientClasses");
         if (!profs.isArray()) return true;
         for (var p : profs) {
             String id = p.asText();
-            if ("all".equals(id) || id.equals(character.getClassId()) || id.equals(character.getPathId())) {
+            if ("all".equals(id) || id.equals(character.getClassId()) || id.equals(character.getPathId())
+                    || id.equals(character.getRaceId())) { // Guide 4.5: the trident lists Triton
                 return true;
             }
         }
@@ -489,6 +492,8 @@ public class StatDerivationEngine {
     // ---- Proficiency ----
 
     public int computeProficiencyBonus(Combatant character) {
+        Integer pinned = character.overrideFor(OverridableStat.PROFICIENCY);
+        if (pinned != null) return pinned;
         var progression = gameData.getSpellcasting().path("proficiencyProgression");
         int level = character.getLevel();
         if (progression.isArray() && level > 0 && level <= progression.size()) {

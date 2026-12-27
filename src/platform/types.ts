@@ -573,6 +573,7 @@ export interface BioPatch {
 export interface CombatSnapshot {
   name: string;
   level: number;
+  raceId: string | null;
   pathId: string;
   classId: string;
   specializationId: string | null;
@@ -624,6 +625,8 @@ export interface CombatSnapshot {
   levelAvailable: boolean;
   /** proficiency bonus (feedback F04) */
   proficiencyBonus: number;
+  /** weapon/armor ids ticked as proficient on the sheet, beyond the class list */
+  gearProficiencies: string[];
 }
 
 export interface PreparedReactionView {

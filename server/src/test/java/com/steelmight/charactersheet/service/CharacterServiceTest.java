@@ -118,6 +118,14 @@ class CharacterServiceTest {
         assertThat(cleared.statOverrides()).isEmpty();
     }
 
+    // Feedback 2026-12-15: the proficiency bonus can be pinned like any other stat
+    @Test
+    void proficiencyOverridePinsTheBonus() {
+        assertThat(service.getCombatSnapshot("p1").proficiencyBonus()).isEqualTo(3); // level 5
+        var snap = service.updateStatOverrides("p1", new StatOverridesRequest(Map.of("proficiency", 5)));
+        assertThat(snap.proficiencyBonus()).isEqualTo(5);
+    }
+
     @Test
     void statOverridesPinManaOnANonCasterAndRejectJunk() {
         var snap = service.updateStatOverrides("p1", new StatOverridesRequest(Map.of("maxMana", 40)));
