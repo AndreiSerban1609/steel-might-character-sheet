@@ -1,43 +1,5 @@
 [
   {
-    "id": "shadow-shuriken",
-    "name": "Shadow shuriken",
-    "classId": "shadow-trickster",
-    "level": 1,
-    "apCost": 3,
-    "manaCost": 5,
-    "range": null,
-    "components": [
-      "S"
-    ],
-    "duration": null,
-    "concentration": false,
-    "channeling": false,
-    "damageType": "slashing",
-    "attackType": null,
-    "saveStat": "dex",
-    "damage": {
-      "modMultiplier": 1,
-      "flat": 9,
-      "dice": "1d10"
-    },
-    "healing": null,
-    "scaling": {
-      "manaCostIncrease": 50,
-      "damageIncrease": {
-        "modMultiplier": 1,
-        "flat": 9,
-        "dice": "1d10"
-      },
-      "description": "+50 mana + [spell modifier + 9 + 1d10] damage"
-    },
-    "description": "You throw a shadow shuriken in a direction. It travels 20 ft. All targets in its path must succeed on a dex saving throw or take [spell modifier + 9 + 1d10] slashing damage. The damage is halved for every consecutive creature hit.",
-    "tags": [
-      "damage",
-      "aoe"
-    ]
-  },
-  {
     "id": "shadow-s-mark",
     "name": "Shadow’s mark",
     "classId": "shadow-trickster",
@@ -104,43 +66,6 @@
       "buff",
       "defense",
       "shadow"
-    ]
-  },
-  {
-    "id": "shiv-throw",
-    "name": "Shiv throw",
-    "classId": "shadow-trickster",
-    "level": 1,
-    "apCost": 3,
-    "manaCost": 10,
-    "range": "30 ft",
-    "components": [
-      "S"
-    ],
-    "duration": null,
-    "concentration": false,
-    "channeling": false,
-    "damageType": "piercing",
-    "attackType": "rangedSpellAttack",
-    "saveStat": null,
-    "damage": {
-      "modMultiplier": 1,
-      "flat": 15,
-      "dice": "2d12"
-    },
-    "healing": null,
-    "scaling": {
-      "manaCostIncrease": 50,
-      "damageIncrease": {
-        "modMultiplier": 1,
-        "flat": 15,
-        "dice": "2d12"
-      },
-      "description": "+50 mana + [spell modifier + 15 + 2d12] damage"
-    },
-    "description": "You throw a shadow shiv in a direction. Make a ranged spell attack against the first target in its path (within range). On a hit the target takes [spell modifier + 15 + 2d12] piercing damage.",
-    "tags": [
-      "damage"
     ]
   },
   {
@@ -652,43 +577,6 @@
     ]
   },
   {
-    "id": "shadow-spear",
-    "name": "Shadow spear",
-    "classId": "shadow-trickster",
-    "level": 3,
-    "apCost": 4,
-    "manaCost": 105,
-    "range": "40 ft",
-    "components": [
-      "S"
-    ],
-    "duration": null,
-    "concentration": false,
-    "channeling": false,
-    "damageType": "piercing",
-    "attackType": "rangedSpellAttack",
-    "saveStat": null,
-    "damage": {
-      "modMultiplier": 3,
-      "flat": 60,
-      "dice": "10d12"
-    },
-    "healing": null,
-    "scaling": {
-      "manaCostIncrease": 50,
-      "damageIncrease": {
-        "modMultiplier": 1,
-        "flat": 16,
-        "dice": "3d12"
-      },
-      "description": "+50 mana + [spell modifier + 16 + 3d12] damage"
-    },
-    "description": "You launch a shadowy spear in a direction. Make a ranged spell attack against the first creature in its path. On a hit the target takes [3 x spell modifier + 60 + 10d12] piercing damage.",
-    "tags": [
-      "damage"
-    ]
-  },
-  {
     "id": "adaptation-mark",
     "name": "Adaptation mark",
     "classId": "shadow-trickster",
@@ -909,45 +797,6 @@
     "description": "Apply: You mark a creature within range with PA AND MA higher than your weapon’s avg damage attack. Prock condition: You deal 150 damage to the creature in a single round. Prock effect: you ignore the creature’s PA and MA for the next 3 rounds",
     "tags": [
       "defense"
-    ]
-  },
-  {
-    "id": "orb-of-darkness",
-    "name": "Orb of darkness",
-    "classId": "shadow-trickster",
-    "level": 4,
-    "apCost": 3,
-    "manaCost": 160,
-    "range": "20 ft",
-    "components": [
-      "S"
-    ],
-    "duration": null,
-    "concentration": false,
-    "channeling": false,
-    "damageType": "shadow",
-    "attackType": null,
-    "saveStat": null,
-    "damage": {
-      "modMultiplier": 4,
-      "flat": 98,
-      "dice": "14d10"
-    },
-    "healing": null,
-    "scaling": {
-      "manaCostIncrease": 50,
-      "damageIncrease": {
-        "modMultiplier": 1,
-        "flat": 22,
-        "dice": "4d10"
-      },
-      "description": "+50 mana + [spell modifier + 22 + 4d10] damage"
-    },
-    "description": "You throw an orb in a direction by exactly [range] ft. At the start of your next turn the orb explodes dealing [4 x spell modifier + 98 + 14d10] shadow damage to all creatures within 15 ft of it.",
-    "tags": [
-      "damage",
-      "aoe",
-      "shadow"
     ]
   },
   {

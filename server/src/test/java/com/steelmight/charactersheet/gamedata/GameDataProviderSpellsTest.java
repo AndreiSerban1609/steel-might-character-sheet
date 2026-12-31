@@ -22,8 +22,9 @@ class GameDataProviderSpellsTest {
     private GameDataProvider gameData;
 
     @Test
-    void all813SpellsLoad() {
-        assertThat(gameData.getAllSpells()).hasSize(813);
+    void all809SpellsLoad() {
+        // 813 until the 2026-12-29 colour pass removed four greyed-out Shadow Trickster spells
+        assertThat(gameData.getAllSpells()).hasSize(809);
     }
 
     @Test

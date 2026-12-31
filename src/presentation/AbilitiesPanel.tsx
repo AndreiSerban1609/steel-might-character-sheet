@@ -5,6 +5,7 @@ import {
   abilitiesForClass,
   abilityById,
   abilityCostParts,
+  abilityText,
   formatGroup,
   KIND_LABELS,
   type AbilityEntry,
@@ -246,7 +247,7 @@ export function AbilitiesPanel() {
                   <span className="ability-pick-name">
                     {entry.name} <span className="ability-lvl">lvl {entry.minLevel}</span>
                   </span>
-                  <span className="ability-pick-desc">{entry.description}</span>
+                  <span className="ability-pick-desc">{abilityText(entry, snapshot.level)}</span>
                 </label>
               );
             })}
@@ -346,7 +347,7 @@ export function AbilitiesPanel() {
                   <div className="ability-row-head">
                     <button
                       className="ability-name ability-name--toggle"
-                      title={expanded ? 'Collapse' : entry.description}
+                      title={expanded ? 'Collapse' : abilityText(entry, snapshot.level)}
                       onClick={() => toggleExpanded(entry.id)}
                     >
                       <span className="ability-caret" aria-hidden="true">
@@ -396,7 +397,7 @@ export function AbilitiesPanel() {
                       </button>
                     )}
                   </div>
-                  {expanded && <div className="ability-desc">{entry.description}</div>}
+                  {expanded && <div className="ability-desc">{abilityText(entry, snapshot.level)}</div>}
                   {short && !outOfUses && !usedThisTurn && (
                     <div className="ability-short-note">Not enough resources right now — highlighted costs exceed what you have.</div>
                   )}

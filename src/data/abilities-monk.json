@@ -389,21 +389,6 @@
       "description": "When attacking with a one-handed weapon or your other fist (not heavy/two-handed), spend +1 AP to apply a lesser Sacred Hand after the attack: consumes up to [(level+2)d10] sacred energy and restores that same amount of HP. Triggers Numinous Strikes (+(2xlevel-3)d4 true damage on the attack from level 2, modified x2 / x0.5 by ally HP state). If the amount exceeds your remaining sacred energy, consume all remaining and heal that much. Outside of combat, consumes 5x as much sacred energy."
     },
     {
-      "id": "steadfast-touch",
-      "name": "Steadfast Touch",
-      "classId": "hierophant",
-      "minLevel": 2,
-      "group": null,
-      "kind": "active",
-      "apCost": 4,
-      "costs": [],
-      "resolution": "auto",
-      "healingMultiplierOfSacredHandDirect": 3,
-      "costEqualsHealing": true,
-      "usesPerRest": { "stat": "WILL" },
-      "description": "Restore 3x the standard (2 AP) Sacred Hand healing, consuming sacred energy equal to the amount healed. Usable WILL-modifier times per rest. From level 20 (Apotheosis) the number of uses is doubled."
-    },
-    {
       "id": "revered-meditation",
       "name": "Revered Meditation",
       "classId": "hierophant",

@@ -43,6 +43,17 @@ public record AbilityDefinition(
         String description
 ) {
 
+    /** The rules text a character of this level has: rider text joins once its level is reached. */
+    public String descriptionAt(int level) {
+        var text = new StringBuilder(description);
+        for (var rider : riders != null ? riders : List.<AbilityRider>of()) {
+            if (rider.text() != null && (rider.minLevel() == null || rider.minLevel() <= level)) {
+                text.append(' ').append(rider.text());
+            }
+        }
+        return text.toString();
+    }
+
     /** amountDice (fury: "2 + 1d4") is rolled at spend time; total = amount + roll. */
     @JsonIgnoreProperties(ignoreUnknown = true)
     public record AbilityCost(String resource, Integer amount, Dice amountDice) {}
@@ -50,9 +61,12 @@ public record AbilityDefinition(
     @JsonIgnoreProperties(ignoreUnknown = true)
     public record ResourceAmount(String resource, int amount) {}
 
-    /** Level-gated extras (e.g. Endurance: perseverance spends also regain 20 energy from L10). */
+    /**
+     * Level-gated extras: resource gains (Endurance: perseverance spends also regain 20 energy
+     * from L10) and/or rules text that only exists from that level (Sabotage - Master at 14).
+     */
     @JsonIgnoreProperties(ignoreUnknown = true)
-    public record AbilityRider(Integer minLevel, String name, List<ResourceAmount> gains) {}
+    public record AbilityRider(Integer minLevel, String name, List<ResourceAmount> gains, String text) {}
 
     /** Dice count variants: fixed count | count per level | base + per-level-beyond-unlock. */
     @JsonIgnoreProperties(ignoreUnknown = true)

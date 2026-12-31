@@ -65,6 +65,19 @@ class AbilityDataTest {
     }
 
     @Test
+    void riderTextUnlocksAtItsLevel() {
+        // Playtest 2026-12-29: a level-10 Burglar was shown the level-14 Sabotage effects.
+        var sabotage = gameData.getAbility("sabotage");
+        assertThat(sabotage.descriptionAt(2)).contains("Vandalize").doesNotContain("Obstruction", "Treachery");
+        assertThat(sabotage.descriptionAt(10)).contains("Obstruction").doesNotContain("Treachery");
+        assertThat(sabotage.descriptionAt(14)).contains("Obstruction", "Treachery");
+        assertThat(gameData.getAbility("grand-escape").descriptionAt(9)).doesNotContain("Elusive");
+        // a gains-only rider adds no text
+        var perseverance = gameData.getAbility("indomitable-perseverance");
+        assertThat(perseverance.descriptionAt(20)).isEqualTo(perseverance.description());
+    }
+
+    @Test
     void poolDefinitionsLoad() {
         var conquerorPools = gameData.getPoolsForClass("conqueror");
         assertThat(conquerorPools).hasSize(1);

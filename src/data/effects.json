@@ -215,11 +215,6 @@
           "on": "incomingMeleeAttacks"
         },
         {
-          "type": "disadvantage",
-          "on": "incomingRangedAttacks",
-          "condition": "mediumOrSmaller"
-        },
-        {
           "type": "preventAction",
           "action": "actBeforeStanding"
         },
@@ -229,7 +224,7 @@
           "costPerStack": 2
         }
       ],
-      "description": "Melee attacks have advantage against target. Ranged attacks have disadvantage (medium or smaller). Standing up costs 2 AP. Each additional application increases stand cost by 2. Can spend AP across multiple turns. Cannot perform actions before standing."
+      "description": "Melee attacks have advantage against target. Standing up costs 2 AP. Each additional application increases stand cost by 2. Can spend AP across multiple turns. Cannot perform actions before standing."
     },
     {
       "id": "dazed",

@@ -518,6 +518,9 @@ const validPoolRestores = new Set(['on-rest', 'manual']);
         if (!c.resource) error(`${where}: cost missing resource`);
         if (c.amount == null && c.amountDice == null) error(`${where}: cost needs amount or amountDice`);
       }
+      for (const r of a.riders ?? []) {
+        if (!r.text && !r.gains) error(`${where}: rider "${r.name}" needs gains or text`);
+      }
       if (a.targetEffect && !effectIds.has(a.targetEffect.effectId)) {
         error(`${where}: targetEffect "${a.targetEffect.effectId}" not in effects.json`);
       }

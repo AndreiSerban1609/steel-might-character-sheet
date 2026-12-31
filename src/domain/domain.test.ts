@@ -3,11 +3,23 @@
  * fetch, so these run without any mocking.
  */
 import { describe, expect, it } from 'vitest';
+import { abilityById, abilityText } from './abilityCatalog';
 import { liveVitalsFromSlice } from './partyMirror';
 import { cardModifierDisplay, resolveCardLabel, skillDisplayName } from './cardThemes';
 import { DAMAGE_TYPE_OPTIONS, EFFECT_OPTIONS, effectOption } from './combatCatalog';
 import { isMonsterId } from '../platform/types';
 import type { Card } from '../platform/types';
+
+describe('abilityCatalog.abilityText', () => {
+  it('shows a Sabotage tier only from the level that unlocks it (playtest 2026-12-29)', () => {
+    const sabotage = abilityById('sabotage')!;
+    expect(abilityText(sabotage, 2)).toContain('Vandalize');
+    expect(abilityText(sabotage, 2)).not.toContain('Obstruction');
+    expect(abilityText(sabotage, 10)).toContain('Obstruction');
+    expect(abilityText(sabotage, 10)).not.toContain('Treachery');
+    expect(abilityText(sabotage, 14)).toContain('Treachery');
+  });
+});
 
 describe('partyMirror.liveVitalsFromSlice', () => {
   it('reads vitals from a mirrored combat viewport', () => {

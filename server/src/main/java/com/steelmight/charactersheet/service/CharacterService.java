@@ -1204,7 +1204,7 @@ public class CharacterService {
             result.addStep("use-ability", ability.name()
                     + ("reaction".equals(ability.kind()) ? " (reaction)" : "")
                     + ("attack-enhancer".equals(ability.kind()) ? " (declared on an attack)" : "")
-                    + " — " + ability.description(), 0, 0);
+                    + " — " + ability.descriptionAt(c.getLevel()), 0, 0);
         }
         // A structured self-effect is real for BOTH resolutions — a manual ability keeps
         // its narrative text, but its mechanical slice (rage's resistance) still applies.

@@ -209,49 +209,21 @@
         "description": "When applying a buff to an ally, can also heal that ally for [(level-1)d6]."
       },
       {
-        "level": 2,
-        "name": "Inspire",
-        "type": "scaling",
-        "values": {
-          "1": "1d6",
-          "8": "1d8",
-          "14": "1d10",
-          "20": "1d12"
-        },
-        "description": "Inspire an ally to add X to one check/save/attack/damage roll. Uses: 2x CHA modifier."
-      },
-      {
-        "level": 2,
-        "name": "Joy of Music",
-        "type": "active",
-        "description": "When buffing an ally with a spell, also apply the buff to yourself. Uses: CHA modifier per long rest."
-      },
-      {
-        "level": 2,
-        "name": "Preferred Song",
-        "type": "choice",
-        "options": [
-          "song-for-the-mind",
-          "song-for-the-body"
-        ],
-        "description": "Mind: 1 min cast, allies in 60ft regain 30% max mana. Body: 1 min cast, allies in 60ft regain 50% max HP. Once per long rest."
-      },
-      {
         "level": 4,
         "name": "Transcendent Frisson",
         "type": "active",
         "description": "Reaction: add 1d6 to attack/save, 1d6x5 to skill checks, or (level/3 rounded up)d6 to damage. Gain 1 charge at lvl 4, +1 per level. Recharge on rest."
       },
       {
-        "level": 4,
-        "name": "Mantra Concentration",
+        "level": 8,
+        "name": "Inspire",
         "type": "scaling",
         "values": {
-          "4": 2,
-          "10": 3,
-          "16": 4
+          "8": "1d8",
+          "14": "1d10",
+          "20": "1d12"
         },
-        "description": "Concentrate on up to X mantras simultaneously. Pay AP cost of first only."
+        "description": "Listed in the class table from level 8 (1d8, then 1d10 at 14 and 1d12 at 20). Its description is greyed out in the rules doc, so there is no current rules text."
       },
       {
         "level": 9,
@@ -263,6 +235,16 @@
           "17": 4
         },
         "description": "Concentrate on up to X mantras simultaneously."
+      },
+      {
+        "level": 10,
+        "name": "Mantra Concentration",
+        "type": "scaling",
+        "values": {
+          "10": 3,
+          "16": 4
+        },
+        "description": "Concentrate on up to X mantras simultaneously. Pay AP cost of first only."
       },
       {
         "level": 14,
@@ -383,31 +365,11 @@
         "description": "Religion check to ask god for minimal assistance. Once per long rest."
       },
       {
-        "level": 1,
-        "name": "Mend",
-        "type": "scaling",
-        "values": {
-          "1": "1d6",
-          "4": "2d6",
-          "7": "3d6",
-          "13": "5d6",
-          "16": "6d6",
-          "19": "7d6"
-        },
-        "description": "Expend 1 Might charge to heal ally within 90ft for [3x level d6]."
-      },
-      {
         "level": 2,
         "name": "Divine Intervention - Burden of Humility",
         "type": "active",
         "apCost": 0,
         "description": "Free on your turn, or as a reaction when an enemy uses an ability to attack an ally: apply up to [your stack threshold] weakened stacks to yourself and twice that many to the triggering (or a chosen) enemy. You cannot use any Divine Intervention while still affected by a negative effect you inflicted on yourself this way."
-      },
-      {
-        "level": 2,
-        "name": "Might of the Faithful",
-        "type": "system",
-        "description": "Charges equal to proficiency. Restored on rest. Can use feats multiple times per turn."
       },
       {
         "level": 4,
@@ -423,22 +385,21 @@
         "description": "Free on your turn, or as a reaction when an enemy uses a healing ability: apply up to [your stack threshold] decaying stacks to yourself and twice that many to the triggering (or a chosen) enemy. Same restriction as every Divine Intervention."
       },
       {
-        "level": 8,
-        "name": "Life Flow",
-        "type": "scaling",
-        "values": {
-          "8": 8,
-          "11": 12,
-          "16": 16,
-          "20": 20
-        },
-        "description": "Whenever healing allies, they regain X additional HP."
-      },
-      {
         "level": 10,
         "name": "Requital of the Devoted",
         "type": "active",
         "description": "If you spend all your AP in a turn on healing abilities that restore HP to creatures below max HP, choose one free effect at the end of that turn: Escape (teleport up to 80 ft, no attacks of opportunity), Retaliate (cast 3 Sacred Bolts for free, at the average level of the healing spells you cast this turn, rounded up), or Defend (until the start of your next turn, halve all damage you take after armor and resistances, rounded up)."
+      },
+      {
+        "level": 13,
+        "name": "Mend",
+        "type": "scaling",
+        "values": {
+          "13": "5d6",
+          "16": "6d6",
+          "19": "7d6"
+        },
+        "description": "Listed in the class table from level 13 (5d6, then 6d6 at 16 and 7d6 at 19). Its description (Might of the Faithful - Mend) is greyed out in the rules doc, so there is no current rules text."
       },
       {
         "level": 14,
@@ -448,10 +409,14 @@
         "description": "Free on your turn, or as a reaction when an enemy uses an ability to attack an ally: apply up to [your stack threshold] stunned stacks to yourself and [1.5 x that number, rounded up] to the triggering (or a chosen) enemy. Same restriction as every Divine Intervention."
       },
       {
-        "level": 14,
-        "name": "Godly Healing",
-        "type": "passive",
-        "description": "All healing dice auto-max (e.g. 4d10 = 40)."
+        "level": 16,
+        "name": "Life Flow",
+        "type": "scaling",
+        "values": {
+          "16": 16,
+          "20": 20
+        },
+        "description": "Whenever healing allies, they regain X additional HP."
       },
       {
         "level": 20,
@@ -583,18 +548,6 @@
         "name": "Cycle of Life",
         "type": "system",
         "description": "4-step cycle: receive damage → heal ally → apply negative effect → deal damage. Each step grants a bonus. Resets after completing all 4."
-      },
-      {
-        "level": 2,
-        "name": "Wildwalker",
-        "type": "passive",
-        "description": "Add proficiency to survival and perception checks in wilderness."
-      },
-      {
-        "level": 2,
-        "name": "Entangling Roots",
-        "type": "active",
-        "description": "On single-target damage: force STR save or rooted 1 turn. Uses: WIS modifier."
       },
       {
         "level": 4,
@@ -876,18 +829,6 @@
       },
       {
         "level": 2,
-        "name": "Killing Spree",
-        "type": "passive",
-        "description": "Killing a target auto-enters/extends rage and resets raging attacks."
-      },
-      {
-        "level": 2,
-        "name": "Expert Fighter",
-        "type": "passive",
-        "description": "Add proficiency to grapple, shove, etc."
-      },
-      {
-        "level": 2,
         "name": "Fury Pool",
         "type": "system",
         "description": "While raging: deal damage → roll 1d6 → add to pool. Below 0 or above 10: rage ends + 2d10 true damage/level. Spend on: Rampart, Cleave, Debilitating Force, Obliterate."
@@ -971,30 +912,16 @@
         "description": "Shield abilities fueled by taunt stacks. Fortify (temp HP), Breach (corroded), Exhaust (weakened). Limited uses per rest."
       },
       {
-        "level": 2,
-        "name": "Get Down",
-        "type": "active",
-        "description": "Reaction: become target of a projectile aimed at ally within 5ft. Uses: WIS modifier per long rest."
-      },
-      {
         "level": 4,
         "name": "Living Bastion",
         "type": "passive",
         "description": "Max HP +12, +[3 x new level] HP per level up."
       },
       {
-        "level": 4,
-        "name": "Throw Shield",
-        "type": "active",
-        "apCost": 3,
-        "description": "Throw shield 20ft. Attack roll, [3 x PA] crushing damage. Must retrieve."
-      },
-      {
-        "level": 4,
+        "level": 8,
         "name": "Walking Bastion",
         "type": "scaling",
         "values": {
-          "4": 1,
           "8": 2,
           "16": 3
         },
@@ -1158,13 +1085,13 @@
       29,
       30
     ],
-    "fistDamageScaling": "stat mod + 7 + 1d4 at level 1, +3 flat per level. Dice/mod multiplier increases at prof milestones.",
+    "fistDamageScaling": "Each strike deals [stat modifier + 8 + 1d4] crushing damage, +1 per level. Against a target with no PA, the stat modifier is doubled for the attack.",
     "abilities": [
       {
         "level": 1,
         "name": "Martial Master",
         "type": "passive",
-        "description": "Unarmed uses STR or DEX. Attack action strikes twice. Double stat mod vs 0 PA targets."
+        "description": "Unarmed attacks use STR or DEX (your choice) for attack and damage rolls. The fist attack action strikes twice, with no dual-wielding penalties. Each strike deals [stat modifier + 8 + 1d4] crushing damage, +1 per level. Against a target with no PA, double your stat modifier for the attack."
       },
       {
         "level": 1,
@@ -1314,25 +1241,25 @@
     "spellStat": null,
     "resourceType": "sacredEnergy",
     "sacredEnergyPerLevel": [
-      150,
       300,
-      450,
       600,
-      800,
-      1000,
+      900,
       1200,
-      1400,
-      1650,
-      1900,
-      2150,
+      1500,
+      1800,
+      2100,
       2400,
       2700,
       3000,
       3300,
       3600,
-      4000,
+      3900,
+      4200,
       4500,
-      5000,
+      4800,
+      5100,
+      5400,
+      5700,
       6000
     ],
     "abilities": [
@@ -1353,13 +1280,6 @@
         "name": "Numinous Strikes",
         "type": "passive",
         "description": "Sacred Hand attack deals +1d4 true damage (+2d4/level). Doubled if half allies at full HP. Halved if half allies below max."
-      },
-      {
-        "level": 2,
-        "name": "Steadfast Touch",
-        "type": "active",
-        "apCost": 4,
-        "description": "3x standard Sacred Hand healing. Uses: WILL modifier per long rest."
       },
       {
         "level": 4,
@@ -1508,12 +1428,6 @@
         "name": "Magic Quiver",
         "type": "system",
         "description": "Holds [5 + level] magic arrows. Refill on long rest. Minor arrows: Pure, Fire, Void, Lightning."
-      },
-      {
-        "level": 4,
-        "name": "Craft Minor Magic Arrows",
-        "type": "passive",
-        "description": "Create minor magic arrows during rest."
       },
       {
         "level": 8,
@@ -1684,13 +1598,6 @@
         "description": "Mark a creature (0 AP). Active next turn. Next damage to marked target: roll 1d5 and multiply damage by result. Attacking others before triggering causes Revealed + Exposed for 3 rounds. 2 charges, regain on rest. Fixed Focus variant: always x5 but Exposed for 6 rounds, once per rest."
       },
       {
-        "level": 4,
-        "name": "Swift Presence",
-        "type": "active",
-        "apCost": 2,
-        "description": "After attacking, spend 2 AP to dash 1 AP of movement (no AoO) and hide. Can hide in half cover or out of line of sight. Once per round. Cost becomes 1 AP at level 17."
-      },
-      {
         "level": 8,
         "name": "Unseen Blade - Poisonous Blade",
         "type": "active",
@@ -1710,15 +1617,16 @@
       },
       {
         "level": 10,
-        "name": "Quick On Thy Feet",
-        "type": "passive",
-        "description": "Add proficiency to initiative rolls."
+        "name": "Swift Presence",
+        "type": "active",
+        "apCost": 2,
+        "description": "After attacking, spend 2 AP to dash 1 AP of movement (no AoO) and hide. Can hide in half cover or out of line of sight. Once per round. Cost becomes 1 AP at level 17."
       },
       {
         "level": 10,
-        "name": "Cut Tongue",
+        "name": "Quick On Thy Feet",
         "type": "passive",
-        "description": "Targets damaged by both Sneak Attack and Unseen Blade are silenced 3 turns. CONST save DC [8 + 2*prof] each turn to end early."
+        "description": "Add proficiency to initiative rolls."
       },
       {
         "level": 13,
@@ -1766,18 +1674,28 @@
         "name": "Backstab",
         "type": "scaling",
         "values": {
-          "1": "1d8",
-          "3": "2d8",
-          "5": "3d8",
-          "7": "4d8",
-          "9": "5d8",
-          "11": "6d8",
-          "13": "7d8",
-          "15": "8d8",
-          "17": "9d8",
-          "19": "10d8"
+          "1": "1d12",
+          "2": "2d12",
+          "3": "3d12",
+          "4": "4d12",
+          "5": "5d12",
+          "6": "6d12",
+          "7": "7d12",
+          "8": "8d12",
+          "9": "9d12",
+          "10": "10d12",
+          "11": "11d12",
+          "12": "12d12",
+          "13": "13d12",
+          "14": "14d12",
+          "15": "15d12",
+          "16": "16d12",
+          "17": "17d12",
+          "18": "18d12",
+          "19": "19d12",
+          "20": "20d12"
         },
-        "description": "Hitting a creature with a weapon attack from behind (by its facing on the 8 grid directions; melee or ranged) deals bonus damage of the weapon's damage type. When dual wielding, once per pair of attacks (if the first misses, the second may carry it)."
+        "description": "Hitting a creature with a weapon attack from behind (by its facing on the 8 grid directions; melee or ranged) deals [your level]d12 bonus damage of the weapon's damage type. When dual wielding, once per pair of attacks (if the first misses, the second may carry it)."
       },
       {
         "level": 1,
@@ -1792,28 +1710,10 @@
         "description": "Once per turn, when you hit with a weapon attack that benefits from Backstab and your off-hand is free: roll Thievery - the result is your Sabotage points (critical success doubles the dice, critical failure leaves 1 point; unspent points are lost). Spend them on: Vandalize (5: wounded [2d4] for 1 round, +1d4 at level 3 and every 2 levels after; extra purchases raise the value), Subversion (3: the next targeted ability it uses on its next turn hits a random eligible target), Scuttle (4: it cannot Disengage on its next turn), Cripple (2: -5 ft MS on its next turn)."
       },
       {
-        "level": 2,
-        "name": "Shrewd Eyes",
-        "type": "passive",
-        "description": "Add DEX modifier directly (flat value, not dice) to perception checks."
-      },
-      {
-        "level": 2,
-        "name": "Cunning Tongue",
-        "type": "passive",
-        "description": "Add proficiency to deception and intimidation checks."
-      },
-      {
         "level": 4,
         "name": "Grand Escape - Sidestep",
         "type": "passive",
         "description": "At the end of a turn in which you performed Sabotage, until the start of your next turn: +3 AC, +1 more if you kept unspent Sabotage points after applying at least one effect."
-      },
-      {
-        "level": 4,
-        "name": "Evasion",
-        "type": "active",
-        "description": "Reaction: increase AC by proficiency for 1 attack. Requires medium or no armor. Uses: DEX modifier per short rest."
       },
       {
         "level": 8,
@@ -1822,28 +1722,23 @@
         "description": "New Sabotage effects: Obstruction (6: the target's next ability fails but still consumes its AP and resources; the target is unaware), Undercut (8: [level / 2, rounded up] silenced stacks), Obfuscate (3: no reactions and no active searching for hidden creatures on its next turn)."
       },
       {
-        "level": 8,
-        "name": "Danger Sense",
-        "type": "passive",
-        "description": "Advantage on all perception checks to detect hidden creatures or traps."
-      },
-      {
         "level": 10,
         "name": "Grand Escape - Elusive",
         "type": "choice",
         "description": "Whenever Grand Escape activates, also choose one until the start of your next turn: Warded (1), or Evasion (whenever you would take physical damage roll 1d4; on 3+ you take none of it)."
       },
       {
+        "level": 13,
+        "name": "Sabotage (3 AP)",
+        "type": "active",
+        "apCost": 3,
+        "description": "Only from a position from which you could Backstab: Thievery (sleight of hand) check contested by the target's passive Perception. On a success, the next time the creature tries to attack or cast a spell roll 1d10: 1-4 it spends the AP and mana/energy but nothing happens; 5-7 the attack/spell targets a random ally of the target in range (nothing if none is in range) and still goes off; 8-9 it fails so badly it hits the target itself; 10 it goes off normally. Usable DEX-modifier times on any given target."
+      },
+      {
         "level": 14,
         "name": "Sabotage - Master",
         "type": "system",
         "description": "New Sabotage effects: Treachery (11: you choose the targets or target point of the creature's next ability, allies or enemies alike - range, line of sight, size and target-count limits still apply; the target is unaware), Incapacitate (8: [level / 4, rounded up] stunned stacks), Lockdown (4: for 1 round the target cannot teleport or travel between planes, and cannot Hide or become Hidden or Invisible; the target is aware)."
-      },
-      {
-        "level": 14,
-        "name": "Expert Eyes",
-        "type": "passive",
-        "description": "Sense invisible creatures within 30ft (not exact location). Sense magically protected treasure and gold piles over 100 within 200ft."
       },
       {
         "level": 16,
@@ -2242,7 +2137,7 @@
         "level": 1,
         "name": "Sense the Arcana",
         "type": "passive",
-        "description": "Automatically sense magical objects nearby (no material walls). On touch, detect magical properties. Sharpen senses for 10 min to learn exact location and nature. Uses: INT modifier."
+        "description": "When you touch an object or creature, you automatically sense whether it has magical properties or active magical effects. You also automatically detect the use of magic nearby, even if the caster attempts to conceal it (unless superseded by a stronger magical effect)."
       },
       {
         "level": 2,
@@ -2428,7 +2323,7 @@
         "level": 14,
         "name": "Elemental Restoration",
         "type": "passive",
-        "description": "Elemental Cycle damage also restores mana equal to the true damage dealt. Every 4th spell costs no mana."
+        "description": "Every fourth spell that you cast does not cost mana."
       },
       {
         "level": 16,
@@ -2580,12 +2475,6 @@
         "description": "Permanently absorb one Lesser Power from an unholy tribe you have defeated (no AP unless stated). Wraith: spectral form for 1 round - pass through walls, objects and creatures, resistance to physical damage; 6 uses per rest. Cursed-Ones: melee weapon and unarmed attacks deal +7 damage, +2 per level beyond 4. Abominations: telepathy within 60 ft; at the end of each of your turns in combat one creature you can see gets [level / 4, rounded up] terrified stacks. Demons: 10 ft aura - enemies starting their turn in it take 2d10 fire + 2d10 shadow damage ignoring armor (+1d10 each at every odd level from 5). Undead: when you would fall unconscious from damage, DC 11 CON save to stay at 1 HP (not against light, silver or true damage); 20 attempts per rest."
       },
       {
-        "level": 4,
-        "name": "Essence Hunger",
-        "type": "passive",
-        "description": "Heal for half the damage dealt by Essence Drain (rounded down)."
-      },
-      {
         "level": 8,
         "name": "Marks of Torment - Medium Marks",
         "type": "system",
@@ -2658,18 +2547,6 @@
       },
       {
         "level": 2,
-        "name": "Phantom Assault",
-        "type": "scaling",
-        "values": {
-          "2": "2d8",
-          "8": "4d8",
-          "14": "6d8",
-          "20": "8d8"
-        },
-        "description": "After dealing both physical and spectral damage to a target, it takes X additional true damage."
-      },
-      {
-        "level": 2,
         "name": "Sense Spirits",
         "type": "passive",
         "description": "In Ethereal Form, sense unholy tribes (undead, wraith, demon, abomination, cursed-one) within 300ft. Know types present but not numbers/locations. Advantage on checks to locate sensed beings."
@@ -2685,6 +2562,17 @@
         "name": "Phantasmagorical Shape (1)",
         "type": "choice",
         "description": "Enter a stance for 3 turns. Switching costs 25% energy, returning to normal costs 50%. Options: Ravaging (double all damage, no healing/shielding), Precision (double prof for attack rolls, halved speed), Bloodthirst (heal 50% of damage dealt, must switch forms each turn or take 25% max HP true dmg)."
+      },
+      {
+        "level": 8,
+        "name": "Phantom Assault",
+        "type": "scaling",
+        "values": {
+          "8": "4d8",
+          "14": "6d8",
+          "20": "8d8"
+        },
+        "description": "After dealing both physical and spectral damage to a target, it takes X additional true damage."
       },
       {
         "level": 10,

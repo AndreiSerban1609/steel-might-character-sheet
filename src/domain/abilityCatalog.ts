@@ -30,6 +30,8 @@ export interface AbilityEntry {
   usesPerTurn?: number | null;
   /** Structured effect the ability puts on a target — lands on a named combatant (Story 2.3). */
   targetEffect?: { effectId: string } | null;
+  /** Level-gated extras; `text` is rules text that only exists from `minLevel` (Sabotage tiers). */
+  riders?: { minLevel?: number | null; name: string; text?: string }[] | null;
   description: string;
 }
 
@@ -52,6 +54,12 @@ for (const list of byClass.values()) {
 
 export function abilityById(id: string): AbilityEntry | undefined {
   return byId.get(id);
+}
+
+/** The rules text a character of this level has — mirrors AbilityDefinition.descriptionAt. */
+export function abilityText(a: AbilityEntry, level: number): string {
+  const unlocked = (a.riders ?? []).filter((r) => r.text && (r.minLevel ?? 0) <= level);
+  return [a.description, ...unlocked.map((r) => r.text)].join(' ');
 }
 
 export function abilitiesForClass(classId: string | null | undefined): AbilityEntry[] {

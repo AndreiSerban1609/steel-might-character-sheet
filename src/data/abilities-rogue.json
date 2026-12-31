@@ -1,5 +1,5 @@
 {
-  "_note": "Round-2 extraction (2026-07-12): non-caster active abilities for the Rogue path — Assassin + Burglar only (Shadow Trickster is a minor caster, covered by spell files) — DRAFT for Game Owner review. Schema mirrors abilities-warrior.json (Conqueror exemplar). Neither class has a resource (resourceType null), so costs are empty everywhere. Sneak Attack and Backstab are per-attack riders modeled as attack-enhancers with resolution 'manual' (conditions are situational: surprise/stealth/adjacency/positioning); their damage scaling is ceil(level/2)d4 and ceil(level/2)d8 respectively, straight from the class tables. All Unseen Blade effects are 'manual' because they require the target to have LOWER INITIATIVE than the assassin and they permanently reduce the assassin's initiative for the combat — neither is tracked server-side until the encounter model lands. Pure always-on passives (Silent Steps, Quick On Thy Feet, Assassin's Cloak, Trained Agility, Stealth, Cut Tongue; Experienced Thief, Shrewd Eyes, Cunning Tongue, Danger Sense, Elusive, Expert Eyes, Reliable Talent) are intentionally omitted. Sources: C&S PDF pp.63-66 (Assassin), pp.67-68 (Burglar). Open questions R1-R12 listed in the extraction report. DOC SYNC 2026-12-25 (current Google Docs): Burglar — Sabotage is now a once-per-turn Backstab rider that buys effects with Sabotage points (Thievery check), minor effects at level 2 and advanced at 8; Grand Escape (level 4 Sidestep, level 10 Elusive) is new; the old level-13 3 AP Sabotage and the old 'Elusive' saving-throw passive are dead text. Backstab keeps the table dice (R13). HP per level 30 → 25.",
+  "_note": "Round-2 extraction (2026-07-12): non-caster active abilities for the Rogue path — Assassin + Burglar only (Shadow Trickster is a minor caster, covered by spell files) — DRAFT for Game Owner review. Schema mirrors abilities-warrior.json (Conqueror exemplar). Neither class has a resource (resourceType null), so costs are empty everywhere. Sneak Attack and Backstab are per-attack riders modeled as attack-enhancers with resolution 'manual' (conditions are situational: surprise/stealth/adjacency/positioning); their damage scaling is ceil(level/2)d4 and ceil(level/2)d8 respectively, straight from the class tables. All Unseen Blade effects are 'manual' because they require the target to have LOWER INITIATIVE than the assassin and they permanently reduce the assassin's initiative for the combat — neither is tracked server-side until the encounter model lands. Pure always-on passives (Silent Steps, Quick On Thy Feet, Assassin's Cloak, Trained Agility, Stealth, Cut Tongue; Experienced Thief, Shrewd Eyes, Cunning Tongue, Danger Sense, Elusive, Expert Eyes, Reliable Talent) are intentionally omitted. Sources: C&S PDF pp.63-66 (Assassin), pp.67-68 (Burglar). Open questions R1-R12 listed in the extraction report. DOC SYNC 2026-12-25 (current Google Docs): Burglar — Sabotage is now a once-per-turn Backstab rider that buys effects with Sabotage points (Thievery check), minor effects at level 2 and advanced at 8; Grand Escape (level 4 Sidestep, level 10 Elusive) is new; the old level-13 3 AP Sabotage and the old 'Elusive' saving-throw passive are dead text. HP per level 30 → 25. COLOUR PASS 2026-12-29 (Andrei: greyed-out doc text is legacy, only black text is current; the text export has no colours, read the HTML export): Burglar — Backstab is [your level]d12 (the d8 table column is grey); Evasion (reaction), Shrewd Eyes, Cunning Tongue, Danger Sense and Expert Eyes are grey in the class table and removed; Sabotage tiers and Grand Escape - Elusive are level-gated rider text.",
   "pools": {
     "assassin": [
       {
@@ -99,7 +99,7 @@
       "id": "swift-presence",
       "name": "Swift Presence",
       "classId": "assassin",
-      "minLevel": 4,
+      "minLevel": 10,
       "group": null,
       "kind": "active",
       "apCost": 2,
@@ -171,22 +171,11 @@
       "apCost": 0,
       "costs": [],
       "resolution": "manual",
-      "_question": "R4 — wiring into the weapon-attack pipeline: server adds ceil(level/2)d8 when the player toggles the rider (positioning is table-validated). R13 (doc sync 2026-12-25) — the class table still lists 1d8…10d8 (kept, N8: tables beat prose) but the rewritten Backstab text says '[your level d12]': which is current? R5 is answered by the rewrite (dual wielding: once per pair of attacks). At level 20 (Reliable Talent) backstab attacks deal TRUE damage.",
-      "description": "When you hit a creature with a weapon attack from behind, deal extra damage of the weapon's damage type: [ceil(your level / 2)]d8 (1d8 at level 1 up to 10d8 at level 19-20, per the class table). 'From behind' is determined by the target's facing on the eight grid directions; applies to melee and ranged weapon attacks. When dual wielding, the bonus applies once per pair of attacks (if the first attack misses, it may apply to the second). At level 20, Reliable Talent makes attacks that apply Backstab deal true damage."
-    },
-    {
-      "id": "evasion",
-      "name": "Evasion",
-      "classId": "burglar",
-      "minLevel": 4,
-      "group": null,
-      "kind": "reaction",
-      "apCost": 0,
-      "costs": [],
-      "resolution": "manual",
-      "usesPerRest": { "stat": "DEX", "min": 1 },
-      "_question": "R6 — text says 'per short rest' (p.68) but short rests were removed (round-4 Q20): confirm DEX-modifier uses per (quality-tiered) rest, and whether a minimum of 1 applies when DEX mod is 0. Also, the bracketed line '[your ac is increased by your proficiency as well.]' — does Evasion additionally grant a permanent passive AC increase equal to proficiency, or is that an editing leftover?",
-      "description": "Reaction, only while wearing medium or no armor: increase your AC by your proficiency against 1 attack. Usable a number of times equal to your DEX modifier per rest."
+      "_question": "R4 — wiring into the weapon-attack pipeline: server adds [level]d12 when the player toggles the rider (positioning is table-validated). R13 answered 2026-12-29 (Andrei): greyed-out doc text is obsolete - the 1d8…10d8 table column is grey, the black prose '[your level d12]' is current. R5 is answered by the rewrite (dual wielding: once per pair of attacks). At level 20 (Reliable Talent) backstab attacks deal TRUE damage.",
+      "riders": [
+        { "minLevel": 20, "name": "Reliable Talent", "text": "Reliable Talent: attacks that apply Backstab deal true damage." }
+      ],
+      "description": "When you hit a creature with a weapon attack from behind, deal extra damage of the weapon's damage type: [your level]d12. 'From behind' is determined by the target's facing on the eight grid directions; applies to melee and ranged weapon attacks. When dual wielding, the bonus applies once per pair of attacks (if the first attack misses, it may apply to the second)."
     },
     {
       "id": "sabotage",
@@ -200,7 +189,11 @@
       "resolution": "manual",
       "usesPerTurn": 1,
       "_question": "R14 (doc sync 2026-12-25) — the class table still shows 'Sabotage' at level 13 (the old 3 AP / d10 version, treated as dead text). Sabotage points come from a Thievery check (card draw + d10) rolled at the table; the server only enforces once per turn.",
-      "description": "Once per turn, when you hit a creature with a weapon attack that benefits from Backstab and your off-hand is free: roll a Thievery check - the result is your Sabotage points (critical success: double the dice; critical failure: 1 point). Spend them immediately on any combination of effects; unused points are lost. Minor effects (level 2): Vandalize (5) - wounded with value [2d4] for 1 round, +1d4 at level 3 and every 2 levels after; buying it several times raises the value instead of adding instances. Subversion (3) - the next targeted ability the target uses on its next turn selects a random eligible target (1d[eligible targets]); the target is aware. Scuttle (4) - it cannot Disengage on its next turn. Cripple (2) - its MS is reduced by 5 ft on its next turn. Advanced effects (level 8): Obstruction (6) - the target's next ability fails, still consuming its AP and resources; the target is unaware. Undercut (8) - [your level / 2, rounded up] silenced stacks. Obfuscate (3) - it cannot use reactions or actively search for hidden creatures on its next turn. Master effects (level 14): Treachery (11) - you choose the targets or target point of the creature's next ability, allies or enemies alike; range, line of sight, size and target-count limits still apply; the target is unaware. Incapacitate (8) - [your level / 4, rounded up] stunned stacks. Lockdown (4) - for 1 round it cannot teleport or travel between planes, and cannot Hide or become Hidden or Invisible; the target is aware."
+      "riders": [
+        { "minLevel": 8, "name": "Sabotage - Advanced", "text": "Advanced effects: Obstruction (6) - the target's next ability fails, still consuming its AP and resources; the target is unaware. Undercut (8) - [your level / 2, rounded up] silenced stacks. Obfuscate (3) - it cannot use reactions or actively search for hidden creatures on its next turn." },
+        { "minLevel": 14, "name": "Sabotage - Master", "text": "Master effects: Treachery (11) - you choose the targets or target point of the creature's next ability, allies or enemies alike; range, line of sight, size and target-count limits still apply; the target is unaware. Incapacitate (8) - [your level / 4, rounded up] stunned stacks. Lockdown (4) - for 1 round it cannot teleport or travel between planes, and cannot Hide or become Hidden or Invisible; the target is aware." }
+      ],
+      "description": "Once per turn, when you hit a creature with a weapon attack that benefits from Backstab and your off-hand is free: roll a Thievery check - the result is your Sabotage points (critical success: double the dice; critical failure: 1 point). Spend them immediately on any combination of the effects you have unlocked; unused points are lost. Minor effects: Vandalize (5) - wounded with value [2d4] for 1 round, +1d4 at level 3 and every 2 levels after; buying it several times raises the value instead of adding instances. Subversion (3, once per Sabotage) - the next targeted ability the target uses on its next turn selects a random eligible target (1d[eligible targets]); the target is aware. Scuttle (4, once per Sabotage) - it cannot Disengage on its next turn. Cripple (2) - its MS is reduced by 5 ft on its next turn."
     },
     {
       "id": "grand-escape",
@@ -212,7 +205,23 @@
       "apCost": null,
       "costs": [],
       "resolution": "manual",
-      "description": "At the end of your turn, if you performed Sabotage this turn, until the start of your next turn - Sidestep: +3 AC, +1 more if you kept unspent Sabotage points after applying at least one effect. From level 10 (Elusive) also choose one: Warded (1), or Evasion - whenever you would take physical damage roll 1d4; on 3 or higher you take no damage from that instance."
+      "riders": [
+        { "minLevel": 10, "name": "Grand Escape - Elusive", "text": "Elusive: whenever Grand Escape activates, also choose one - Warded (1), or Evasion - whenever you would take physical damage roll 1d4; on 3 or higher you take no damage from that instance." }
+      ],
+      "description": "At the end of your turn, if you performed Sabotage this turn, until the start of your next turn - Sidestep: +3 AC, +1 more if you kept unspent Sabotage points after applying at least one effect."
+    },
+    {
+      "id": "sabotage-contested",
+      "name": "Sabotage (3 AP)",
+      "classId": "burglar",
+      "minLevel": 13,
+      "group": null,
+      "kind": "active",
+      "apCost": 3,
+      "costs": [],
+      "resolution": "manual",
+      "_question": "Colour pass 2026-12-29: 'Sabotage' at level 13 and this paragraph are still black in the rules doc, so they are kept as written (Andrei: the black-text rule holds everywhere). It predates the Sabotage points system (levels 2/8/14) and may be a leftover that was never greyed out.",
+      "description": "Costs 3 AP; only from a position from which you could Backstab. Roll a Thievery (sleight of hand) check contested by the target's passive Perception. On a success, the next time the creature tries to attack or cast a spell roll 1d10: 1-4 - it spends the AP and mana/energy but nothing happens; 5-7 - the attack/spell targets a random ally of the target in range (nothing if none is in range) and the effect still goes off; 8-9 - it fails so badly it damages or takes effect on the target itself; 10 - it goes off normally. Usable a number of times equal to your DEX modifier on any given target."
     },
     {
       "id": "break-magic",

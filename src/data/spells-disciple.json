@@ -3744,9 +3744,10 @@
     "damageType": "light",
     "attackType": "rangedSpellAttack",
     "saveStat": "dex",
+    "halfDamageOnSave": true,
     "damage": {
       "modMultiplier": 3,
-      "flat": 20,
+      "flat": 21,
       "dice": {
         "count": 3,
         "sides": 10
@@ -3757,15 +3758,15 @@
       "manaCostIncrease": 50,
       "damageIncrease": {
         "modMultiplier": 1,
-        "flat": 0,
+        "flat": 3,
         "dice": {
           "count": 1,
           "sides": 10
         }
       },
-      "description": "+50 mana + [spell modifier + 1d10] damage / ray; [spell modifier + 10 + 1d10] single target damage"
+      "description": "+50 mana + [spell modifier + 3 + 1d10] damage to the rays; + [spell modifier + 10 + 1d10] damage to the combined ray;"
     },
-    "description": "Two reflecting light rays. Different targets: ranged spell attack each for [3x spell mod + 20 + 3d10] light/fire. Same target: DEX save or [3x spell mod + 48 + 3d10] combined.",
+    "description": "Two rays of light at a target in range; the second ray hits a random creature within 10 ft of the main target (it may be the same one). Different targets: ranged spell attack against each for [3x spell mod + 21 + 3d10] damage (first ray light, second fire). Same target: DEX save or [3x spell mod + 55 + 3d10] light/fire damage (your choice), half on success.",
     "tags": [
       "damage",
       "light"
